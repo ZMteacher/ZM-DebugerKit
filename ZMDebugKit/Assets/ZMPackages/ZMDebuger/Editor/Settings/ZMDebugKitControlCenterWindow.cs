@@ -132,6 +132,7 @@ namespace ZM.DebugerKit
         private string mCachedPlatformText = string.Empty;
 
         private string mPrePlayUnsavedRuntimeJson;
+        private string mPrePlayUnsavedEditorJson;
         private bool mPrePlayHadUnsavedChanges;
 
         private string mNewModuleName = "Network";
@@ -147,7 +148,7 @@ namespace ZM.DebugerKit
         private readonly Dictionary<string, string> mNumericInputBuffers = new Dictionary<string, string>();
         private readonly HashSet<string> mInvalidNumericBufferKeys = new HashSet<string>(StringComparer.Ordinal);
 
-        [MenuItem("ZMLog/调试工具中心", priority = 10)]
+        [MenuItem("ZM/DebugKit/调试工具中心", priority = 10)]
         public static void OpenControlCenter()
         {
             ZMDebugKitControlCenterWindow window = GetWindow<ZMDebugKitControlCenterWindow>("ZMDebugKit 调试工具中心");
@@ -164,7 +165,7 @@ namespace ZM.DebugerKit
             window.Show();
         }
 
-        [MenuItem("ZMLog/打开日志目录", priority = 20)]
+        [MenuItem("ZM/DebugKit/打开日志目录", priority = 25)]
         public static void OpenLogDirectory()
         {
             string rawDir = Application.persistentDataPath;
@@ -249,8 +250,7 @@ namespace ZM.DebugerKit
             }
         }
 
-        [MenuItem("ZMLog/查看历史日志", priority = 21)]
-        public static void OpenHistoryLogTab()
+        internal static void OpenHistoryLogTab()
         {
             ZMDebugKitControlCenterWindow window = GetWindow<ZMDebugKitControlCenterWindow>("ZMDebugKit 调试工具中心");
             Texture2D logo = ControlCenterUIKit.LoadBrandLogo();
@@ -316,9 +316,12 @@ namespace ZM.DebugerKit
         {
             if (state == PlayModeStateChange.ExitingEditMode)
             {
-                mPrePlayHadUnsavedChanges = mHasUnsavedChanges && mDraftRuntime != null;
-                mPrePlayUnsavedRuntimeJson = mPrePlayHadUnsavedChanges
+                mPrePlayHadUnsavedChanges = mHasUnsavedChanges && (mDraftRuntime != null || mDraftEditor != null);
+                mPrePlayUnsavedRuntimeJson = (mHasUnsavedChanges && mDraftRuntime != null)
                     ? EditorJsonUtility.ToJson(mDraftRuntime)
+                    : null;
+                mPrePlayUnsavedEditorJson = (mHasUnsavedChanges && mDraftEditor != null)
+                    ? JsonUtility.ToJson(mDraftEditor)
                     : null;
             }
             else if (state == PlayModeStateChange.EnteredPlayMode)
@@ -327,6 +330,10 @@ namespace ZM.DebugerKit
                 {
                     SyncDraftFromLivePlaySession();
                 }
+                else
+                {
+                    ApplyDraftToLiveSessionIfPlaying();
+                }
             }
             else if (state == PlayModeStateChange.ExitingPlayMode)
             {
@@ -334,18 +341,23 @@ namespace ZM.DebugerKit
             }
             else if (state == PlayModeStateChange.EnteredEditMode)
             {
-                if (mPrePlayHadUnsavedChanges && !string.IsNullOrEmpty(mPrePlayUnsavedRuntimeJson))
+                if (mPrePlayHadUnsavedChanges)
                 {
-                    if (mDraftRuntime == null)
+                    ReloadDraftFromDisk();
+                    if (!string.IsNullOrEmpty(mPrePlayUnsavedRuntimeJson) && mDraftRuntime != null)
                     {
-                        mDraftRuntime = CreateInstance<ZMDebugKitRuntimeSettings>();
+                        EditorJsonUtility.FromJsonOverwrite(mPrePlayUnsavedRuntimeJson, mDraftRuntime);
                         mDraftRuntime.hideFlags = HideFlags.HideAndDontSave;
                     }
-                    EditorJsonUtility.FromJsonOverwrite(mPrePlayUnsavedRuntimeJson, mDraftRuntime);
-                    mDraftRuntime.hideFlags = HideFlags.HideAndDontSave;
+                    if (!string.IsNullOrEmpty(mPrePlayUnsavedEditorJson) && mDraftEditor != null)
+                    {
+                        JsonUtility.FromJsonOverwrite(mPrePlayUnsavedEditorJson, mDraftEditor);
+                        mDraftEditor.developers = mDraftEditor.developers ?? new List<DeveloperMappingEntry>();
+                    }
                     mHasUnsavedChanges = true;
                     mPrePlayHadUnsavedChanges = false;
                     mPrePlayUnsavedRuntimeJson = null;
+                    mPrePlayUnsavedEditorJson = null;
                 }
                 else
                 {
@@ -650,7 +662,7 @@ namespace ZM.DebugerKit
                     if (this != null)
                     {
                         mNextHeaderMacroRefreshAt = 0d;
-                        SetBanner("已执行 ZMLog/打开日志系统（已启用 OPEN_LOG 宏，挂载 LogSystem 或调用 Debuger.InitLog() 即可使用）。", MessageType.Info);
+                        SetBanner("已执行 ZM/DebugKit/打开日志系统（已启用 OPEN_LOG 宏，挂载 LogSystem 或调用 Debuger.InitLog() 即可使用）。", MessageType.Info);
                     }
                 };
             });
@@ -664,7 +676,7 @@ namespace ZM.DebugerKit
                     if (this != null)
                     {
                         mNextHeaderMacroRefreshAt = 0d;
-                        SetBanner("已执行 ZMLog/关闭日志系统（已移除 OPEN_LOG 宏并清理场景内残留调试面板，不自动保存场景）。", MessageType.Info);
+                        SetBanner("已执行 ZM/DebugKit/关闭日志系统（已移除 OPEN_LOG 宏并清理场景内残留调试面板，不自动保存场景）。", MessageType.Info);
                     }
                 };
             });
@@ -970,7 +982,7 @@ namespace ZM.DebugerKit
             DrawRectToggleRow(new Rect(leftX, startY + rowH * 2f, colW, rowH), "显示线程 ID (showThreadID)", "便于定位多线程日志来源", mDraftRuntime.showThreadID, "basic.showThreadID", false, v => { mDraftRuntime.showThreadID = v; MarkChanged(); });
 
             // 右列 2 项开关 + 日志前缀输入
-            DrawRectToggleRow(new Rect(rightX, startY, colW, rowH), "显示颜色名称 (showColorName)", "正文中保留颜色通道标签", mDraftRuntime.showColorName, "basic.showColorName", true, v => { mDraftRuntime.showColorName = v; MarkChanged(); });
+            DrawRectToggleRow(new Rect(rightX, startY, colW, rowH), "显示颜色名称 (showColorName)", "正文中显示绑定开发者名或颜色标签", mDraftRuntime.showColorName, "basic.showColorName", true, v => { mDraftRuntime.showColorName = v; MarkChanged(); });
             DrawRectToggleRow(new Rect(rightX, startY + rowH, colW, rowH), "显示默认 FPS (showFPS)", "修改后需重新 InitLog 生效", mDraftRuntime.showFPS, "basic.showFPS", true, v => { mDraftRuntime.showFPS = v; MarkChanged(); });
 
             Rect prefixRect = new Rect(rightX, startY + rowH * 2f, colW, rowH);
@@ -2454,6 +2466,11 @@ namespace ZM.DebugerKit
             }
 
             Debuger.SetLogLevel(mDraftRuntime.minLogLevel);
+            if (mDraftEditor != null)
+            {
+                DeveloperLogRegistry.ClearDeveloper();
+                mDraftEditor.ApplyDevelopersToRegistry();
+            }
             DebugThemePalette.SetUserUiScale(mDraftRuntime.viewerFontScale, persist: false);
             ExceptionSnapshotManager.Shared.ConfigureFromConfig(live);
 

@@ -40,7 +40,7 @@ npm run render:all
 
 | 序号 | 放进 `public/clips/` 的文件名 | 建议时长 | 录制画面与操作步骤 |
 | :---: | :--- | :---: | :--- |
-| 1 | `01_control_center.mp4` | 15~20s | Unity 中打开 `ZMLog/调试工具中心`，依次点选「开发预设 / 测试预设 / 正式预设」展示下方**差异对比条**，切到「文件与历史」点选一条 `.log` 展示右侧末尾预览，最后双击 Console 里的“资源加载完成”展示**精准跳到业务脚本第 53 行**。 |
+| 1 | `01_control_center.mp4` | 15~20s | Unity 中打开 `ZM/DebugKit/调试工具中心`，依次点选「开发预设 / 测试预设 / 正式预设」展示下方**差异对比条**，切到「文件与历史」点选一条 `.log` 展示右侧末尾预览，最后双击 Console 里的“资源加载完成”展示**精准跳到业务脚本第 53 行**。 |
 | 2 | `02_modern_viewer_hud.mp4` | 15~20s | 运行 `Demo.unity`，点击右上角悬浮 FPS 胶囊打开 `ModernViewer` 磨砂玻璃面板，切换「日志 / 模块 / 监视」页签，点一下 `A+` 缩放字号、点选模块筛选，最后切到「纯净隐藏模式」展示 0 遮挡并用 `F12` 唤出。 |
 | 3 | `03_headless_benchmark.mp4` | 15~18s | 在 `ModernViewer` 的「性能」页点击 **开始录 60s（或演示短录）**，展示全部调试 UI 自动彻底隐藏进入 0 DrawCall 静默采样，提前按 `F12` 结束并弹出包含 **平均 FPS / 1% Low / P95 / P99 / 纯游戏 Batches / Top 慢调用** 的完整压测卡片。 |
 | 4 | `04_mobile_and_dingtalk.mp4` | 15~20s | 点击 Demo 的「触发合成托管异常快照」按钮，在「快照」页查看自动冻结的**异常前 100 条上下文 JSON**；如有钉钉测试群可顺带展示点击「推钉钉」后钉钉收到的 Markdown 诊断卡片截图或录屏。 |
@@ -97,10 +97,10 @@ npm run render:all
 • 内置 AGENTS.md + 开发接入 Skill + 日志排错 Skill，AI 助手直接帮你写日志、查崩溃！
 
 📦 开源地址（欢迎点个 Star 支持！）：
-GitHub：https://github.com/ZMteacher/DebugerToolkit
+GitHub：https://github.com/ZMteacher/ZM-DebugerKit
 
 ⚡ Unity Package Manager 一键安装 URL：
-https://github.com/ZMteacher/DebugerToolkit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger
+https://github.com/ZMteacher/ZM-DebugerKit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger
 
 ⏱️ 章节时间轴：
 00:00 痛点开场：为什么原生 Debug.Log 不够用
@@ -117,10 +117,10 @@ https://github.com/ZMteacher/DebugerToolkit.git?path=ZMDebugKit/Assets/ZMPackage
 ### 3. 置顶评论模板
 ```text
 📦 开源仓库地址（免费商用，欢迎 Star 收藏防走丢）：
-https://github.com/ZMteacher/DebugerToolkit
+https://github.com/ZMteacher/ZM-DebugerKit
 
 ⚡ Unity Package Manager 一键安装（Window -> Package Manager -> + -> Add package from git URL）：
-https://github.com/ZMteacher/DebugerToolkit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger
+https://github.com/ZMteacher/ZM-DebugerKit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger
 
 💡 安装后在 Package Manager 选中 ZMDebugKit -> Samples -> Import「Experience Demo (F01-F08)」，打开 Demo 场景直接 Play 就能体验视频里的全部功能！
 有 Bug 或想加的功能欢迎直接在评论区或 GitHub Issue 留言，看到都会回～

@@ -360,7 +360,7 @@ public partial class Debuger
         if (current.showColorName)
         {
             builder.Append(' ');
-            builder.Append(GetColorName(color));
+            builder.Append(!string.IsNullOrEmpty(developerName) ? developerName : GetColorName(color));
         }
 
         builder.Append(' ');

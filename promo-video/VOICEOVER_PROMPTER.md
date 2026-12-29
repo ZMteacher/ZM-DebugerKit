@@ -123,7 +123,7 @@
 ---
 
 ## 第 8 幕：`08.mp3` · 30 秒极速上手（建议 `22～28s`）
-*画面：实录 `06_upm_quickstart.mp4`（26.8s）— Package Manager 贴 Git URL → ZMLog 菜单 → LogSystem → 发布红线体检*
+*画面：实录 `06_upm_quickstart.mp4`（26.8s）— Package Manager 贴 Git URL → ZM/DebugKit 菜单 → LogSystem → 发布红线体检*
 
 > 上手也就 30 秒：第一步在 Package Manager 贴上 Git 地址直接装，也支持离线 tgz 包；
 >

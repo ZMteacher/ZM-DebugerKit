@@ -65,7 +65,7 @@ export const S03ControlCenterScene: React.FC<Props> = ({ clip, cues, sceneDurati
 
       <div style={{ display: "flex", gap: 28, flex: 1, alignItems: "center" }}>
         <ClipStage
-          title="ZMLog / 调试工具中心 — 商业级 IMGUI 配置台"
+          title="ZM / DebugKit / 调试工具中心 — 商业级 IMGUI 配置台"
           badgeText="F01 CONTROL CENTER"
           clip={clip}
           sceneDurationInFrames={sceneDurationInFrames}

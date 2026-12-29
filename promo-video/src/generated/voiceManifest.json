@@ -1,362 +1,336 @@
 {
   "generated": true,
-  "engine": "f5-tts",
-  "voice": "cloned:my_voice.mp3",
-  "rate": "1.04x",
+  "engine": "human-voice",
+  "voice": "human-recording (9/9 scenes)",
+  "rate": "1.0x",
   "scenes": {
     "S01_Hook": {
-      "durationSec": 31.17,
+      "durationSec": 32.32,
+      "sceneAudio": "audio/human_s01_hook.wav",
+      "sceneAudioStartSec": 0.25,
       "cues": [
         {
-          "text": "做 Unity 游戏开发，你是不是也踩过这些坑？",
-          "audio": "audio/s01_hook_00.wav",
+          "text": "做 Unity 开发，这几个坑你肯定没少踩：",
           "startSec": 0.25,
-          "endSec": 4.57,
-          "durationSec": 4.32
+          "endSec": 4.665,
+          "durationSec": 4.415
         },
         {
-          "text": "正式包忘删 Debug.Log，满屏字符串拼接狂产 GC 掉帧；",
-          "audio": "audio/s01_hook_01.wav",
-          "startSec": 4.71,
-          "endSec": 10.086,
-          "durationSec": 5.376
+          "text": "正式包忘删 Debug.Log，满屏字符串拼接疯狂产 GC、疯狂掉帧；",
+          "startSec": 4.665,
+          "endSec": 10.885,
+          "durationSec": 6.22
         },
         {
-          "text": "测试机出 Bug 没带数据线，日志根本抓不出来；",
-          "audio": "audio/s01_hook_02.wav",
-          "startSec": 10.226,
-          "endSec": 14.855,
-          "durationSec": 4.629
+          "text": "测试机一闪退，没带数据线，日志压根抓不出来；",
+          "startSec": 10.885,
+          "endSec": 15.21,
+          "durationSec": 4.325
         },
         {
-          "text": "一上微信小游戏，开源日志插件直接多线程报错，满屏方块字？",
-          "audio": "audio/s01_hook_03.wav",
-          "startSec": 14.995,
-          "endSec": 21.267,
-          "durationSec": 6.272
+          "text": "好不容易上个微信小游戏，开源日志插件直接多线程报错，满屏都是方块字。",
+          "startSec": 15.21,
+          "endSec": 22.85,
+          "durationSec": 7.64
         },
         {
-          "text": "今天把我打磨多年的商业级日志与调试框架 ZMDebugKit 彻底开源，",
-          "audio": "audio/s01_hook_04.wav",
-          "startSec": 21.407,
-          "endSec": 27.903,
-          "durationSec": 6.496
+          "text": "今天把我自己在商业项目里用顺手的 ZMDebugKit 直接开源给大家，",
+          "startSec": 22.85,
+          "endSec": 29.15,
+          "durationSec": 6.3
         },
         {
-          "text": "零外部依赖，全平台通吃！",
-          "audio": "audio/s01_hook_05.wav",
-          "startSec": 28.043,
-          "endSec": 30.72,
-          "durationSec": 2.677
+          "text": "零外部依赖，全平台直接用！",
+          "startSec": 29.15,
+          "endSec": 31.87,
+          "durationSec": 2.72
         }
       ]
     },
     "S02_Compare": {
-      "durationSec": 30.264,
+      "durationSec": 30.1,
+      "sceneAudio": "audio/human_s02_compare.wav",
+      "sceneAudioStartSec": 0.25,
       "cues": [
         {
-          "text": "为什么别再用原生 Debug.Log？",
-          "audio": "audio/s02_compare_00.wav",
+          "text": "那它到底比原生 Debug.Log 强在哪？",
           "startSec": 0.25,
-          "endSec": 3.301,
-          "durationSec": 3.051
+          "endSec": 3.765,
+          "durationSec": 3.515
         },
         {
-          "text": "ZMDebugKit 全系列打印方法自带 Conditional 编译期宏剔除，",
-          "audio": "audio/s02_compare_01.wav",
-          "startSec": 3.441,
-          "endSec": 9.041,
-          "durationSec": 5.6
+          "text": "全系列打印方法都带了 Conditional 编译期宏剔除，",
+          "startSec": 3.765,
+          "endSec": 8.255,
+          "durationSec": 4.49
         },
         {
-          "text": "正式包关掉 OPEN_LOG 后，连参数求值和字符串拼接都被编译器整行抹除，",
-          "audio": "audio/s02_compare_02.wav",
-          "startSec": 9.181,
-          "endSec": 16.2,
-          "durationSec": 7.019
+          "text": "正式包关掉 OPEN_LOG 后，连参数拼接都会被编译器整行抹掉，",
+          "startSec": 8.255,
+          "endSec": 13.5,
+          "durationSec": 5.245
         },
         {
           "text": "做到真正的零 CPU、零 GC！",
-          "audio": "audio/s02_compare_03.wav",
-          "startSec": 16.34,
-          "endSec": 18.868,
-          "durationSec": 2.528
+          "startSec": 13.5,
+          "endSec": 16.335,
+          "durationSec": 2.835
         },
         {
-          "text": "同时启动主线程零磁盘 IO，双优先级有界队列优先保 Error 防 OOM，",
-          "audio": "audio/s02_compare_04.wav",
-          "startSec": 19.008,
-          "endSec": 25.429,
-          "durationSec": 6.421
+          "text": "写日志全走后台线程，就算遇到日志风暴，双优先级队列也会死保 Error 不丢、不 OOM，",
+          "startSec": 16.335,
+          "endSec": 24.475,
+          "durationSec": 8.14
         },
         {
-          "text": "核心程序集完全零外部包依赖，绝不冲突。",
-          "audio": "audio/s02_compare_05.wav",
-          "startSec": 25.569,
-          "endSec": 29.814,
-          "durationSec": 4.245
+          "text": "而且核心程序集完全零外部包依赖，装进项目绝不冲突。",
+          "startSec": 24.475,
+          "endSec": 29.65,
+          "durationSec": 5.175
         }
       ]
     },
     "S03_ControlCenter": {
-      "durationSec": 27.745,
+      "durationSec": 29.82,
+      "sceneAudio": "audio/human_s03_controlcenter.wav",
+      "sceneAudioStartSec": 0.25,
       "cues": [
         {
-          "text": "编辑器内自带商业级可视化调试工具中心：",
-          "audio": "audio/s03_controlcenter_00.wav",
+          "text": "编辑器里我直接做了一套可视化调试工具中心：",
           "startSec": 0.25,
-          "endSec": 4.495,
-          "durationSec": 4.245
+          "endSec": 4.465,
+          "durationSec": 4.215
         },
         {
-          "text": "开发、测试、正式三套预设先看差异预览再确认应用，绝不静默改场景；",
-          "audio": "audio/s03_controlcenter_01.wav",
-          "startSec": 4.635,
-          "endSec": 11.803,
-          "durationSec": 7.168
+          "text": "开发、测试、正式三套预设一键切换，点保存才落盘，绝不偷偷改你的场景；",
+          "startSec": 4.465,
+          "endSec": 12.215,
+          "durationSec": 7.75
         },
         {
-          "text": "文件与历史页支持 V3 归属确权防误删，以及日志文件末尾只读预览；",
-          "audio": "audio/s03_controlcenter_02.wav",
-          "startSec": 11.943,
-          "endSec": 18.962,
-          "durationSec": 7.019
+          "text": "历史日志可以在面板里直接预览末尾内容，清理旧文件也会先核对归属，绝不误删业务数据；",
+          "startSec": 12.215,
+          "endSec": 21.1,
+          "durationSec": 8.885
         },
         {
-          "text": "最爽的是双击 Console 日志，自动跳过框架内部调用栈，",
-          "audio": "audio/s03_controlcenter_03.wav",
-          "startSec": 19.102,
-          "endSec": 24.478,
-          "durationSec": 5.376
+          "text": "最爽的还是双击 Console 日志，自动跳过框架内部调用栈，",
+          "startSec": 21.1,
+          "endSec": 26.45,
+          "durationSec": 5.35
         },
         {
-          "text": "精准直达你的业务代码行！",
-          "audio": "audio/s03_controlcenter_04.wav",
-          "startSec": 24.618,
-          "endSec": 27.295,
-          "durationSec": 2.677
+          "text": "一秒直达你自己的业务代码行！",
+          "startSec": 26.45,
+          "endSec": 29.37,
+          "durationSec": 2.92
         }
       ]
     },
     "S04_ModernViewer": {
-      "durationSec": 30.455,
+      "durationSec": 32.72,
+      "sceneAudio": "audio/human_s04_modernviewer.wav",
+      "sceneAudioStartSec": 0.25,
       "cues": [
         {
-          "text": "运行时内置零外部 UI 依赖的磨砂玻璃面板 ModernViewer，",
-          "audio": "audio/s04_modernviewer_00.wav",
+          "text": "游戏跑起来后，内置了一套零外部 UI 依赖的磨砂调试面板 ModernViewer，",
           "startSec": 0.25,
-          "endSec": 5.551,
-          "durationSec": 5.301
+          "endSec": 6.095,
+          "durationSec": 5.845
         },
         {
-          "text": "单纹理合批搭配 SDF 矢量图标压低 DrawCall，自带 DPI 自适应与字号缩放。",
-          "audio": "audio/s04_modernviewer_01.wav",
-          "startSec": 5.691,
-          "endSec": 12.71,
-          "durationSec": 7.019
+          "text": "做了单纹理合批和矢量图标，DrawCall 压得极低，手机上还能随时放大缩小字号。",
+          "startSec": 6.095,
+          "endSec": 13.12,
+          "durationSec": 7.025
         },
         {
-          "text": "不想在 Update 里疯狂刷屏？用 Debuger.Watch 实时盯血量和状态，",
-          "audio": "audio/s04_modernviewer_02.wav",
-          "startSec": 12.85,
-          "endSec": 18.823,
-          "durationSec": 5.973
+          "text": "以前想盯个血量或者延迟，还得在 Update 里疯狂刷屏？现在一行 Debuger.Watch 直接挂上实时面板，",
+          "startSec": 13.12,
+          "endSec": 21.47,
+          "durationSec": 8.35
         },
         {
-          "text": "面板关闭时零采样开销；还能一键进入零 DrawCall 纯净隐藏模式，",
-          "audio": "audio/s04_modernviewer_03.wav",
-          "startSec": 18.963,
-          "endSec": 25.31,
-          "durationSec": 6.347
+          "text": "关掉面板就零采样开销；录视频或压测时还能一键纯净隐藏，",
+          "startSec": 21.47,
+          "endSec": 27.14,
+          "durationSec": 5.67
         },
         {
-          "text": "真机摇一摇、三指长按或按 F12 随时唤出。",
-          "audio": "audio/s04_modernviewer_04.wav",
-          "startSec": 25.45,
-          "endSec": 30.005,
-          "durationSec": 4.555
+          "text": "真机摇一摇、三指长按，或者电脑按 F12 随时唤出来。",
+          "startSec": 27.14,
+          "endSec": 32.27,
+          "durationSec": 5.13
         }
       ]
     },
     "S05_HeadlessBench": {
-      "durationSec": 29.344,
+      "durationSec": 30.48,
+      "sceneAudio": "audio/human_s05_headlessbench.wav",
+      "sceneAudioStartSec": 0.25,
       "cues": [
         {
-          "text": "低端机性能摸底最怕观察者效应，开着调试面板根本测不准真实帧率。",
-          "audio": "audio/s05_headlessbench_00.wav",
+          "text": "测低端机帧率最头疼的，就是调试面板一开，面板本身就把帧率拖垮了，根本测不准。",
           "startSec": 0.25,
-          "endSec": 7.194,
-          "durationSec": 6.944
+          "endSec": 7.46,
+          "durationSec": 7.21
         },
         {
-          "text": "ZMDebugKit 独创无头静默压测，一键隐藏全部调试 UI 纯后台零干扰录帧，",
-          "audio": "audio/s05_headlessbench_01.wav",
-          "startSec": 7.334,
-          "endSec": 14.502,
-          "durationSec": 7.168
+          "text": "所以我专门做了无头静默压测：点一下手动录帧，所有调试 UI 瞬间消失，纯后台零干扰采样，",
+          "startSec": 7.46,
+          "endSec": 15.405,
+          "durationSec": 7.945
         },
         {
-          "text": "结束后自动输出均帧、1% Low、P95、P99 帧耗时与纯游戏 Batches，",
-          "audio": "audio/s05_headlessbench_02.wav",
-          "startSec": 14.642,
-          "endSec": 22.183,
-          "durationSec": 7.541
+          "text": "按 F12 结束直接弹出体检报告，均帧、最低帧和纯游戏 Batches 全给你算得明明白白，",
+          "startSec": 15.405,
+          "endSec": 22.905,
+          "durationSec": 7.5
         },
         {
-          "text": "还整合了 Debuger.Measure 零分配耗时统计，自动列出 Top 慢调用排行！",
-          "audio": "audio/s05_headlessbench_03.wav",
-          "startSec": 22.323,
-          "endSec": 28.894,
-          "durationSec": 6.571
+          "text": "顺带我还把代码耗时也揉进来了，哪个函数拖慢了帧率，Top 调用排行一眼揪出来！",
+          "startSec": 22.905,
+          "endSec": 30.03,
+          "durationSec": 7.125
         }
       ]
     },
     "S06_SnapshotAndShare": {
-      "durationSec": 34.242,
+      "durationSec": 39.32,
+      "sceneAudio": "audio/human_s06_snapshotandshare.wav",
+      "sceneAudioStartSec": 0.25,
       "cues": [
         {
-          "text": "真机偶发崩溃只剩最后一条报错？",
-          "audio": "audio/s06_snapshotandshare_00.wav",
+          "text": "测试机偶发崩溃，QA 只截了最后一行报错，根本看不出前面发生了啥？",
           "startSec": 0.25,
-          "endSec": 3.599,
-          "durationSec": 3.349
+          "endSec": 6.415,
+          "durationSec": 6.165
         },
         {
-          "text": "异常快照会自动原子冻结崩溃前 100 条日志上下文和性能状态，30 秒同类合并。",
-          "audio": "audio/s06_snapshotandshare_01.wav",
-          "startSec": 3.739,
-          "endSec": 11.504,
-          "durationSec": 7.765
+          "text": "异常快照会自动把崩溃前 100 条日志和当时的帧率内存直接冻住，30 秒内同类报错自动合并。",
+          "startSec": 6.415,
+          "endSec": 15.0,
+          "durationSec": 8.585
         },
         {
-          "text": "安卓零 AndroidX 依赖、iOS 原生分享直发微信和钉钉，",
-          "audio": "audio/s06_snapshotandshare_02.wav",
-          "startSec": 11.644,
-          "endSec": 16.721,
-          "durationSec": 5.077
+          "text": "真机上点一下就能直接分享到微信和钉钉，安卓还不依赖 AndroidX，零冲突，",
+          "startSec": 15.0,
+          "endSec": 21.455,
+          "durationSec": 6.455
         },
         {
-          "text": "还能通过加签 Webhook 一键把脱敏诊断卡片推送到研发钉钉群！",
-          "audio": "audio/s06_snapshotandshare_03.wav",
-          "startSec": 16.861,
-          "endSec": 22.909,
-          "durationSec": 6.048
+          "text": "也能配个加签 Webhook，一键把脱敏后的诊断卡片推到研发钉钉群！",
+          "startSec": 21.455,
+          "endSec": 27.505,
+          "durationSec": 6.05
         },
         {
-          "text": "针对 WebGL 与微信小游戏内置 jslib 零依赖桥接，",
-          "audio": "audio/s06_snapshotandshare_04.wav",
-          "startSec": 23.049,
-          "endSec": 27.828,
-          "durationSec": 4.779
+          "text": "WebGL 和微信小游戏也直接内置了 jslib 桥接，",
+          "startSec": 27.505,
+          "endSec": 31.575,
+          "durationSec": 4.07
         },
         {
-          "text": "浏览器直下文件，小游戏自动适配剪贴板与无方块字回退。",
-          "audio": "audio/s06_snapshotandshare_05.wav",
-          "startSec": 27.968,
-          "endSec": 33.792,
-          "durationSec": 5.824
+          "text": "浏览器里一键下载日志，小游戏自动适配剪贴板，没配中文字体也绝不显示方块字。",
+          "startSec": 31.575,
+          "endSec": 38.87,
+          "durationSec": 7.295
         }
       ]
     },
     "S07_AiSkills": {
-      "durationSec": 30.743,
+      "durationSec": 30.3,
+      "sceneAudio": "audio/human_s07_aiskills.wav",
+      "sceneAudioStartSec": 0.25,
       "cues": [
         {
-          "text": "更硬核的是，这套框架专为 AI 编程时代做了深度适配：",
-          "audio": "audio/s07_aiskills_00.wav",
+          "text": "最后我还有个很喜欢的彩蛋，专门给 AI 编程时代准备的：",
           "startSec": 0.25,
-          "endSec": 5.701,
-          "durationSec": 5.451
+          "endSec": 5.39,
+          "durationSec": 5.14
         },
         {
-          "text": "仓库原生自带 AGENTS.md 工程规范和两个开箱即用的 AI Skill。",
-          "audio": "audio/s07_aiskills_01.wav",
-          "startSec": 5.841,
-          "endSec": 11.889,
-          "durationSec": 6.048
+          "text": "仓库里直接内置了 AGENTS 规范文件和两套开箱即用的 AI Skill。",
+          "startSec": 5.39,
+          "endSec": 11.38,
+          "durationSec": 5.99
         },
         {
-          "text": "开发接入 Skill 能让 Cursor、Claude、Antigravity 自动写出零 GC 的模块日志与限频代码；",
-          "audio": "audio/s07_aiskills_02.wav",
-          "startSec": 12.029,
-          "endSec": 20.093,
-          "durationSec": 8.064
+          "text": "写代码时，Cursor、Claude、Antigravity 会按规范自动帮你写好模块日志和限频，不再乱塞 Debug.Log；",
+          "startSec": 11.38,
+          "endSec": 21.03,
+          "durationSec": 9.65
         },
         {
-          "text": "日志排错 Skill 只要把导出的异常快照 JSON 或压测报告扔给 AI，",
-          "audio": "audio/s07_aiskills_03.wav",
-          "startSec": 20.233,
-          "endSec": 26.356,
-          "durationSec": 6.123
+          "text": "排查 Bug 时，直接把导出的异常快照 JSON 或压测报告扔给 AI，",
+          "startSec": 21.03,
+          "endSec": 26.545,
+          "durationSec": 5.515
         },
         {
-          "text": "几秒钟就能帮你定位卡顿和崩溃根因！",
-          "audio": "audio/s07_aiskills_04.wav",
-          "startSec": 26.496,
-          "endSec": 30.293,
-          "durationSec": 3.797
+          "text": "几秒钟就能帮你顺藤摸瓜定位原因！",
+          "startSec": 26.545,
+          "endSec": 29.85,
+          "durationSec": 3.305
         }
       ]
     },
     "S08_QuickStart": {
-      "durationSec": 28.587,
+      "durationSec": 24.64,
+      "sceneAudio": "audio/human_s08_quickstart.wav",
+      "sceneAudioStartSec": 0.25,
       "cues": [
         {
-          "text": "接入只要 30 秒：第一步在 Package Manager 粘贴 Git URL 一键安装，也支持离线 tgz 包；",
-          "audio": "audio/s08_quickstart_00.wav",
+          "text": "上手也就 30 秒：第一步在 Package Manager 贴上 Git 地址直接安装；",
           "startSec": 0.25,
-          "endSec": 8.389,
-          "durationSec": 8.139
+          "endSec": 5.855,
+          "durationSec": 5.605
         },
         {
-          "text": "第二步在菜单点击打开日志系统；",
-          "audio": "audio/s08_quickstart_01.wav",
-          "startSec": 8.529,
-          "endSec": 11.878,
-          "durationSec": 3.349
+          "text": "第二步顶部菜单点一下打开日志系统；",
+          "startSec": 5.855,
+          "endSec": 9.5,
+          "durationSec": 3.645
         },
         {
-          "text": "第三步挂上零代码 LogSystem 预设组件，或者直接导入官方 Experience Demo 点 Play，",
-          "audio": "audio/s08_quickstart_02.wav",
-          "startSec": 12.018,
-          "endSec": 19.634,
-          "durationSec": 7.616
+          "text": "第三步拖个零代码 LogSystem 组件，或者直接跑官方 Demo，",
+          "startSec": 9.5,
+          "endSec": 15.005,
+          "durationSec": 5.505
         },
         {
-          "text": "就能完整体验八大核心功能，上线前还能在 CI 一键跑发布红线体检，守住上线底线！",
-          "audio": "audio/s08_quickstart_03.wav",
-          "startSec": 19.774,
-          "endSec": 28.137,
-          "durationSec": 8.363
+          "text": "就能体验全套功能；上线前还能一键跑只读发布检查，忘关宏直接给你拦下来，守住上线底线！",
+          "startSec": 15.005,
+          "endSec": 24.19,
+          "durationSec": 9.185
         }
       ]
     },
     "S09_Outro": {
-      "durationSec": 22.42,
+      "durationSec": 22.95,
+      "sceneAudio": "audio/human_s09_outro.wav",
+      "sceneAudioStartSec": 0.25,
       "cues": [
         {
-          "text": "ZMDebugKit 完整兼容 Unity 2021.3、2022.3 与 Unity 6，全平台零依赖开源免费。",
-          "audio": "audio/s09_outro_00.wav",
+          "text": "ZMDebugKit 兼容 Unity 2021.3、2022.3 和 Unity 6，全平台零依赖，完全开源免费。",
           "startSec": 0.25,
-          "endSec": 9.37,
-          "durationSec": 9.12
+          "endSec": 8.28,
+          "durationSec": 8.03
         },
         {
-          "text": "GitHub 仓库地址和 UPM 一键安装链接我都放在了置顶评论，",
-          "audio": "audio/s09_outro_01.wav",
-          "startSec": 9.51,
-          "endSec": 15.11,
-          "durationSec": 5.6
+          "text": "GitHub 地址和 UPM 安装链接我都放置顶评论了，",
+          "startSec": 8.28,
+          "endSec": 12.88,
+          "durationSec": 4.6
         },
         {
-          "text": "觉得有帮助请一键三连支持一下，评论区告诉我你还想加什么功能！",
-          "audio": "audio/s09_outro_02.wav",
-          "startSec": 15.25,
-          "endSec": 21.97,
-          "durationSec": 6.72
+          "text": "如果这套工具能帮你省下加班排错的时间，麻烦一键三连支持一下，评论区告诉我你还想要什么功能！",
+          "startSec": 12.88,
+          "endSec": 21.75,
+          "durationSec": 8.87
         }
       ]
     }
   },
-  "totalDurationSec": 264.97
+  "totalDurationSec": 272.65
 }

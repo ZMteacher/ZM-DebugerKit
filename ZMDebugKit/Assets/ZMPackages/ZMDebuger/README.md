@@ -5,10 +5,10 @@
 ## Quick Start (UPM)
 
 1. **Enable Logging Macro**
-   - Desktop / Android / iOS: Unity menu **`ZMLog/打开日志系统`** (or configure presets via **`ZMLog/调试工具中心`**).
+   - Desktop / Android / iOS: Unity menu **`ZM/DebugKit/打开日志系统`** (or configure presets via **`ZM/DebugKit/调试工具中心`**).
    - WebGL / WeChat Mini Game: add `OPEN_LOG` in `Project Settings -> Player -> WebGL -> Scripting Define Symbols`.
 2. **Unified Control Center + Zero-Code Startup**
-   - Open **`ZMLog/调试工具中心`** to configure per-environment presets (**AutoByBuildEnvironment**: Editor -> Development, Development Build -> Testing, Release -> Release), font scale/custom font, gestures, built-in sanitizer, and DingTalk Webhook, then save.
+   - Open **`ZM/DebugKit/调试工具中心`** to configure per-environment presets (**AutoByBuildEnvironment**: Editor -> Development, Development Build -> Testing, Release -> Release), font scale/custom font, gestures, built-in sanitizer, and DingTalk Webhook, then save.
    - Either toggle **Auto Initialize On Startup** in Control Center, attach **`ZMDebugKit/LogSystem (零代码启动引导器)`** (`FollowControlCenter` by default), or call `Debuger.InitLog()` in code.
 3. **Import Interactive Sample (Optional)**
    - Open **Window -> Package Manager -> ZMDebugKit -> Samples -> Experience Demo (F01-F08) -> Import**, then open `Demo.unity`.
@@ -25,7 +25,7 @@
 
 ## Full Documentation
 
-- Repository & Portal: https://github.com/ZMteacher/DebugerToolkit
+- Repository & Portal: https://github.com/ZMteacher/ZM-DebugerKit
 - Beginner Guide: `docs/BEGINNER_GUIDE.md`
 - API Reference: `docs/API_REFERENCE.md`
 - Team Logging Standards: `docs/LOGGING_STANDARDS.md`

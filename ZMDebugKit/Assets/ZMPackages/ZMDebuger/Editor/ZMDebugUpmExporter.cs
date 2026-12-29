@@ -21,14 +21,8 @@ namespace ZM.DebugerKit
         private static readonly Regex VersionRegex = new Regex("\"version\"\\s*:\\s*\"([^\"]+)\"", RegexOptions.Compiled);
         private static readonly Regex GuidRegex = new Regex("^guid:\\s*([0-9a-fA-F]+)", RegexOptions.Multiline | RegexOptions.Compiled);
 
-        [MenuItem("ZMLog/导出 UPM 安装包 (.tgz)", priority = 90)]
-        public static void ExportUpmTarballMenu()
-        {
-            ExportUpmTarballInternal(interactive: true, out _);
-        }
-
         /// <summary>
-        /// 供 CI / 命令行批处理调用：
+        /// 供仓库维护者 CI / 命令行批处理调用（不在宿主工程菜单栏暴露发包菜单）：
         /// Unity.exe -batchmode -quit -projectPath ... -executeMethod ZM.DebugerKit.ZMDebugUpmExporter.ExportUpmTarballBatch
         /// </summary>
         public static void ExportUpmTarballBatch()

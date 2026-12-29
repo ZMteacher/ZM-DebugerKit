@@ -73,7 +73,7 @@ export const S08QuickStartScene: React.FC<Props> = ({ clip, sceneDurationInFrame
             },
             {
               step: "STEP 2",
-              title: "ZMLog / 打开日志系统",
+              title: "ZM / DebugKit / 打开日志系统",
               desc: "或在「调试工具中心」一键切换 Development / Testing / Release 预设。",
             },
             {
@@ -146,7 +146,7 @@ const QuickStartMockup: React.FC<{ frame: number }> = ({ frame }) => {
             color: "#4ADE80",
           }}
         >
-          https://github.com/ZMteacher/DebugerToolkit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger
+          https://github.com/ZMteacher/ZM-DebugerKit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger
         </div>
       </div>
 

@@ -62,7 +62,7 @@
 
 | 编号 | 模块名称 | 核心作用 | 适用角色 |
 | :--- | :--- | :--- | :--- |
-| **F01** | **可视化调试工具中心** | 菜单 `ZMLog/调试工具中心` 一站式管理配置、切换 `Development / Testing / Release` 三预设、查看差异预览、只读浏览历史 `.log`、查看有效配置来源 | 主程 / 全员 |
+| **F01** | **可视化调试工具中心** | 菜单 `ZM/DebugKit/调试工具中心` 一站式管理配置、切换 `Development / Testing / Release` 三预设、查看差异预览、只读浏览历史 `.log`、查看有效配置来源 | 主程 / 全员 |
 | **F02** | **日志分级与业务模块** | `Trace / Debug / Info / Warning / Error / Fatal / Off` 分级阈值；轻量值类型 `ModuleLogger`（可存 `static readonly`），全局与模块取更严格阈值，被过滤日志不触发 `ToString()` | 业务开发 |
 | **F03** | **限频去重与错误汇总** | `LogOnce`、`LogInterval`、`LogLimited`（均支持显式 Key 版本）+ 可选重复 `Error/Fatal` 窗口汇总，彻底消灭 `Update` 或断线重连日志风暴 | 战斗 / 网络开发 |
 | **F04** | **零分配作用域耗时统计** | `using (Debuger.Measure("Tag", 16f))` 高精度计时，超阈值自动 Warning，全量进入最近 256 样本环形窗并自动汇总 P95 慢调用排行 | 性能优化 |

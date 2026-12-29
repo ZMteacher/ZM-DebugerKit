@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
 import { Backdrop } from "./components/Backdrop";
+import { SoundtrackLayer } from "./components/SoundtrackLayer";
 import { SubtitleOverlay } from "./components/SubtitleOverlay";
 import { THEME } from "./components/theme";
 import { ResolvedScene, TIMELINE } from "./timeline";
@@ -87,6 +88,7 @@ export const ZMDebugKitPromo: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: THEME.bgDeep }}>
+      <SoundtrackLayer />
       {TIMELINE.scenes.map((scene) => (
         <Sequence
           key={scene.id}

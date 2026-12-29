@@ -4,7 +4,9 @@
   "private": true,
   "description": "ZMDebugKit Bilibili Commercial Launch Video Studio (Remotion + AI Voiceover + OBS Drop-in Clips)",
   "scripts": {
-    "studio": "node scripts/sync_clips.mjs && remotion studio src/index.ts",
+    "studio": "node scripts/sync_clips.mjs && node scripts/sync_bgm.mjs && remotion studio src/index.ts",
+    "audio:bgm": ".venv-voice\\Scripts\\python.exe scripts/generate_bgm_sfx.py && node scripts/sync_bgm.mjs",
+    "sync-bgm": "node scripts/sync_bgm.mjs",
     "tts": "node scripts/run_tts.mjs",
     "tts:human": ".venv-voice\\Scripts\\python.exe scripts/sync_human_voice.py",
     "tts:fish": "node scripts/run_tts.mjs --engine fish-audio",
@@ -12,7 +14,7 @@
     "tts:edge": "node scripts/run_tts.mjs --engine edge-tts",
     "tts:test-gpu": "node scripts/run_tts.mjs --smoke-test",
     "sync-clips": "node scripts/sync_clips.mjs",
-    "render:video": "node scripts/sync_clips.mjs && remotion render src/index.ts ZMDebugKitPromo out/ZMDebugKit-Bilibili-1080p60.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "render:video": "node scripts/sync_clips.mjs && node scripts/sync_bgm.mjs && remotion render src/index.ts ZMDebugKitPromo out/ZMDebugKit-Bilibili-1080p60.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
     "render:cover": "remotion still src/index.ts BilibiliCover out/ZMDebugKit-Bilibili-Cover.png",
     "render:all": "npm run render:cover && npm run render:video",
     "typecheck": "tsc --noEmit"

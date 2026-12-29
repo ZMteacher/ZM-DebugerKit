@@ -191,7 +191,7 @@ ProtoBuffConvert.ToJson<T>(T proto);
 | `logHeadFix` | `string` | `"###"` | 统一日志前缀 |
 | `openTime` | `bool` | `true` | 是否附带 `HH:mm:ss-fff` 时间戳 |
 | `showThreadID` | `bool` | `true` | 是否附带托管线程 ID |
-| `showColorName` | `bool` | `true` | 是否在正文显示颜色名称 |
+| `showColorName` | `bool` | `true` | 是否在正文显示颜色通道标签（若该颜色已绑定开发者，则优先输出开发者名称） |
 | `showFPS` | `bool` | `true` | 是否创建轻量 `FrameRateDisplay` 组件 |
 
 ### 2.2 后台有界落盘与容灾保护（桌面 / Android / iOS 生效；WebGL 自动跳过）
@@ -253,19 +253,16 @@ ProtoBuffConvert.ToJson<T>(T proto);
 
 ## 四、Unity Editor 菜单与 CI / 构建脚本 API
 
-### 4.1 全部 Unity 顶部菜单（`ZMLog/*`）
+### 4.1 全部 Unity 顶部菜单（`ZM/DebugKit/*`）
 
 | 菜单路径 | 功能说明 |
 | :--- | :--- |
-| `ZMLog/调试工具中心` | 打开 F01 可视化配置中心（预设切换、差异预览、模块过滤、历史日志浏览、发布检查） |
-| `ZMLog/打开日志系统` | 为 Standalone / Android / iOS / WebGL 添加 `OPEN_LOG` 宏，配合 `LogSystem` 预设组件或 `Debuger.InitLog()` 启用现代磨砂面板 |
-| `ZMLog/关闭日志系统` | 移除 Standalone / Android / iOS / WebGL 的 `OPEN_LOG` 宏并安全清理场景中残留的独立调试面板对象（不碰业务物体） |
-| `ZMLog/打开日志目录` | 在系统文件管理器中打开 `Application.persistentDataPath` 日志目录 |
-| `ZMLog/查看历史日志` | 直接打开调试工具中心并跳转到历史日志只读浏览页 |
-| `ZMLog/检查发布构建配置` | 只读检查当前激活平台与构建场景是否存在 `OPEN_LOG` / 调试面板（`ZMDebugViewer`/`PerformanceOverlay`） / `build_info` 残留 |
-| `ZMLog/配置 Android 日志分享 (一键生成 FileProvider)` | 无损注入零 AndroidX 依赖的 `ZMDebugKitFileProvider` 到 `Assets/Plugins/Android/AndroidManifest.xml` |
-| `ZMLog/一键打 Demo 体验 APK (Android)` | 一键构建 `Demo.unity` 的 Android ARM64 IL2CPP 体验 APK（自动兼容 UPM 导入后的 `Assets/Samples/...` 路径） |
-| `ZMLog/导出 UPM 安装包 (.tgz)` | 校验 `package.json`、`.meta` 与零 DLL 约束后，导出标准 `package/` 根结构的 UPM 离线安装包（`Builds/com.zm.debugkit-<version>.tgz`） |
+| `ZM/DebugKit/调试工具中心` | 打开 F01 可视化配置中心（环境预设切换、日志等级、文件与历史日志只读浏览、开发者颜色、业务模块、性能快照、面板手势与正式发布检查） |
+| `ZM/DebugKit/打开日志目录` | 免开窗口一键在系统文件管理器中打开 `Application.persistentDataPath` 日志目录 |
+| `ZM/DebugKit/打开日志系统` | 为 Standalone / Android / iOS / WebGL 添加 `OPEN_LOG` 宏，配合 `LogSystem` 预设组件或 `Debuger.InitLog()` 启用现代磨砂面板 |
+| `ZM/DebugKit/关闭日志系统` | 移除 Standalone / Android / iOS / WebGL 的 `OPEN_LOG` 宏并安全清理场景中残留的独立调试面板对象（不碰业务物体） |
+| `ZM/DebugKit/配置 Android 日志分享 (一键生成 FileProvider)` | 无损注入零 AndroidX 依赖的 `ZMDebugKitFileProvider` 到 `Assets/Plugins/Android/AndroidManifest.xml` |
+| `ZM/DebugKit/检查发布构建配置` | 只读检查当前激活平台与构建场景是否存在 `OPEN_LOG` / 调试面板（`ZMDebugViewer`/`PerformanceOverlay`） / `build_info` 残留 |
 
 ### 4.2 CI / 自动化构建校验 API（`#if UNITY_EDITOR`）
 

@@ -158,7 +158,17 @@ namespace ZM.DebugerKit.Tests.Editor
 
             DeveloperLogRegistry.Register("[铸梦]", LogColor.Cyan);
             string formatted = Debuger.GenerateLog("登录成功", LogColor.Cyan);
-            Assert.AreEqual("### [铸梦] Cyan 登录成功", formatted);
+            Assert.AreEqual("### [铸梦] 铸梦 登录成功", formatted);
+
+            DeveloperLogRegistry.Register("铸梦", LogColor.Orange);
+            Debuger.cfg.showThreadID = true;
+            string orangeWithThread = Debuger.GenerateLog("初始化成功", LogColor.Orange);
+            Assert.IsTrue(orangeWithThread.Contains(": 铸梦 初始化成功"), orangeWithThread);
+            Assert.IsFalse(orangeWithThread.Contains(": Orange"), orangeWithThread);
+
+            Debuger.cfg.showThreadID = false;
+            string unmappedGreen = Debuger.GenerateLog("普通绿色", LogColor.Green);
+            Assert.AreEqual("### Green 普通绿色", unmappedGreen);
 
             string darkBlue = Debuger.GetUnityColor("hello", LogColor.Darkblue);
             Assert.AreEqual("<color=#00008B>hello</color>", darkBlue);

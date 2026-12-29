@@ -7,6 +7,12 @@ models/
 .env.local
 public/audio/*.mp3
 public/audio/*.wav
+public/bgm/*.mp3
+public/bgm/*.wav
+public/bgm/*.m4a
+public/bgm/*.ogg
+public/bgm/*.flac
+public/bgm/*.aac
 public/clips/*.mp4
 public/clips/*.mov
 public/clips/*.webm

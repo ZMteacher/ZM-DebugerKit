@@ -1,0 +1,9 @@
+{
+  "bgm": {
+    "path": "bgm/zmdebugkit_bgm.mp3",
+    "isCustom": false,
+    "durationSec": 274.18
+  },
+  "sfxTransition": "bgm/sfx_transition.wav",
+  "sfxReveal": "bgm/sfx_reveal.wav"
+}

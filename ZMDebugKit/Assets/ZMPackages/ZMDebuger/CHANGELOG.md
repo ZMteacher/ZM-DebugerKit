@@ -8,11 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.6.0] - 2026-12-25
 
 ### Added
-- Official Unity Package Manager (UPM) package manifest (`com.zm.debugkit`), `Samples~/ExperienceDemo`, `Documentation~`, `LICENSE.md`, and one-click `.tgz` tarball exporter (`ZMLog/导出 UPM 安装包 (.tgz)`).
-- Unified `ZMDebugKitRuntimeSettings` as the Single Source of Truth in `ZMLog/调试工具中心`, adding multi-environment auto routing (`AutoByBuildEnvironment`: Editor -> Development, Development Build -> Testing, Release -> Release), optional zero-component auto initialization (`autoInitializeOnStartup`), consolidated UI/gesture/font/sanitizer/DingTalk fields, deferred `OPEN_LOG` macro sync on Save (zero recompile lag when switching presets), Jenkins/CI dynamic switch API & CLI entrypoints (`ZMDebugKitBuildController`), and slimmed `LogSystem` into a clean zero-overlap bootstrapper (`FollowControlCenter` by default).
+- Official Unity Package Manager (UPM) package manifest (`com.zm.debugkit`), `Samples~/ExperienceDemo`, `Documentation~`, `LICENSE.md`, and `.tgz` tarball packager (`scripts/pack_upm.ps1` / `ZMDebugUpmExporter.ExportUpmTarballBatch`).
+- Unified `ZMDebugKitRuntimeSettings` as the Single Source of Truth in `ZM/DebugKit/调试工具中心`, adding multi-environment auto routing (`AutoByBuildEnvironment`: Editor -> Development, Development Build -> Testing, Release -> Release), optional zero-component auto initialization (`autoInitializeOnStartup`), consolidated UI/gesture/font/sanitizer/DingTalk fields, deferred `OPEN_LOG` macro sync on Save (zero recompile lag when switching presets), Jenkins/CI dynamic switch API & CLI entrypoints (`ZMDebugKitBuildController`), and slimmed `LogSystem` into a clean zero-overlap bootstrapper (`FollowControlCenter` by default).
 - Full WebGL & WeChat Mini Game support via zero-dependency `ZMDebugWebGLBridge.jslib` (auto `wx.setClipboardData`, browser `.log`/`.json` download, automatic ASCII fallback when `viewerFont` is unset, single-threaded memory workbench).
 - Headless silent stress benchmark recorder (`60s` / `360s` / `Manual`) with 60,000-frame buffer, 0 HUD DrawCall interference, and DingTalk Robot HMAC-SHA256 Markdown push.
-- Zero-AndroidX `ZMDebugKitFileProvider` + one-click Android Manifest setup menu (`ZMLog/配置 Android 日志分享`) and iOS `ZMDebugShareBridge.mm`.
+- Zero-AndroidX `ZMDebugKitFileProvider` + one-click Android Manifest setup menu (`ZM/DebugKit/配置 Android 日志分享`) and iOS `ZMDebugShareBridge.mm`.
 - Target FPS cap switcher (`30` / `60` / `120` / `Uncapped`) in runtime Settings tab, and disabled Android Swappy (`androidUseSwappy: 0`) in Demo project settings to prevent 120Hz Android screens from halving `60 FPS` down to `30 FPS`.
 
 ### Changed
@@ -30,6 +30,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.1.3] - 2026-07-01
 
 ### Added
-- Complete F01–F08 diagnostics suite: Visual Control Center (`ZMLog/调试工具中心`), Log Levels & `ModuleLogger`, Rate Limiting (`LogOnce`/`LogInterval`/`LogLimited`), zero-alloc `Debuger.Measure`, shared Performance Monitor & Overlay, F06 Exception Context Snapshots, F07 Modern Runtime Viewer, and F08 `Debuger.Watch` / `IDebugModule`.
+- Complete F01–F08 diagnostics suite: Visual Control Center (`ZM/DebugKit/调试工具中心`), Log Levels & `ModuleLogger`, Rate Limiting (`LogOnce`/`LogInterval`/`LogLimited`), zero-alloc `Debuger.Measure`, shared Performance Monitor & Overlay, F06 Exception Context Snapshots, F07 Modern Runtime Viewer, and F08 `Debuger.Watch` / `IDebugModule`.
 - Read-only `LogBuildValidator` release checks and CI build entry (`BuildPlayerWithValidation`).
 - V3 file ownership verification, bounded dual-priority queue, and fail-closed log sanitization.

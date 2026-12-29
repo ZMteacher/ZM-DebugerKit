@@ -47,7 +47,7 @@ namespace ZM.DebugerKit.Samples
             QualitySettings.vSyncCount = 0;
             Application.targetFrameRate = 60;
 
-            // 若场景已挂载 LogSystem 或开启「免挂自动初始化」，100% 遵循调试工具中心配置（不覆盖纯净模式、钉钉、字号、浮层等设置）；
+            // 若场景已挂载 LogSystem 或开启「免挂自动初始化」，100% 遵循「ZM/DebugKit/调试工具中心」配置（不覆盖纯净模式、钉钉、字号、浮层等设置）；
             // 仅当未挂载 LogSystem 且未生成项目配置资产时，才使用体验场景内置兜底配置初始化。
             if (!Debuger.IsInitialized)
             {

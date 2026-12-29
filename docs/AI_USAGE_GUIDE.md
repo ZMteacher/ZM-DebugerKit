@@ -52,7 +52,7 @@
 让 AI 帮你接入初始化逻辑或编写 Jenkins 打包脚本时，AI 应遵循以下单一配置源约定（已同步写入 `AGENTS.md` 与 `zmdebugkit` Skill）：
 
 1. **优先走「调试工具中心」单一配置源，不重复造配置项**：
-   - 在 `ZMLog/调试工具中心` 配置三套环境档案（`AutoByBuildEnvironment`：`UNITY_EDITOR` → 开发预设、`DEVELOPMENT_BUILD` → 测试预设、正式包 → 正式预设），点击「保存配置」时统一落盘并幂等同步 `OPEN_LOG` 宏（切换草稿不触发重编译）。
+   - 在 `ZM/DebugKit/调试工具中心` 配置三套环境档案（`AutoByBuildEnvironment`：`UNITY_EDITOR` → 开发预设、`DEVELOPMENT_BUILD` → 测试预设、正式包 → 正式预设），点击「保存配置」时统一落盘并幂等同步 `OPEN_LOG` 宏（切换草稿不触发重编译）。
    - 启动时直接调用无参 **`Debuger.InitLog()`**、挂载极简引导器 **`LogSystem`**（默认 `FollowControlCenter`），或在调试中心勾选 **`免挂 LogSystem 自动初始化`**。仅在需要代码级动态定制回调时才传入 `new LogConfig { ... }`。
 2. **Jenkins / CI 打包必须使用 `ZMDebugKitBuildController` 动态控制开关**：
    - 切预设并同步 `OPEN_LOG`：`ZMDebugKitBuildController.SwitchToDevelopment/Testing/Release(targetGroup)` 或 `ZMDebugKitBuildController.ConfigureForJenkinsBuild(...)`。

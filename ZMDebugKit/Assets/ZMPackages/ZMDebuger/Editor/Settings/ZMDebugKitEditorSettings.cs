@@ -192,6 +192,13 @@ namespace ZM.DebugerKit
             ApplyConfiguredDevelopers();
         }
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSplashScreen)]
+        private static void OnBeforeSplashScreenInEditor()
+        {
+            // 兼容开启 Enter Play Mode Options（关闭 Reload Domain）的场景：SubsystemRegistration 清空会话后再次幂等注入开发者映射
+            ApplyConfiguredDevelopers();
+        }
+
         private static void ApplyConfiguredDevelopers()
         {
             ZMDebugKitEditorSettings settings = ZMDebugKitEditorSettings.LoadOrDefault();

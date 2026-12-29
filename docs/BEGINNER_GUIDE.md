@@ -11,7 +11,7 @@
 
 - **Git URL 安装（最省心）**：选 **`Add package from git URL...`**，输入：
   ```text
-  https://github.com/ZMteacher/DebugerToolkit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger
+  https://github.com/ZMteacher/ZM-DebugerKit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger
   ```
 - **离线 `.tgz` 包安装（内网/无网络推荐）**：选 **`Add package from tarball...`**，选择 `com.zm.debugkit-1.6.0.tgz`。
 - **本地磁盘安装**：克隆仓库后选 **`Add package from disk...`**，选择 `ZMDebugKit/Assets/ZMPackages/ZMDebuger/package.json`。
@@ -22,7 +22,7 @@
 在 Unity 顶部菜单栏点击：
 
 ```text
-ZMLog -> 打开日志系统
+ZM -> DebugKit -> 打开日志系统
 ```
 
 这会自动为 **Windows/macOS (Standalone)、Android、iOS** 添加 `OPEN_LOG` 编译宏（如果做 **WebGL / 微信小游戏**，见第 6 步补充加宏）。
@@ -41,7 +41,7 @@ ZMLog -> 打开日志系统
 ## 第 2 步：零代码一键挂载（或写下第一段初始化代码）
 
 ### 方式 A（最简单 · 调试中心统一配置 + 零代码启动）
-1. 点击 Unity 顶部菜单 **`ZMLog/调试工具中心`**，配置多环境预设（默认**按构建环境自动匹配**：编辑器自动用「开发预设」，真机 `Development Build` 自动用「测试预设」，正式包自动用「正式预设」），以及字号、字体、摇一摇、隐藏悬浮球、内置脱敏和钉钉 Webhook，点击右下角 **保存配置**。
+1. 点击 Unity 顶部菜单 **`ZM/DebugKit/调试工具中心`**，配置多环境预设（默认**按构建环境自动匹配**：编辑器自动用「开发预设」，真机 `Development Build` 自动用「测试预设」，正式包自动用「正式预设」），以及字号、字体、摇一摇、隐藏悬浮球、内置脱敏和钉钉 Webhook，点击右下角 **保存配置**。
 2. 任选一种方式完成启动（二选一）：
    - **免挂组件自动启动**：直接在调试工具中心「基础与预设」勾选 **`免挂 LogSystem 自动初始化`**，连场景物体都无需创建；或
    - **挂载引导组件**：在首个启动场景新建空物体 → **Add Component → `ZMDebugKit/LogSystem (零代码启动引导器)`**（默认 `FollowControlCenter`，启动即读取调试中心配置，Inspector 中实时展示各环境命中摘要）。
@@ -58,7 +58,7 @@ public sealed class GameLauncher : MonoBehaviour
 {
     private void Awake()
     {
-        // 最简方式：不传参，直接读取「ZMLog/调试工具中心」的配置（或安全默认值）
+        // 最简方式：不传参，直接读取「ZM/DebugKit/调试工具中心」的配置（或安全默认值）
         Debuger.InitLog();
 
         // 推荐方式：显式开启现代自研磨砂调试面板 + 异常快照
@@ -105,7 +105,7 @@ Debuger.LogCyan("背包数据刷新完成"); // 输出包含 [铸梦]
 点击 Unity 顶部菜单：
 
 ```text
-ZMLog -> 调试工具中心
+ZM -> DebugKit -> 调试工具中心
 ```
 
 这是一个专门为新手和主程设计的可视化面板，不需要背配置项名字：
@@ -233,7 +233,7 @@ public sealed class ShopDebugModule : IDebugModule
 3. 结束后自动弹出体检卡片：均帧、1% Low、P50/P95/P99、卡顿帧数、内存变化、纯游戏 Batches、慢调用排行一清二楚。
 
 ### 5.3 真机把 `.log` 分享到钉钉 / 微信
-- **Android 必做一步**：打包前在 Unity 顶部菜单点击 **`ZMLog -> 配置 Android 日志分享 (一键生成 FileProvider)`**。框架会无损合并内置零 AndroidX 依赖的 `ZMDebugKitFileProvider` 到 `Assets/Plugins/Android/AndroidManifest.xml`。
+- **Android 必做一步**：打包前在 Unity 顶部菜单点击 **`ZM -> DebugKit -> 配置 Android 日志分享 (一键生成 FileProvider)`**。框架会无损合并内置零 AndroidX 依赖的 `ZMDebugKitFileProvider` 到 `Assets/Plugins/Android/AndroidManifest.xml`。
 - **iOS**：无需额外配置，内置原生 `UIActivityViewController` 桥接开箱即用。
 - **真机操作**：打开面板 → **文件** 页 → 点选任意一条日志文件 → 点击 **分析/分享**，选择钉钉或微信即可发送脱敏后的日志或完整 `.log` 附件。
 
@@ -279,9 +279,9 @@ Debuger.InitLog(new LogConfig
 
 正式发商店/提审包之前，务必按这 3 步收尾：
 
-1. 在 Unity 菜单点击 **`ZMLog -> 关闭日志系统`**（如果使用 WebGL，同步检查移除 WebGL 平台的 `OPEN_LOG` 宏），并按 `Ctrl+S` 保存修改过的场景。
+1. 在 Unity 菜单点击 **`ZM -> DebugKit -> 关闭日志系统`**（如果使用 WebGL，同步检查移除 WebGL 平台的 `OPEN_LOG` 宏），并按 `Ctrl+S` 保存修改过的场景。
 2. 如使用了「调试工具中心」，切换为 **Release** 预设并保存。
-3. 点击菜单 **`ZMLog -> 检查发布构建配置`**，确认 Console 输出 **检查通过（无错误、无残留）**。
+3. 点击菜单 **`ZM -> DebugKit -> 检查发布构建配置`**，确认 Console 输出 **检查通过（无错误、无残留）**。
    - 使用 CI 自动打包时，直接设置环境变量 `ZM_DEBUGKIT_RELEASE_BUILD=1` 或调用 `LogBuildValidator.BuildPlayerWithValidation(options, explicitReleaseOverride: true)`，任何日志残留都会自动拦截，彻底杜绝上线事故！
 
 ---
@@ -290,11 +290,11 @@ Debuger.InitLog(new LogConfig
 
 | 现象 | 原因 | 一秒解决 |
 | :--- | :--- | :--- |
-| 写了 `Debuger.Log` 但 Console 没反应 | 没开 `OPEN_LOG` 宏，或没调用 `Debuger.InitLog()` | 点 `ZMLog/打开日志系统`（WebGL 手动加 `OPEN_LOG`），并确保启动先调 `InitLog` |
+| 写了 `Debuger.Log` 但 Console 没反应 | 没开 `OPEN_LOG` 宏，或没调用 `Debuger.InitLog()` | 点 `ZM/DebugKit/打开日志系统`（WebGL 手动加 `OPEN_LOG`），并确保启动先调 `InitLog` |
 | 日志打印出 `{0}` 原文 | `Debuger.Log(string, params object[])` 是直接拼接不是 `string.Format` | 改为 `Debuger.Log("id=", id)` 或 `Debuger.Log($"id={id}")` |
 | 正式包不需要运行时面板或悬浮球 | 默认 `panelMode = DebugPanelMode.ModernViewer` | 初始化或配置中心改为 `DebugPanelMode.Disabled`（正式发布同步移除 `OPEN_LOG` 宏） |
 | 右上角 FPS 悬浮球找不到了 | 开启了纯净隐藏模式，或悬浮球开关被关了 | 摇一摇手机 / 三指长按 / 按 `F12` 唤出主面板 →「设置」页打开「右上角悬浮球」 |
-| Android 点分享只能发文字发不了 `.log` 文件 | 没注入 `FileProvider` 清单 | 点击 `ZMLog/配置 Android 日志分享 (一键生成 FileProvider)` 后重新打 APK |
+| Android 点分享只能发文字发不了 `.log` 文件 | 没注入 `FileProvider` 清单 | 点击 `ZM/DebugKit/配置 Android 日志分享 (一键生成 FileProvider)` 后重新打 APK |
 | `logFileFilter` 脱敏回调里调用 `Application.productName` 崩溃或输出 `[CONTENT FILTER FAILED]` | `logFileFilter` 在后台写入线程执行，不能碰 Unity 主线程 API | 脱敏回调只做纯 C# 字符串/正则处理，勿调用任何 UnityEngine API |
 | 关闭 `OPEN_LOG` 宏后 `Debuger.Watch` 里的高开销 lambda 仍有创建开销 | 返回值 API（`Watch`/`Measure`/`RegisterModule`）不能标 `[Conditional]` | 高频或构造昂贵的实参外包一层 `#if OPEN_LOG ... #endif` |
 | ProtoBuf 协议想看结构但手写拼字段太累 | 没用内置协议转 JSON 工具 | 直接调 `ProtoBuffConvert.ToJson(resp)`，关宏时自动跳过序列化 |

@@ -160,7 +160,7 @@ namespace ZM.DebugerKit
 
         public int callbackOrder => 0;
 
-        [MenuItem("ZMLog/检查发布构建配置")]
+        [MenuItem("ZM/DebugKit/检查发布构建配置", priority = 80)]
         public static void ValidateCurrentTargetReleaseMenu()
         {
             BuildTarget target = EditorUserBuildSettings.activeBuildTarget;
@@ -559,7 +559,7 @@ namespace ZM.DebugerKit
                 if (result.OpenLogEnabled)
                 {
                     result.mErrors.Add(
-                        $"平台 {result.Target}（{result.TargetGroup}）仍启用了脚本宏 {LogEditor.OpenLogSymbol}。修复方式：执行菜单 ZMLog/关闭日志系统 或在 PlayerSettings / 打包脚本宏中移除 {LogEditor.OpenLogSymbol}。");
+                        $"平台 {result.Target}（{result.TargetGroup}）仍启用了脚本宏 {LogEditor.OpenLogSymbol}。修复方式：执行菜单 ZM/DebugKit/关闭日志系统 或在 PlayerSettings / 打包脚本宏中移除 {LogEditor.OpenLogSymbol}。");
                 }
 
                 foreach (DebugPanelSceneFinding finding in result.mResidualDebugPanels)
@@ -611,7 +611,7 @@ namespace ZM.DebugerKit
         {
             string stateText = finding.IsActive ? "激活" : "未激活";
             string kindText = finding.IsPrefabInstance ? "Prefab 实例" : "场景内脚本对象";
-            return $"构建场景 \"{finding.ScenePath}\" 中残留运行时调试面板（路径：{finding.ObjectPath}，状态：{stateText}，类型：{kindText}）。修复方式：打开该场景移除残留调试面板组件（可执行 ZMLog/关闭日志系统，或手动核对移除）并保存场景。";
+            return $"构建场景 \"{finding.ScenePath}\" 中残留运行时调试面板（路径：{finding.ObjectPath}，状态：{stateText}，类型：{kindText}）。修复方式：打开该场景移除残留调试面板组件（可执行 ZM/DebugKit/关闭日志系统，或手动核对移除）并保存场景。";
         }
 
         private static string FormatPanelWarning(BuildTarget target, BuildTargetGroup targetGroup, DebugPanelSceneFinding finding)
@@ -730,7 +730,7 @@ namespace ZM.DebugerKit
 
                     if (asset.HasReleaseBlockingDebugFlags(out List<string> reasons))
                     {
-                        issues.Add($"检测到运行时配置资产 \"{assetPath}\" 仍开启调试选项或固化密钥（{string.Join(", ", reasons)}）。修复方式：在 ZMLog/调试工具中心 切换并保存正式预设，或移除该配置资产后再发布。");
+                        issues.Add($"检测到运行时配置资产 \"{assetPath}\" 仍开启调试选项或固化密钥（{string.Join(", ", reasons)}）。修复方式：在 ZM/DebugKit/调试工具中心 切换并保存正式预设，或移除该配置资产后再发布。");
                     }
                 }
 

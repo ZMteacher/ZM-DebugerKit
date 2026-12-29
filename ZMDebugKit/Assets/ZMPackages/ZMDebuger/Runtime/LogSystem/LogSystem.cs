@@ -4,7 +4,7 @@
 *
 * Description: 支持本地文件写入、自定义颜色日志、FPS实时显示、手机日志运行时查看、日志代码编译剔除、ProtoBuff转Json、日志重定向
 *
-* Author: https://www.yxtown.com/user/38633b977fadc0db8e56483c8ee365a2cafbe96b 铸梦
+* Author: https://github.com/ZMteacher/ZM-DebugerKit 铸梦
 *
 * Date: 2023.8.13
 *
@@ -17,12 +17,12 @@ namespace ZM.DebugerKit
 {
     /// <summary>
     /// <see cref="LogSystem"/> 启动引导模式。
-    /// 默认 <see cref="FollowControlCenter"/> 直接读取「ZMLog/调试工具中心」保存的项目配置资产并按构建环境自动命中预设。
+    /// 默认 <see cref="FollowControlCenter"/> 直接读取「ZM/DebugKit/调试工具中心」保存的项目配置资产并按构建环境自动命中预设。
     /// </summary>
     public enum LogSystemLaunchMode
     {
         /// <summary>
-        /// 推荐默认：完全跟随「ZMLog/调试工具中心」配置资产，并按当前运行环境自动选择对应预设
+        /// 推荐默认：完全跟随「ZM/DebugKit/调试工具中心」配置资产，并按当前运行环境自动选择对应预设
         /// （Editor -> 开发预设，Development Build -> 测试预设，Release -> 正式预设；未生成资产时使用安全内置默认值）。
         /// </summary>
         FollowControlCenter = 0,
@@ -45,7 +45,7 @@ namespace ZM.DebugerKit
 
     /// <summary>
     /// ZMDebugKit 零代码启动引导组件（Bootstrapper）。
-    /// 所有日志等级、落盘限额、异常快照、磨砂面板、手势、字体、脱敏与钉钉推送均在「ZMLog/调试工具中心」统一维护；
+    /// 所有日志等级、落盘限额、异常快照、磨砂面板、手势、字体、脱敏与钉钉推送均在「ZM/DebugKit/调试工具中心」统一维护；
     /// 将本组件挂载到首场景任意物体上即可零代码按环境自动初始化（也可在调试工具中心勾选「免挂组件自动初始化」）。
     /// </summary>
     [AddComponentMenu("ZMDebugKit/LogSystem (零代码启动引导器)")]
@@ -61,7 +61,7 @@ namespace ZM.DebugerKit
             sActiveInstance = null;
         }
 
-        [Header("启动引导（所有参数请在「ZMLog/调试工具中心」统一配置）")]
+        [Header("启动引导（所有参数请在「ZM/DebugKit/调试工具中心」统一配置）")]
         [Tooltip("默认 FollowControlCenter：启动时调用 Debuger.InitLog()，自动读取调试工具中心资产并按当前构建环境命中预设")]
         public LogSystemLaunchMode launchMode = LogSystemLaunchMode.FollowControlCenter;
 
@@ -150,13 +150,13 @@ namespace ZM.DebugerKit
 
             if (emitStartupLog && Debuger.cfg != null)
             {
-                Debuger.LogGreen($"ZMDebugKit initialized Success!, source={Debuger.ActiveConfigSource}, preset={Debuger.ActivePresetKind}, panel={Debuger.cfg.panelMode}");
+                Debuger.LogGreen($"【ZMDebugKit】 initialized Success!, source={Debuger.ActiveConfigSource}, preset={Debuger.ActivePresetKind}, panel={Debuger.cfg.panelMode}");
             }
 #else
 #if UNITY_EDITOR
             if (emitStartupLog)
             {
-                Debug.Log("[ZMDebugKit] OPEN_LOG 宏当前未开启；如需在开发期启用日志，请点击菜单 ZMLog/打开日志系统。");
+                Debug.Log("[ZMDebugKit] OPEN_LOG 宏当前未开启；如需在开发期启用日志，请点击菜单 ZM/DebugKit/打开日志系统。");
             }
 #endif
 #endif

@@ -23,7 +23,7 @@ namespace ZM.DebugerKit
         internal const string ProviderAuthoritySuffix = ".zmdebugkit.fileprovider";
         internal const string ProviderClassName = "com.zm.debugkit.ZMDebugKitFileProvider";
 
-        [MenuItem("ZMLog/配置 Android 日志分享 (一键生成 FileProvider)")]
+        [MenuItem("ZM/DebugKit/配置 Android 日志分享 (一键生成 FileProvider)", priority = 60)]
         public static void SetupAndroidFileProvider()
         {
             try
@@ -42,14 +42,8 @@ namespace ZM.DebugerKit
             }
         }
 
-        [MenuItem("ZMLog/一键打 Demo 体验 APK (Android)")]
-        public static void BuildDemoAndroidApkMenu()
-        {
-            BuildDemoAndroidApkInternal(interactive: true);
-        }
-
         /// <summary>
-        /// 供 CLI 批处理调用：Unity.exe -batchmode -quit -projectPath ... -executeMethod ZM.DebugerKit.ZMDebugAndroidShareSetup.BuildDemoAndroidApkBatch
+        /// 供内部 CLI 批处理验证调用：Unity.exe -batchmode -quit -projectPath ... -executeMethod ZM.DebugerKit.ZMDebugAndroidShareSetup.BuildDemoAndroidApkBatch
         /// </summary>
         public static void BuildDemoAndroidApkBatch()
         {

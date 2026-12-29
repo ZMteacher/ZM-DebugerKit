@@ -9,7 +9,7 @@
 
 **ZMDebugKit** 将分级分模块日志、主线程零 I/O 有界落盘、极低 DrawCall 磨砂 HUD 调试面板、无头静默性能压测、异常现场前后 100 条上下文自动快照、Android/iOS 原生分享（钉钉/微信）、钉钉群机器人 Webhook 推送、WebGL/微信小游戏零依赖桥接、以及 CI 发布红线检查整合进同一套轻量工程工具链。
 
-[教学课程](https://www.yxtown.com/goods/show/46?targetId=70&preview=0) · [作者主页](https://www.yxtown.com/user/38633b977fadc0db8e56483c8ee365a2cafbe96b)
+[GitHub 仓库](https://github.com/ZMteacher/ZM-DebugerKit) · [教学课程](https://www.yxtown.com/goods/show/46?targetId=70&preview=0) · [作者主页](https://www.yxtown.com/user/38633b977fadc0db8e56483c8ee365a2cafbe96b)
 
 ---
 
@@ -52,11 +52,11 @@
 1. **方式 1：Git URL 一键安装（推荐）**
    打开 Unity `Window -> Package Manager` → 点击左上角 **`+`** → **`Add package from git URL...`**，填入：
    ```text
-   https://github.com/ZMteacher/DebugerToolkit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger
+   https://github.com/ZMteacher/ZM-DebugerKit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger
    ```
-   *(或在项目 `Packages/manifest.json` 的 `"dependencies"` 中添加：`"com.zm.debugkit": "https://github.com/ZMteacher/DebugerToolkit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger"`)*
+   *(或在项目 `Packages/manifest.json` 的 `"dependencies"` 中添加：`"com.zm.debugkit": "https://github.com/ZMteacher/ZM-DebugerKit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger"`)*
 2. **方式 2：离线 Tarball 安装（内网/无 Git 推荐）**
-   点击 **`+`** → **`Add package from tarball...`** → 选择已打包好的 `ZMDebugKit/Builds/com.zm.debugkit-1.6.0.tgz`（随时可通过菜单 **`ZMLog/导出 UPM 安装包 (.tgz)`** 或 `scripts/pack_upm.ps1` 重新生成）。
+   点击 **`+`** → **`Add package from tarball...`** → 选择已打包好的 `ZMDebugKit/Builds/com.zm.debugkit-1.6.0.tgz`（仓库维护者随时可通过 `scripts/pack_upm.ps1` 重新生成）。
 3. **方式 3：本地磁盘安装（二次开发推荐）**
    克隆仓库后点击 **`+`** → **`Add package from disk...`** → 选择 `ZMDebugKit/Assets/ZMPackages/ZMDebuger/package.json`。
 
@@ -65,7 +65,7 @@
 
 ### 第 2 步：开启日志系统
 
-- **桌面 / Android / iOS**：点击 Unity 顶部菜单 **`ZMLog/打开日志系统`**（自动为 Standalone / Android / iOS 添加 `OPEN_LOG` 宏），或直接打开可视化配置中心 **`ZMLog/调试工具中心`** 一键切换 `Development / Testing / Release` 预设。
+- **桌面 / Android / iOS**：点击 Unity 顶部菜单 **`ZM/DebugKit/打开日志系统`**（自动为 Standalone / Android / iOS 添加 `OPEN_LOG` 宏），或直接打开可视化配置中心 **`ZM/DebugKit/调试工具中心`** 一键切换 `Development / Testing / Release` 预设。
 - **WebGL / 微信小游戏**：切换到 WebGL 平台后，在 `Project Settings -> Player -> Scripting Define Symbols` 中添加 `OPEN_LOG`（或在自定义构建脚本中调用 `ScriptingDefineSymbols.AddScriptingDefineSymbol(BuildTargetGroup.WebGL, "OPEN_LOG")`）。
 
 > **一键导入官方交互体验场景**：在 `Window -> Package Manager` 选中 **ZMDebugKit** → 展开 **Samples** → 点击 **Experience Demo (F01-F08) -> Import**，打开导入后的 `Demo.unity` 点击 Play 即可直观体验全部功能。
@@ -73,7 +73,7 @@
 ### 第 3 步：调试中心统一配置（单一配置源）+ 零代码启动
 
 - **推荐方式 A（调试工具中心 + 零代码引导）**：
-  1. 点击菜单 **`ZMLog/调试工具中心`**，统一配置各环境预设、字号、字体、手势、内置敏感词脱敏与钉钉 Webhook 并点「保存配置」（默认**按构建环境自动匹配预设**：Unity 编辑器命中 **开发预设**，真机提测包 `Development Build` 命中 **测试预设**，正式包命中 **正式预设**）。
+  1. 点击菜单 **`ZM/DebugKit/调试工具中心`**，统一配置各环境预设、字号、字体、手势、内置敏感词脱敏与钉钉 Webhook 并点「保存配置」（默认**按构建环境自动匹配预设**：Unity 编辑器命中 **开发预设**，真机提测包 `Development Build` 命中 **测试预设**，正式包命中 **正式预设**）。
   2. **二选一自动启动**：
      - 在调试工具中心勾选 **「免挂 LogSystem 自动初始化」**（连场景物体都不用挂）；或
      - 在首个启动场景挂载极简启动引导器 **`ZMDebugKit/LogSystem (零代码启动引导器)`**（默认 `FollowControlCenter`，直接读取调试工具中心资产并按环境生效，不再与调试中心重复配置）。
@@ -139,7 +139,7 @@ public sealed class GameLauncher : MonoBehaviour
 | 平台 | 日志与调试面板 | 后台文件落盘 | 日志导出 / 分享 | 备注 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Windows / macOS** | 完整支持 | 完整支持（Win 含句柄级归属确权） | 导出目录定位 / 剪贴板 / 钉钉 Webhook | 支持 `F12` 快捷键与 Console 双击跳转业务代码 |
-| **Android** | 完整支持 | 完整支持（零主线程 I/O） | 内置零 AndroidX `ZMDebugKitFileProvider` 原生分享到钉钉/微信 + 钉钉 Webhook | 运行 `ZMLog/配置 Android 日志分享` 一键注入清单 |
+| **Android** | 完整支持 | 完整支持（零主线程 I/O） | 内置零 AndroidX `ZMDebugKitFileProvider` 原生分享到钉钉/微信 + 钉钉 Webhook | 运行 `ZM/DebugKit/配置 Android 日志分享` 一键注入清单 |
 | **iOS** | 完整支持 | 完整支持（零主线程 I/O） | 内置 `ZMDebugShareBridge.mm` 调起系统 `UIActivityViewController` + 钉钉 Webhook | 开箱即用，无需第三方插件 |
 | **WebGL 浏览器** | 完整支持 | 自动切内存模式（单线程安全） | `.jslib` 一键下载 `.log`/`.json` + 浏览器剪贴板 | 未传 `viewerFont` 自动切英文防方块字；钉钉直推受浏览器 CORS 限制 |
 | **微信小游戏** | 完整支持 | 自动切内存模式（单线程安全） | `.jslib` 自动调用 `wx.setClipboardData` + 钉钉 Webhook + `fileShareHandler` | 钉钉推送需在小程序后台配置 `https://oapi.dingtalk.com` 合法域名 |
@@ -150,7 +150,7 @@ public sealed class GameLauncher : MonoBehaviour
 
 ### 1. 编辑器可视化配置（防重编译卡顿）
 
-- 在 **`ZMLog/调试工具中心`** 中切换 **开发预设 / 测试预设 / 正式预设** 仅修改草稿视图，**不会中途触发 Unity 脚本重编译**；
+- 在 **`ZM/DebugKit/调试工具中心`** 中切换 **开发预设 / 测试预设 / 正式预设** 仅修改草稿视图，**不会中途触发 Unity 脚本重编译**；
 - 点击右下角 **`保存配置`** 时统一落盘 `Assets/Resources/ZMDebugKitRuntimeSettings.asset` 并幂等同步 **`OPEN_LOG`** 宏（保存「正式预设」自动移除 `OPEN_LOG`，保存「开发/测试预设」自动确保开启 `OPEN_LOG`）。
 - 移除 `OPEN_LOG` 后，所有 `Debuger.InitLog` 与公开 `void Log*` 调用点及实参求值将在编译期彻底消失。
 
@@ -202,7 +202,7 @@ Unity.exe -batchmode -quit -projectPath <项目路径> \
 
 ### 3. 自动只读预检与 CI 强阻断门禁
 
-- **只读预检**：菜单 **`ZMLog/检查发布构建配置`**，以及构建钩子 `LogBuildValidator`。
+- **只读预检**：菜单 **`ZM/DebugKit/检查发布构建配置`**，以及构建钩子 `LogBuildValidator`。
 - **CI 强制门禁**：设置环境变量 `ZM_DEBUGKIT_RELEASE_BUILD=1` 或定义 `ZM_RELEASE_BUILD`，或调用 `LogBuildValidator.BuildPlayerWithValidation(options, explicitReleaseOverride: true)`，一旦检测到 `OPEN_LOG` 未关、场景残留运行时调试面板（`ZMDebugViewer` / `PerformanceOverlay`）、正式档案仍开调试开关或 `build_info` 敏感信息立即阻断出包。
 
 ---

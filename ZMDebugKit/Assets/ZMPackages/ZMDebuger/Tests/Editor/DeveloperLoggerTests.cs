@@ -34,7 +34,8 @@ namespace ZM.DebugerKit.Tests.Editor
             {
                 Debuger.cfg = new LogConfig { logHeadFix = "###", openTime = false, showThreadID = false, showColorName = true };
                 string log = Debuger.GenerateLog("登录成功", LogColor.Cyan);
-                Assert.AreEqual("### [铸梦] Cyan 登录成功", log);
+                Assert.AreEqual("### [铸梦] 铸梦 登录成功", log);
+                Assert.IsFalse(log.Contains("Cyan"), "绑定开发者后 showColorName 应输出开发者名称而非颜色枚举名");
                 Assert.IsFalse(log.Contains("[["));
             }
             finally

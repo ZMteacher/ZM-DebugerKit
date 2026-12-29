@@ -4,7 +4,7 @@
 *
 * Description: 支持本地文件写入、自定义颜色日志、FPS实时显示、手机日志运行时查看、日志代码编译剔除、ProtoBuff转Json、日志重定向
 *
-* Author: https://www.yxtown.com/user/38633b977fadc0db8e56483c8ee365a2cafbe96b 铸梦
+* Author: https://github.com/ZMteacher/ZM-DebugerKit 铸梦
 *
 * Date: 2023.8.13
 *

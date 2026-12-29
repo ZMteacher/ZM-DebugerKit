@@ -4,7 +4,7 @@
 *
 * Description: 支持本地文件写入、自定义颜色日志、FPS实时显示、手机日志运行时查看、日志代码编译剔除、ProtoBuff转Json、日志重定向
 *
-* Author: https://www.yxtown.com/user/38633b977fadc0db8e56483c8ee365a2cafbe96b 铸梦
+* Author: https://github.com/ZMteacher/ZM-DebugerKit 铸梦
 *
 * Date: 2023.8.13
 *
@@ -22,13 +22,13 @@ namespace ZM.DebugerKit
     {
         internal const string OpenLogSymbol = "OPEN_LOG";
 
-        [MenuItem("ZMLog/打开日志系统")]
+        [MenuItem("ZM/DebugKit/打开日志系统", priority = 40)]
         public static void LoadReport()
         {
             OpenLogSystemInScene(EditorSceneManager.GetActiveScene(), updateDefineSymbols: true);
         }
 
-        [MenuItem("ZMLog/关闭日志系统")]
+        [MenuItem("ZM/DebugKit/关闭日志系统", priority = 41)]
         public static void CloseReport()
         {
             CloseLogSystemInLoadedScenes(updateDefineSymbols: true);
