@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="tog_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14233C"/>
+      <stop offset="52%" stop-color="#0B1323"/>
+      <stop offset="100%" stop-color="#070C16"/>
+    </linearGradient>
+    <linearGradient id="tog_border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.72"/>
+    </linearGradient>
+    <radialGradient id="tog_rad" cx="28%" cy="20%" r="72%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="58%" stop-color="#0EA5E9" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tog_cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5F3FC"/>
+      <stop offset="52%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="tog_teal" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="tog_soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="tog_amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="tog_glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="tog_smglow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Z-Prism Obsidian Squircle Base -->
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#tog_bg)" stroke="url(#tog_border)" stroke-width="6"/>
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#tog_rad)"/>
+  <rect x="52" y="52" width="408" height="408" rx="94" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2"/>
+  
+  <!-- Upper ON Switch Pill -->
+  <rect x="104" y="152" width="304" height="128" rx="64" fill="url(#tog_soft)" stroke="url(#tog_cyan)" stroke-width="10"/>
+  <!-- Active cyan-emerald inner glow track -->
+  <rect x="116" y="164" width="280" height="104" rx="52" fill="url(#tog_teal)" opacity="0.28"/>
+  <!-- Checkmark inside left side of ON track -->
+  <polyline points="154,218 176,240 218,194" fill="none" stroke="#ECFEFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glowing Active Knob on right -->
+  <circle cx="342" cy="216" r="46" fill="url(#tog_cyan)" filter="url(#tog_smglow)"/>
+  <circle cx="342" cy="216" r="24" fill="url(#tog_amber)" filter="url(#tog_glow)"/>
+  <circle cx="342" cy="216" r="10" fill="#FEF3C7"/>
+  <!-- Subtle secondary OFF mini track below to emphasize toggle pair -->
+  <rect x="156" y="316" width="200" height="56" rx="28" fill="#0C172B" stroke="#64748B" stroke-opacity="0.55" stroke-width="6"/>
+  <circle cx="186" cy="344" r="18" fill="#64748B" opacity="0.75"/>
+
+</svg>

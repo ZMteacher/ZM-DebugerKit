@@ -1,263 +1,257 @@
 # ZMDebugKit
 
-> 面向 Unity 商业项目的一体化运行时日志与调试工具箱。
+> 面向 Unity 商业项目的全平台、零外部依赖运行时日志与性能调试工具箱。
 
-[![Unity](https://img.shields.io/badge/Unity-2021.3%20LTS-000000?logo=unity)](https://unity.com/releases/editor/whats-new/2021.3.38)
-[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Standalone-2563eb)](#核心能力)
-[![Language](https://img.shields.io/badge/Language-C%23-512BD4?logo=csharp)](https://learn.microsoft.com/dotnet/csharp/)
-[![Build](https://img.shields.io/badge/Release-Conditional%20Log%20Stripping-16a34a)](#发布版本日志剔除)
+[![Unity](https://img.shields.io/badge/Unity-2021.3%20%7C%202022.3%20%7C%20Unity%206-000000?logo=unity)](https://unity.com/)
+[![Platform](https://img.shields.io/badge/Platform-Win%20%7C%20Mac%20%7C%20Android%20%7C%20iOS%20%7C%20WebGL%20%7C%20%E5%BE%AE%E4%BF%A1%E5%B0%8F%E6%B8%B8%E6%88%8F-2563eb)](#全平台兼容一览)
+[![ZeroDeps](https://img.shields.io/badge/Runtime%20Dependencies-Zero-0ea5e9)](#核心优势)
+[![Release](https://img.shields.io/badge/Release-Conditional%20Log%20Stripping-16a34a)](#正式上线防泄露保障)
 
-ZMDebugKit 将日志输出、后台文件落盘、移动端日志查看、FPS 监控、开发者标识、ProtoBuf 数据可视化以及发布版本日志剔除整合到同一套工作流中。它既服务于日常开发，也适用于 Android、iOS 真机调试与商业项目的发布性能治理。
+**ZMDebugKit** 将分级分模块日志、主线程零 I/O 有界落盘、极低 DrawCall 磨砂 HUD 调试面板、无头静默性能压测、异常现场前后 100 条上下文自动快照、Android/iOS 原生分享（钉钉/微信）、钉钉群机器人 Webhook 推送、WebGL/微信小游戏零依赖桥接、以及 CI 发布红线检查整合进同一套轻量工程工具链。
 
 [教学课程](https://www.yxtown.com/goods/show/46?targetId=70&preview=0) · [作者主页](https://www.yxtown.com/user/38633b977fadc0db8e56483c8ee365a2cafbe96b)
 
 ---
 
-## 核心能力
+## 文档导航地图（按你的身份直接跳转）
 
-| 能力 | 说明 | 典型场景 |
-| --- | --- | --- |
-| 子线程日志落盘 | 通过线程安全队列接收 Unity 日志，由独立后台线程写入 UTF-8 日志文件 | 真机问题追踪、测试日志留档 |
-| 自定义彩色日志 | 内置多种颜色快捷接口，支持在 Unity Console 中快速识别业务类型 | 网络、战斗、资源等模块分类 |
-| Android / iOS 日志面板 | 在运行中的应用内查看、筛选、复制和保存日志 | 无法连接开发机时的移动端排查 |
-| FPS 实时显示 | 初始化时按配置自动创建常驻 FPS 监视器 | 性能调优、测试验收 |
-| 编译期日志剔除 | 基于 `Conditional("OPEN_LOG")`，关闭宏后调用点不进入编译产物 | 上线包性能与体积治理 |
-| ProtoBuf 转 JSON | 将协议对象格式化为 JSON 后输出，便于检查字段和值 | 网络协议联调 |
-| 开发者归属日志 | 将开发者 TAG 与颜色通道绑定，多人协作时可定位日志责任人 | 团队开发、跨模块联调 |
-| Console 跳转重定向 | 双击自定义日志时跳过封装层，定位到实际业务调用位置 | 提升编辑器排错效率 |
+| 你现在想做什么 | 推荐阅读 |
+| :--- | :--- |
+| **第一次接触，想 5 分钟跑通并学会日常用法** | [新手使用教程](docs/BEGINNER_GUIDE.md) |
+| **了解它比 `Debug.Log` 强在哪、有哪些黑科技** | [产品优势与功能全景介绍](docs/FEATURES_AND_ADVANTAGES.md) |
+| **查具体方法签名、`LogConfig` 参数、菜单与 CI 接口** | [完整 API 参考手册](docs/API_REFERENCE.md) |
+| **给团队落地日志分级、命名、性能与隐私规范** | [日志系统使用规范](docs/LOGGING_STANDARDS.md) |
+| **让 AI 助手（Antigravity / Cursor / Claude / Copilot）写对日志、帮你分析日志** | [AI 辅助编程使用规范](docs/AI_USAGE_GUIDE.md) · [AGENTS.md](AGENTS.md) · [开发接入 Skill](.agents/skills/zmdebugkit/SKILL.md) · [日志排错 Skill](.agents/skills/zmdebugkit-log-diagnose/SKILL.md) |
 
-## 快速开始
+---
 
-### 1. 导入框架
+## 核心优势
 
-将以下目录完整复制到目标 Unity 工程：
+| 维度 | Unity 原生 `Debug.Log` | 传统开源日志面板 | ZMDebugKit |
+| :--- | :---: | :---: | :---: |
+| **正式包真正零开销**（连参数求值与拼接都剔除） | 不支持 | 仅运行时判断 | **`[Conditional("OPEN_LOG")]` 编译期彻底剔除** |
+| **启动主线程零磁盘 I/O / 防 OOM** | 无落盘 | 常见主线程写盘或无限缓存 | **双优先级有界队列 + 单后台线程按字节轮转与懒清理** |
+| **低端机 HUD 渲染开销** | 无面板 | 常暴涨 100~200+ DrawCall | **单纹理贴图合批 + SDF 矢量图标 + 纯净 0-DrawCall 隐藏模式** |
+| **消除性能监测“观察者效应”** | 无 | 开着面板测不准真帧率 | **无头静默压测录帧（自动隐藏 HUD，输出 P50/P95/P99/1% Low/纯游戏 Batches）** |
+| **异常上下文还原** | 仅一条报错堆栈 | 需人工翻找 | **自动原子捕获异常前 100 条日志 + 性能快照，30 秒同类合并** |
+| **移动端真机日志回传研发** | 需连数据线拉取 | 导出困难 | **Android 零 AndroidX `FileProvider` / iOS 系统分享到钉钉微信 + 钉钉 Webhook 直推** |
+| **WebGL / 微信小游戏支持** | 基础控制台 | 多因多线程/IO 报错 | **内置 `.jslib` 零依赖桥接：浏览器直下文件、小游戏自动调 `wx.setClipboardData`、无字体自动切英文防方块字** |
+| **防误删与隐私脱敏** | 无 | 无 | **V3 归属确权防误删 + 失败封闭脱敏（回调异常输出 `[CONTENT FILTER FAILED]` 绝不泄密）** |
+| **外部包依赖** | — | 常强依赖 UGUI / TMP / AndroidX | **`ZM.DebugerKit.asmdef` 零外部包依赖，即插即用** |
 
-```text
-Assets/ZMPackages/ZMDebuger
-```
+> 更详细的技术原理解析与场景剧本请阅读 [产品优势与功能全景介绍](docs/FEATURES_AND_ADVANTAGES.md)。
 
-框架已包含 `Newtonsoft.Json.dll`、移动端 Reporter 预制体及示例场景，不要只复制 `LogSystem` 子目录。
+---
 
-> 当前工程验证版本为 Unity `2021.3.38f1c1`。其他 Unity 版本建议在接入后进行一次 Android、iOS 与目标桌面平台的构建验证。
+## 3 分钟极速上手
 
-### 2. 打开日志系统
+### 第 1 步：通过 Unity Package Manager (UPM) 安装
 
-在 Unity 顶部菜单选择：
+推荐直接通过 **Unity Package Manager** 安装 `com.zm.debugkit`（支持以下任意一种方式）：
 
-```text
-ZMLog/打开日志系统
-```
+1. **方式 1：Git URL 一键安装（推荐）**
+   打开 Unity `Window -> Package Manager` → 点击左上角 **`+`** → **`Add package from git URL...`**，填入：
+   ```text
+   https://github.com/ZMteacher/DebugerToolkit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger
+   ```
+   *(或在项目 `Packages/manifest.json` 的 `"dependencies"` 中添加：`"com.zm.debugkit": "https://github.com/ZMteacher/DebugerToolkit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger"`)*
+2. **方式 2：离线 Tarball 安装（内网/无 Git 推荐）**
+   点击 **`+`** → **`Add package from tarball...`** → 选择已打包好的 `ZMDebugKit/Builds/com.zm.debugkit-1.6.0.tgz`（随时可通过菜单 **`ZMLog/导出 UPM 安装包 (.tgz)`** 或 `scripts/pack_upm.ps1` 重新生成）。
+3. **方式 3：本地磁盘安装（二次开发推荐）**
+   克隆仓库后点击 **`+`** → **`Add package from disk...`** → 选择 `ZMDebugKit/Assets/ZMPackages/ZMDebuger/package.json`。
 
-该操作会：
+> 零第三方托管 DLL 依赖、零外部 UPM 包依赖，直接安装即可编译运行，绝不与宿主项目的 `Newtonsoft.Json` 或其他插件发生冲突。
+> 若旧项目希望直接源码拷贝，依然可以直接复制 `ZMDebugKit/Assets/ZMPackages/ZMDebuger` 目录。
 
-1. 为 Standalone、Android 和 iOS 添加 `OPEN_LOG` 脚本宏。
-2. 在当前场景中创建 `Reporter` 对象。
-3. 保存当前场景并刷新资源数据库。
+### 第 2 步：开启日志系统
 
-在首个启动场景中初始化日志：
+- **桌面 / Android / iOS**：点击 Unity 顶部菜单 **`ZMLog/打开日志系统`**（自动为 Standalone / Android / iOS 添加 `OPEN_LOG` 宏），或直接打开可视化配置中心 **`ZMLog/调试工具中心`** 一键切换 `Development / Testing / Release` 预设。
+- **WebGL / 微信小游戏**：切换到 WebGL 平台后，在 `Project Settings -> Player -> Scripting Define Symbols` 中添加 `OPEN_LOG`（或在自定义构建脚本中调用 `ScriptingDefineSymbols.AddScriptingDefineSymbol(BuildTargetGroup.WebGL, "OPEN_LOG")`）。
+
+> **一键导入官方交互体验场景**：在 `Window -> Package Manager` 选中 **ZMDebugKit** → 展开 **Samples** → 点击 **Experience Demo (F01-F08) -> Import**，打开导入后的 `Demo.unity` 点击 Play 即可直观体验全部功能。
+
+### 第 3 步：调试中心统一配置（单一配置源）+ 零代码启动
+
+- **推荐方式 A（调试工具中心 + 零代码引导）**：
+  1. 点击菜单 **`ZMLog/调试工具中心`**，统一配置各环境预设、字号、字体、手势、内置敏感词脱敏与钉钉 Webhook 并点「保存配置」（默认**按构建环境自动匹配预设**：Unity 编辑器命中 **开发预设**，真机提测包 `Development Build` 命中 **测试预设**，正式包命中 **正式预设**）。
+  2. **二选一自动启动**：
+     - 在调试工具中心勾选 **「免挂 LogSystem 自动初始化」**（连场景物体都不用挂）；或
+     - 在首个启动场景挂载极简启动引导器 **`ZMDebugKit/LogSystem (零代码启动引导器)`**（默认 `FollowControlCenter`，直接读取调试工具中心资产并按环境生效，不再与调试中心重复配置）。
+- **方式 B（代码初始化）**：在你的启动脚本 `Awake()` 中调用 `Debuger.InitLog()`（无参自动读取调试中心按环境匹配的预设）或显式传入 `Debuger.InitLog(new LogConfig { ... })`：
 
 ```csharp
+using UnityEngine;
 using ZM.DebugerKit;
 
-public class GameLauncher : UnityEngine.MonoBehaviour
+public sealed class GameLauncher : MonoBehaviour
 {
+    private static readonly ModuleLogger NetLog = Debuger.GetLogger("Network");
+
     private void Awake()
     {
-#if OPEN_LOG
+        // 极简初始化：不传参时自动优先读取「调试工具中心」保存的配置资产，否则用内置安全默认值
         Debuger.InitLog(new LogConfig
         {
             openLog = true,
-            openTime = true,
-            showThreadID = true,
-            showColorName = true,
             logSave = true,
-            showFPS = true
+            showFPS = true,
+            enableExceptionSnapshots = true,
+            panelMode = DebugPanelMode.ModernViewer // 推荐使用现代磨砂自研面板
         });
-#endif
+
+        Debuger.Log("游戏启动完成");
+        Debuger.LogGreen("资源初始化成功");
+        NetLog.Info("连接网关成功, rtt=", 32, "ms");
+
+        // 耗时统计（超 16ms 自动告警，全量计入 P95 慢调用排行）
+        using (Debuger.Measure("GameLauncher.Init", 16f))
+        {
+            InitSubsystems();
+        }
     }
+
+    private void Update()
+    {
+        // 高频循环防刷屏：每 2 秒最多打印一次，自动汇报期间抑制条数
+        Debuger.LogInterval(2f, "心跳同步中", LogLevel.Debug, "Network");
+    }
+
+    private void InitSubsystems() { }
 }
 ```
 
-> `InitLog` 受 `OPEN_LOG` 条件编译控制。请在业务日志产生之前完成初始化，并只初始化一次。
+> **重要提醒**：带 `params object[]` 的重载执行**顺序拼接**而非 `string.Format`。例如 `Debuger.Log("uid=", 1001)` 输出 `uid=1001`；不要写 `{0}` 占位符。
 
-### 3. 输出日志
+---
 
-```csharp
-Debuger.Log("Player connected: ", playerId);
-Debuger.LogWarning("Asset load is slower than expected.");
-Debuger.LogError("Login failed, errorCode = ", errorCode);
+## 运行时操控方式一览
 
-Debuger.LogGreen("Resource module initialized.");
-Debuger.LogYellow("Network latency is high.");
-Debuger.LogRed("Battle state is invalid.");
-Debuger.LogCyan("Protocol response received.");
-```
+开启 `DebugPanelMode.ModernViewer` 后，可在各平台随时操控面板：
 
-## 初始化配置
+- **桌面端**：按 **`F12`** 切换主调试面板，或点击可拖拽的右上角 **FPS 胶囊**。
+- **手机端（Android / iOS）**：点击/拖拽右上角 **FPS 胶囊**、**摇一摇手机**、或**三指长按屏幕**均可唤出/收起面板（纯净隐藏模式下可关闭悬浮胶囊实现 0 遮挡 + 0 DrawCall）。
+- **7 大诊断页签**：`日志`（虚拟滚动/搜索/折叠/导出）· `性能`（FPS/1% Low/内存/Batches/慢调用/无头压测）· `快照`（异常前后 100 条上下文）· `文件`（本地日志预览、原生分享、钉钉直推；WebGL/小游戏自动切内存导出工作台）· `监视`（`Debuger.Watch` 4Hz 实时数据）· `模块`（`IDebugModule` 业务自定义面板）· `设置`（字号、悬浮球、摇一摇、脱敏配置来源）。
 
-`LogConfig` 控制日志系统的运行行为：
+---
 
-| 字段 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `openLog` | `bool` | `true` | 运行时总开关；关闭后 `Debuger` 不再输出日志 |
-| `logHeadFix` | `string` | `"###"` | 每条日志的统一前缀 |
-| `openTime` | `bool` | `true` | 是否附加 `HH:mm:ss-fff` 时间 |
-| `showThreadID` | `bool` | `true` | 是否附加托管线程 ID |
-| `logSave` | `bool` | `true` | 是否启用本地文件写入 |
-| `showFPS` | `bool` | `true` | 是否创建 FPS 实时显示组件 |
-| `showColorName` | `bool` | `true` | 是否在文本中显示颜色枚举名称 |
-| `logFileSavePath` | `string` | `Application.persistentDataPath + "/"` | 日志文件保存目录，只读属性 |
-| `logFileName` | `string` | 产品名 + 时间戳 + `.log` | 本次运行的日志文件名，只读属性 |
+## 全平台兼容一览
 
-默认日志路径为：
+| 平台 | 日志与调试面板 | 后台文件落盘 | 日志导出 / 分享 | 备注 |
+| :--- | :---: | :---: | :---: | :--- |
+| **Windows / macOS** | 完整支持 | 完整支持（Win 含句柄级归属确权） | 导出目录定位 / 剪贴板 / 钉钉 Webhook | 支持 `F12` 快捷键与 Console 双击跳转业务代码 |
+| **Android** | 完整支持 | 完整支持（零主线程 I/O） | 内置零 AndroidX `ZMDebugKitFileProvider` 原生分享到钉钉/微信 + 钉钉 Webhook | 运行 `ZMLog/配置 Android 日志分享` 一键注入清单 |
+| **iOS** | 完整支持 | 完整支持（零主线程 I/O） | 内置 `ZMDebugShareBridge.mm` 调起系统 `UIActivityViewController` + 钉钉 Webhook | 开箱即用，无需第三方插件 |
+| **WebGL 浏览器** | 完整支持 | 自动切内存模式（单线程安全） | `.jslib` 一键下载 `.log`/`.json` + 浏览器剪贴板 | 未传 `viewerFont` 自动切英文防方块字；钉钉直推受浏览器 CORS 限制 |
+| **微信小游戏** | 完整支持 | 自动切内存模式（单线程安全） | `.jslib` 自动调用 `wx.setClipboardData` + 钉钉 Webhook + `fileShareHandler` | 钉钉推送需在小程序后台配置 `https://oapi.dingtalk.com` 合法域名 |
 
-```csharp
-Application.persistentDataPath
-```
+---
 
-不同平台的实际目录由 Unity 决定。调试时可输出 `Application.persistentDataPath` 获取当前设备的准确路径。
+## 正式上线防泄露与 Jenkins / CI 动态控制
 
-## API 速查
+### 1. 编辑器可视化配置（防重编译卡顿）
 
-### Debuger
+- 在 **`ZMLog/调试工具中心`** 中切换 **开发预设 / 测试预设 / 正式预设** 仅修改草稿视图，**不会中途触发 Unity 脚本重编译**；
+- 点击右下角 **`保存配置`** 时统一落盘 `Assets/Resources/ZMDebugKitRuntimeSettings.asset` 并幂等同步 **`OPEN_LOG`** 宏（保存「正式预设」自动移除 `OPEN_LOG`，保存「开发/测试预设」自动确保开启 `OPEN_LOG`）。
+- 移除 `OPEN_LOG` 后，所有 `Debuger.InitLog` 与公开 `void Log*` 调用点及实参求值将在编译期彻底消失。
 
-`Debuger` 是业务层的主要入口。
+### 2. Jenkins / CI 自动化打包动态开关（`ZMDebugKitBuildController`）
 
-| API | 说明 |
-| --- | --- |
-| `InitLog(LogConfig config = null)` | 初始化文件日志与 FPS 模块；不传参数时使用默认配置 |
-| `RegisterDeveloper(string developerTag, LogColor color)` | 将一个开发者 TAG 绑定到颜色通道 |
-| `Log(object obj)` | 输出普通日志 |
-| `Log(string message, params object[] args)` | 依次拼接参数并输出普通日志 |
-| `LogWarning(object obj)` | 输出警告日志 |
-| `LogWarning(string message, params object[] args)` | 拼接参数并输出警告日志 |
-| `LogError(object obj)` | 输出错误日志 |
-| `LogError(string message, params object[] args)` | 拼接参数并输出错误日志 |
-| `LogGreen/Yellow/Orange/Red/Blue/Magenta/Cyan(object msg)` | 输出指定颜色的普通日志 |
+商业项目通常由 Jenkins / GitLab CI 统一出包，可在构建管线中通过 **C# 代码** 或 **Unity CLI `-executeMethod`** 动态切换预设与 `OPEN_LOG` 宏（全部幂等，未变化不触发多余编译）：
 
-> 带 `params object[]` 的接口执行的是顺序拼接，而不是 `string.Format`。例如 `Debuger.Log("HP: ", hp)`。
-
-### LogColor
-
-可用颜色：`None`、`Blue`、`Cyan`、`Darkblue`、`Green`、`Grey`、`Orange`、`Purple`、`Magenta`、`Red`、`Yellow`。
-
-当前公开的颜色快捷方法覆盖：`Blue`、`Cyan`、`Green`、`Orange`、`Magenta`、`Red`、`Yellow`。
-
-### ProtoBuffConvert
+**方式 A：在打包脚本（`BuildPipeline.BuildPlayer` 前）用代码控制**
 
 ```csharp
+using System;
+using UnityEditor;
 using ZM.DebugerKit;
 
-ProtoBuffConvert.ToJson(loginResponse);
+// 1. 一键切换预设（同步写入运行时配置资产并自动开关 OPEN_LOG 宏）
+ZMDebugKitBuildController.SwitchToDevelopment(BuildTargetGroup.Android);
+ZMDebugKitBuildController.SwitchToTesting(BuildTargetGroup.Android);
+ZMDebugKitBuildController.SwitchToRelease(BuildTargetGroup.Android);
+
+// 2. 仅单独动态开关 OPEN_LOG 宏（targetGroup 传 null 则同步 Standalone/Android/iOS/WebGL + 当前平台）
+ZMDebugKitBuildController.SetOpenLogEnabled(enabled: false, targetGroup: BuildTargetGroup.Android);
+
+// 3. Jenkins 打包管线一站式配置（钉钉密钥建议从 CI 环境变量注入，切勿提交到代码库）
+ZMDebugKitBuildController.ConfigureForJenkinsBuild(
+    preset: DebugPresetKind.Testing,
+    target: BuildTarget.Android,
+    autoRouteByEnvironment: true,
+    autoInitializeOnStartup: false,
+    openLogOverride: null,
+    dingTalkWebhookUrl: Environment.GetEnvironmentVariable("DINGTALK_URL"),
+    dingTalkSecret: Environment.GetEnvironmentVariable("DINGTALK_SEC"));
 ```
 
-`ToJson<T>(T proto)` 使用 Newtonsoft.Json 将对象以缩进格式序列化，再通过 `Debuger.Log` 输出。虽然类名为 `ProtoBuffConvert`，该方法接受任意可被 Newtonsoft.Json 序列化的泛型对象。
+**方式 B：Jenkins 命令行直接调用（无需写包装脚本）**
 
-## 开发者归属日志
+```bash
+# 通用入口：支持命令行参数或环境变量（ZM_DEBUGKIT_PRESET / ZM_DEBUGKIT_OPEN_LOG / ZM_DEBUGKIT_TARGET / ZM_DEBUGKIT_ROUTING / ZM_DEBUGKIT_AUTO_INIT）
+Unity.exe -batchmode -quit -projectPath <项目路径> \
+  -executeMethod ZM.DebugerKit.ZMDebugKitBuildController.CliApplyPreset \
+  -zmDebugPreset=Release -zmDebugTarget=Android
 
-通过颜色建立开发者日志通道：
-
-```csharp
-Debuger.RegisterDeveloper("铸梦", LogColor.Cyan);
-Debuger.RegisterDeveloper("客户端-A", LogColor.Green);
-
-Debuger.LogCyan("登录模块初始化完成");
-Debuger.LogGreen("背包数据同步完成");
+# 常用无参快捷入口（同步所有受管平台）
+# -executeMethod ZM.DebugerKit.ZMDebugKitBuildController.CliSwitchToDevelopment
+# -executeMethod ZM.DebugerKit.ZMDebugKitBuildController.CliSwitchToTesting
+# -executeMethod ZM.DebugerKit.ZMDebugKitBuildController.CliSwitchToRelease
+# -executeMethod ZM.DebugerKit.ZMDebugKitBuildController.CliEnableOpenLog
+# -executeMethod ZM.DebugerKit.ZMDebugKitBuildController.CliDisableOpenLog
 ```
 
-输出示意：
+### 3. 自动只读预检与 CI 强阻断门禁
+
+- **只读预检**：菜单 **`ZMLog/检查发布构建配置`**，以及构建钩子 `LogBuildValidator`。
+- **CI 强制门禁**：设置环境变量 `ZM_DEBUGKIT_RELEASE_BUILD=1` 或定义 `ZM_RELEASE_BUILD`，或调用 `LogBuildValidator.BuildPlayerWithValidation(options, explicitReleaseOverride: true)`，一旦检测到 `OPEN_LOG` 未关、场景残留运行时调试面板（`ZMDebugViewer` / `PerformanceOverlay`）、正式档案仍开调试开关或 `build_info` 敏感信息立即阻断出包。
+
+---
+
+## 工程目录结构
 
 ```text
-### [铸梦] 14:32:08-126 ThreadID 1: Cyan 登录模块初始化完成
-### [客户端-A] 14:32:08-130 ThreadID 1: Green 背包数据同步完成
+ZMDebugerToolkit/
+├─ README.md                                 # 仓库总览门户（本文件）
+├─ AGENTS.md                                 # AI 编码代理全局项目规则（Antigravity/Codex/Cursor 通用）
+├─ .agents/skills/
+│  ├─ zmdebugkit/                            # Skill：ZMDebugKit 接入、开发、配置与发布流程
+│  └─ zmdebugkit-log-diagnose/               # Skill：基于导出日志、异常快照与压测报告智能排错
+├─ docs/
+│  ├─ FEATURES_AND_ADVANTAGES.md             # 产品优势、横向对比与功能全景
+│  ├─ BEGINNER_GUIDE.md                      # 零基础保姆级新手使用教程
+│  ├─ API_REFERENCE.md                       # 全量公开 API、LogConfig、菜单与 CI 参考手册
+│  ├─ LOGGING_STANDARDS.md                   # 团队日志分级、命名、性能与脱敏工程规范
+│  └─ AI_USAGE_GUIDE.md                      # AI 辅助编程使用规范与 Prompt 模板库
+├─ scripts/
+│  └─ pack_upm.ps1                           # CLI 一键校验并导出标准 UPM .tgz 安装包
+└─ ZMDebugKit/
+   ├─ Assets/Samples/ZMDebugKit/             # 本仓库本地演示工程的 Demo.unity 副本
+   └─ Assets/ZMPackages/ZMDebuger/           # 标准 UPM 包根目录 (com.zm.debugkit)
+      ├─ package.json / CHANGELOG.md / LICENSE.md / README.md
+      ├─ Documentation~/                     # UPM 隐藏文档入口
+      ├─ Samples~/ExperienceDemo/            # UPM 标准隐藏示例（Package Manager 一键 Import）
+      ├─ Editor/                             # 菜单、配置中心(F01)、Console 跳转、Android 分享配置、UPM 导出、发布校验
+      ├─ Runtime/
+      │  ├─ ZM.DebugerKit.asmdef             # 零外部依赖运行时程序集
+      │  ├─ LogSystem/                       # Debuger、LogSystem 零代码启动引导器、统一运行时配置资产、LogConfig、事件总线、F02/F03
+      │  ├─ Diagnostics/                     # 作用域计时(F04)、性能监控中心与无头压测(F05)
+      │  ├─ Snapshots/                       # 异常现场前后上下文快照(F06)
+      │  ├─ Export/                          # 异步可取消脱敏导出、原生分享、钉钉 Webhook
+      │  ├─ Presentation/                    # 磨砂深色视觉体系、SDF 矢量图标、2-DC 合批与跨平台桥接
+      │  ├─ Viewer/                          # 自研虚拟化低 DrawCall 调试面板(F07)
+      │  ├─ Extensions/                      # Debuger.Watch 与 IDebugModule 扩展系统(F08)
+      │  ├─ ToolKit/                         # 有界队列、V3 清单确权、字节轮转、FPS、零依赖 ProtoBuffConvert
+      │  └─ Plugins/                         # Android FileProvider / iOS ShareBridge / WebGL jslib（零第三方 DLL）
+      └─ Tests/                              # EditMode 与 PlayMode 自动化回归测试
 ```
 
-使用约束：
+---
 
-- `LogColor.None` 不能注册为开发者通道。
-- 同一种颜色只能绑定一个开发者 TAG。
-- TAG 会移除方括号、尖括号和控制字符，最大长度为 32 个字符。
-- 应在首次输出对应颜色日志之前完成注册。
+## 高频排错速查
 
-## 子线程本地日志写入
-
-启用 `logSave` 后，框架通过 `Application.logMessageReceivedThreaded` 捕获 Unity 日志，并写入线程安全队列。后台线程 `ZMLogFileWriter` 负责批量取出、写入和刷新文件，避免在主线程同步执行磁盘 I/O。
-
-日志文件包含：
-
-- 日志级别：`Log`、`Warning`、`Error`、`Assert` 或 `Exception`。
-- 毫秒级时间。
-- 日志正文。
-- 非空的调用堆栈。
-
-应用退出或日志组件销毁时，框架会停止接收新日志、清空待写队列并关闭文件流，确保已接收的日志尽可能完整落盘。
-
-## 移动端日志查看
-
-执行 `ZMLog/打开日志系统` 后，框架会在当前场景加入 `Reporter`。构建到 Android 或 iOS 后，可在应用运行时查看日志、警告、错误、场景、内存与 FPS 等信息，并进行过滤、复制和保存。
-
-接入建议：
-
-- 将 Reporter 放在应用最先启动的场景。
-- 真机发布前确认 Reporter 的唤起方式不会与游戏手势冲突。
-- 正式上线包如果不需要运行时调试面板，请使用菜单关闭日志系统并重新构建。
-
-## 发布版本日志剔除
-
-业务日志方法标记了：
-
-```csharp
-[System.Diagnostics.Conditional("OPEN_LOG")]
-```
-
-选择 Unity 菜单：
-
-```text
-ZMLog/关闭日志系统
-```
-
-框架会从 Standalone、Android、iOS 移除 `OPEN_LOG`，并删除当前场景中的 `Reporter`。重新编译或构建后，`Debuger.Log*` 与 `Debuger.InitLog` 的调用点不会进入编译结果，可减少字符串构造、方法调用和日志输出带来的运行时开销。
-
-> 关闭菜单只处理名为 `Reporter` 的场景对象和 `OPEN_LOG` 宏。请在发布前检查所有启动场景，并执行一次干净的正式构建验证。
-
-## 常见问题
-
-### 调用了 `Debuger.Log` 但没有输出
-
-请依次检查：
-
-1. 当前目标平台是否定义了 `OPEN_LOG`。
-2. 是否已调用 `Debuger.InitLog`。
-3. `LogConfig.openLog` 是否为 `true`。
-
-### 没有生成本地日志文件
-
-确认 `LogConfig.logSave = true`，并检查控制台初始化时输出的 `logFilePath`。文件名包含应用产品名和初始化时刻。
-
-### 点击日志没有跳到业务代码
-
-日志重定向仅在 Unity Editor 内工作。请确认 Console 当前获得焦点，并且日志是通过 `Debuger` 输出的。
-
-### ProtoBuf 转 JSON 报序列化异常
-
-`ProtoBuffConvert` 最终使用 Newtonsoft.Json。请检查对象是否存在循环引用、不可访问成员或自定义转换需求。
-
-## 目录结构
-
-```text
-Assets/ZMPackages/ZMDebuger
-├─ Editor/                  # 菜单、宏管理、Console 跳转
-├─ Runtime/
-│  ├─ LogSystem/           # Debuger、LogConfig、开发者日志通道
-│  ├─ ToolKit/             # 文件写入、FPS、ProtoBuf 转 JSON
-│  ├─ Unity-Logs-Viewer/   # Android / iOS 运行时日志面板
-│  └─ Plugins/             # Newtonsoft.Json
-└─ Samples/                # 示例场景
-```
-
-## 教学与支持
-
-- [ZMDebugKit 教学课程](https://www.yxtown.com/goods/show/46?targetId=70&preview=0)
-- [铸梦课程主页](https://www.yxtown.com/user/38633b977fadc0db8e56483c8ee365a2cafbe96b)
-
-如果你将本工具用于团队项目，建议统一约定颜色对应的业务模块或开发者，并把 `OPEN_LOG` 的启闭纳入测试包与发布包的构建流程。
+- **调用了 `Debuger.Log` 但控制台没有任何输出？**
+  依次检查：① 当前目标平台是否包含 `OPEN_LOG` 宏（WebGL 需单独确认）；② 是否已调用 `Debuger.InitLog(...)`；③ `Debuger.cfg.openLog` 是否为 `true` 及当前 `minLogLevel` 是否高于该日志等级。
+- **WebGL / 微信小游戏里中文变成英文或方块？**
+  未传 `LogConfig.viewerFont` 时，框架会自动切为无乱码英文 UI；如需中文界面，请将项目内置中文字体（`Font`）赋给 `cfg.viewerFont`。
+- **Console 双击日志没有跳转到业务代码？**
+  日志重定向仅在 Unity Editor 生效，且需 Console 窗口处于焦点状态；解析失败会自动回退 Unity 默认打开逻辑。

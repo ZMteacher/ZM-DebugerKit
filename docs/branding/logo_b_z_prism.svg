@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="b_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14233C"/>
+      <stop offset="52%" stop-color="#0B1323"/>
+      <stop offset="100%" stop-color="#070C16"/>
+    </linearGradient>
+    <linearGradient id="b_border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="b_z1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5F3FC"/>
+      <stop offset="50%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="b_z2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <radialGradient id="b_rad" cx="30%" cy="22%" r="72%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#0EA5E9" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="b_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Squircle Glass App Tile -->
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#b_bg)" stroke="url(#b_border)" stroke-width="6"/>
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#b_rad)"/>
+  <!-- Inner thin glass rim -->
+  <rect x="52" y="52" width="408" height="408" rx="94" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2"/>
+  <!-- Subtle crosshair diagnostic grid -->
+  <line x1="256" y1="78" x2="256" y2="106" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+  <line x1="256" y1="406" x2="256" y2="434" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+  <line x1="78" y1="256" x2="106" y2="256" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+  <line x1="406" y1="256" x2="434" y2="256" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+  <!-- Folded Geometric Ribbon Z Prism -->
+  <!-- Top horizontal bar -->
+  <path d="M138 144 L360 144 C374 144 382 158 373 170 L344 206 L154 206 C140 206 130 194 130 180 L130 154 C130 148 134 144 138 144 Z"
+        fill="url(#b_z1)"/>
+  <!-- Diagonal luminous beam -->
+  <path d="M368 152 L198 358 L142 358 L312 152 Z" fill="url(#b_z2)" filter="url(#b_glow)"/>
+  <path d="M368 152 L198 358 L142 358 L312 152 Z" fill="url(#b_z1)" opacity="0.92"/>
+  <!-- Bottom bar + Terminal underscore -->
+  <path d="M150 306 L342 306 C356 306 368 318 368 332 L368 356 C368 363 362 368 356 368 L148 368 C134 368 126 353 135 342 Z"
+        fill="url(#b_z2)"/>
+  <!-- Terminal Prompt Chevron ">" carved on left -->
+  <path d="M122 224 L158 256 L122 288" fill="none" stroke="#ECFEFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <!-- Crisp Amber Telemetry Beacon -->
+  <circle cx="378" cy="256" r="19" fill="#F59E0B" filter="url(#b_glow)"/>
+  <circle cx="378" cy="256" r="10" fill="#FEF3C7"/>
+</svg>

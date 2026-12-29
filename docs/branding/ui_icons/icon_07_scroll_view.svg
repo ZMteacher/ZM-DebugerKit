@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sv_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14233C"/>
+      <stop offset="52%" stop-color="#0B1323"/>
+      <stop offset="100%" stop-color="#070C16"/>
+    </linearGradient>
+    <linearGradient id="sv_border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.72"/>
+    </linearGradient>
+    <radialGradient id="sv_rad" cx="28%" cy="20%" r="72%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="58%" stop-color="#0EA5E9" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sv_cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5F3FC"/>
+      <stop offset="52%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="sv_teal" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="sv_soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="sv_amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="sv_glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="sv_smglow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Z-Prism Obsidian Squircle Base -->
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#sv_bg)" stroke="url(#sv_border)" stroke-width="6"/>
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#sv_rad)"/>
+  <rect x="52" y="52" width="408" height="408" rx="94" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2"/>
+  
+  <!-- Main Viewport Container -->
+  <rect x="98" y="102" width="316" height="308" rx="32" fill="#091324" stroke="url(#sv_cyan)" stroke-width="9"/>
+  <!-- List Item 1 (Active Highlighted) -->
+  <rect x="124" y="128" width="218" height="60" rx="15" fill="url(#sv_soft)" stroke="url(#sv_cyan)" stroke-width="5"/>
+  <rect x="144" y="148" width="128" height="20" rx="10" fill="url(#sv_cyan)"/>
+  <!-- List Item 2 -->
+  <rect x="124" y="204" width="218" height="60" rx="15" fill="#112039" stroke="#22D3EE" stroke-opacity="0.34" stroke-width="4"/>
+  <rect x="144" y="224" width="156" height="20" rx="10" fill="#67E8F9" opacity="0.60"/>
+  <!-- List Item 3 (Partially Clipped / Fading to suggest scroll overflow) -->
+  <rect x="124" y="280" width="218" height="60" rx="15" fill="#0E1B31" stroke="#22D3EE" stroke-opacity="0.20" stroke-width="4" opacity="0.76"/>
+  <rect x="144" y="300" width="104" height="20" rx="10" fill="#67E8F9" opacity="0.38"/>
+  <!-- Integrated Right Scrollbar Track + Amber Thumb -->
+  <rect x="364" y="128" width="24" height="248" rx="12" fill="#132440"/>
+  <rect x="364" y="152" width="24" height="98" rx="12" fill="url(#sv_amber)" filter="url(#sv_glow)"/>
+  <!-- Bottom fade scroll hint chevron (ample breathing room above bottom frame) -->
+  <polyline points="212,364 233,380 254,364" fill="none" stroke="#22D3EE" stroke-opacity="0.75" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

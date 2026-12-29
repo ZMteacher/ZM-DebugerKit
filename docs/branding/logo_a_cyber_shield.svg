@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="a_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#132238"/>
+      <stop offset="55%" stop-color="#0B1322"/>
+      <stop offset="100%" stop-color="#070C17"/>
+    </linearGradient>
+    <linearGradient id="a_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="48%" stop-color="#06B6D4"/>
+      <stop offset="82%" stop-color="#0EA5E9" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="a_gloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="a_zm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFEFF"/>
+      <stop offset="60%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="a_pulse" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.25"/>
+      <stop offset="30%" stop-color="#22D3EE"/>
+      <stop offset="62%" stop-color="#34D399"/>
+      <stop offset="80%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="a_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="a_soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Ambient subtle aura -->
+  <path d="M256 32 L434 108 L434 268 C434 374 356 446 256 482 C156 446 78 374 78 268 L78 108 Z"
+        fill="#06B6D4" fill-opacity="0.10" filter="url(#a_soft)"/>
+  <!-- Main Shield -->
+  <path d="M256 36 L430 110 L430 266 C430 368 354 438 256 474 C158 438 82 368 82 266 L82 110 Z"
+        fill="url(#a_bg)" stroke="url(#a_rim)" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Inner specular bevel -->
+  <path d="M256 54 L412 120 L412 264 C412 356 344 420 256 454 C168 420 100 356 100 264 L100 120 Z"
+        fill="url(#a_gloss)" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Top cyan crown highlight bar -->
+  <path d="M188 74 L256 46 L324 74" fill="none" stroke="#67E8F9" stroke-width="4" stroke-linecap="round" opacity="0.85" filter="url(#a_glow)"/>
+  <!-- Geometric ZM Monogram -->
+  <!-- Z -->
+  <path d="M134 164 L224 164 L144 264 L228 264" fill="none" stroke="url(#a_zm)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- M -->
+  <path d="M262 264 L262 164 L318 228 L374 164 L374 264" fill="none" stroke="url(#a_zm)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Performance Pulse Line -->
+  <path d="M116 336 L186 336 L208 304 L236 372 L266 286 L292 348 L314 322 L334 336 L396 336"
+        fill="none" stroke="url(#a_pulse)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" filter="url(#a_glow)"/>
+  <!-- Amber status beacon dot -->
+  <circle cx="318" cy="112" r="9" fill="#FBBF24" filter="url(#a_glow)"/>
+  <circle cx="318" cy="112" r="4.5" fill="#FEF3C7"/>
+  <!-- Subtle cyan accent ticks -->
+  <circle cx="256" cy="422" r="5" fill="#22D3EE" opacity="0.85"/>
+</svg>

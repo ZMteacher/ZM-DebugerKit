@@ -1,2 +1,48 @@
-Library/
-Logs/
+# Unity generated directories
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+ZMDebugKit/[Ll]ibrary/
+ZMDebugKit/[Tt]emp/
+ZMDebugKit/[Oo]bj/
+ZMDebugKit/[Ll]ogs/
+ZMDebugKit/[Uu]ser[Ss]ettings/
+ZMDebugKit/[Mm]emoryCaptures/
+
+# Local developer-only ZMDebugKit Editor mapping (never shipped in Release)
+ZMDebugKit/ProjectSettings/ZMDebugKitEditorSettings.json
+
+# IDE & generated project files
+.vs/
+.idea/
+ZMDebugKit/.vs/
+ZMDebugKit/.idea/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.DotSettings.user
+
+# Local test APKs & Player builds (keep packaged UPM .tgz release artifact)
+ZMDebugKit/Builds/*
+!ZMDebugKit/Builds/*.tgz
+*.apk
+*.aab
+*.ipa
+
+# Python / Script caches
+__pycache__/
+*.py[cod]

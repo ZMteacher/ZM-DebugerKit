@@ -1,54 +1,50 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
 namespace ZM.DebugerKit
 {
-public enum LogColor
-{
-    /// <summary>
-    /// Ĭ����ɫ
-    /// </summary>
-    None,
-    /// <summary>
-    /// ��ɫ
-    /// </summary>
-    Blue,
-    /// <summary>
-    /// ��ɫ
-    /// </summary>
-    Cyan,
-    /// <summary>
-    /// ����ɫ
-    /// </summary>
-    Darkblue,
-    /// <summary>
-    /// ��ɫ
-    /// </summary>
-    Green,
-    /// <summary>
-    /// ��ɫ
-    /// </summary>
-    Grey,
-    /// <summary>
-    /// �Ȼ�ɫ
-    /// </summary>
-    Orange,
-    /// <summary>
-    /// ��ɫ
-    /// </summary>
-    Purple,
-    /// <summary>
-    /// ���ɫ
-    /// </summary>
-    Magenta,
-    /// <summary>
-    /// ��ɫ
-    /// </summary>
-    Red,
-    /// <summary>
-    /// ��ɫ
-    /// </summary>
-    Yellow,
-}
+    public enum LogColor
+    {
+        /// <summary>
+        /// 默认颜色
+        /// </summary>
+        None,
+        /// <summary>
+        /// 蓝色
+        /// </summary>
+        Blue,
+        /// <summary>
+        /// 青色
+        /// </summary>
+        Cyan,
+        /// <summary>
+        /// 深蓝色
+        /// </summary>
+        Darkblue,
+        /// <summary>
+        /// 绿色
+        /// </summary>
+        Green,
+        /// <summary>
+        /// 灰色
+        /// </summary>
+        Grey,
+        /// <summary>
+        /// 橙黄色
+        /// </summary>
+        Orange,
+        /// <summary>
+        /// 紫色
+        /// </summary>
+        Purple,
+        /// <summary>
+        /// 品红色
+        /// </summary>
+        Magenta,
+        /// <summary>
+        /// 红色
+        /// </summary>
+        Red,
+        /// <summary>
+        /// 黄色
+        /// </summary>
+        Yellow,
+    }
 }

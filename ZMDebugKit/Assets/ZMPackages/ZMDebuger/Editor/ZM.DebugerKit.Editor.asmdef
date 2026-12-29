@@ -1,0 +1,18 @@
+{
+    "name": "ZM.DebugerKit.Editor",
+    "rootNamespace": "ZM.DebugerKit",
+    "references": [
+        "ZM.DebugerKit"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

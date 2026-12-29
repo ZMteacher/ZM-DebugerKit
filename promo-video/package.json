@@ -1,0 +1,31 @@
+{
+  "name": "zmdebugkit-promo-video",
+  "version": "1.6.0",
+  "private": true,
+  "description": "ZMDebugKit Bilibili Commercial Launch Video Studio (Remotion + AI Voiceover + OBS Drop-in Clips)",
+  "scripts": {
+    "studio": "node scripts/sync_clips.mjs && remotion studio src/index.ts",
+    "tts": "node scripts/run_tts.mjs",
+    "tts:human": ".venv-voice\\Scripts\\python.exe scripts/sync_human_voice.py",
+    "tts:fish": "node scripts/run_tts.mjs --engine fish-audio",
+    "tts:clone": "node scripts/run_tts.mjs --engine f5-tts",
+    "tts:edge": "node scripts/run_tts.mjs --engine edge-tts",
+    "tts:test-gpu": "node scripts/run_tts.mjs --smoke-test",
+    "sync-clips": "node scripts/sync_clips.mjs",
+    "render:video": "node scripts/sync_clips.mjs && remotion render src/index.ts ZMDebugKitPromo out/ZMDebugKit-Bilibili-1080p60.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "render:cover": "remotion still src/index.ts BilibiliCover out/ZMDebugKit-Bilibili-Cover.png",
+    "render:all": "npm run render:cover && npm run render:video",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.286",
+    "@remotion/cli": "^4.0.286",
+    "@remotion/media-utils": "^4.0.286"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "typescript": "^5.7.3"
+  }
+}

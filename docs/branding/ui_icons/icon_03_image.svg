@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="img_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14233C"/>
+      <stop offset="52%" stop-color="#0B1323"/>
+      <stop offset="100%" stop-color="#070C16"/>
+    </linearGradient>
+    <linearGradient id="img_border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.72"/>
+    </linearGradient>
+    <radialGradient id="img_rad" cx="28%" cy="20%" r="72%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="58%" stop-color="#0EA5E9" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="img_cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5F3FC"/>
+      <stop offset="52%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="img_teal" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="img_soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="img_amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="img_glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="img_smglow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Z-Prism Obsidian Squircle Base -->
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#img_bg)" stroke="url(#img_border)" stroke-width="6"/>
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#img_rad)"/>
+  <rect x="52" y="52" width="408" height="408" rx="94" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2"/>
+  
+  <!-- Outer Frame -->
+  <rect x="102" y="118" width="308" height="276" rx="34" fill="url(#img_soft)" stroke="url(#img_cyan)" stroke-width="10"/>
+  <!-- Clip interior mountains -->
+  <clipPath id="img_clip">
+    <rect x="112" y="128" width="288" height="256" rx="26"/>
+  </clipPath>
+  <g clip-path="url(#img_clip)">
+    <!-- Back mountain -->
+    <polygon points="222,388 326,232 424,388" fill="url(#img_teal)" opacity="0.72"/>
+    <!-- Front luminous mountain -->
+    <polygon points="94,388 214,208 338,388" fill="url(#img_cyan)" opacity="0.92"/>
+    <!-- Geometric ridge highlight -->
+    <polygon points="214,208 242,250 214,264 190,244" fill="#ECFEFF" opacity="0.65"/>
+  </g>
+  <!-- Warm Amber Glowing Sun -->
+  <circle cx="316" cy="190" r="28" fill="url(#img_amber)" filter="url(#img_glow)"/>
+  <circle cx="316" cy="190" r="14" fill="#FEF3C7"/>
+  <!-- Top-left corner specular accent -->
+  <path d="M134 152 L174 152" stroke="#ECFEFF" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/>
+
+</svg>

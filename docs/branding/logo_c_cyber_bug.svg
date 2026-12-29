@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="c_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#132238"/>
+      <stop offset="100%" stop-color="#070D19"/>
+    </linearGradient>
+    <linearGradient id="c_ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="c_wing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A5F"/>
+      <stop offset="100%" stop-color="#0C172B"/>
+    </linearGradient>
+    <linearGradient id="c_cyan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A5F3FC"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="c_amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="55%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="c_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Dark Circular Medallion -->
+  <circle cx="256" cy="256" r="222" fill="url(#c_bg)" stroke="url(#c_ring)" stroke-width="6"/>
+  <!-- Inner Radar Reticle Ring -->
+  <circle cx="256" cy="256" r="192" fill="none" stroke="#22D3EE" stroke-opacity="0.24" stroke-width="2.5" stroke-dasharray="28 16"/>
+  <!-- 4 Cardinal Scope Ticks -->
+  <line x1="256" y1="44" x2="256" y2="76" stroke="#67E8F9" stroke-width="5" stroke-linecap="round"/>
+  <line x1="256" y1="436" x2="256" y2="468" stroke="#67E8F9" stroke-width="5" stroke-linecap="round"/>
+  <line x1="44" y1="256" x2="76" y2="256" stroke="#67E8F9" stroke-width="5" stroke-linecap="round"/>
+  <line x1="436" y1="256" x2="468" y2="256" stroke="#67E8F9" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Geometric Cyber-Beetle Legs (6 symmetrical angled circuit traces) -->
+  <g stroke="#22D3EE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+    <!-- Top pair -->
+    <polyline points="178,194 134,164 114,174"/>
+    <polyline points="334,194 378,164 398,174"/>
+    <!-- Mid pair -->
+    <polyline points="162,256 106,256"/>
+    <polyline points="350,256 406,256"/>
+    <!-- Bottom pair -->
+    <polyline points="174,318 130,350 112,340"/>
+    <polyline points="338,318 382,350 400,340"/>
+    <!-- Antennae -->
+    <polyline points="228,134 202,98 184,98"/>
+    <polyline points="284,134 310,98 328,98"/>
+  </g>
+  <!-- Leg terminal nodes -->
+  <g fill="#67E8F9">
+    <circle cx="114" cy="174" r="6"/><circle cx="398" cy="174" r="6"/>
+    <circle cx="106" cy="256" r="6"/><circle cx="406" cy="256" r="6"/>
+    <circle cx="112" cy="340" r="6"/><circle cx="400" cy="340" r="6"/>
+    <circle cx="184" cy="98" r="5"/><circle cx="328" cy="98" r="5"/>
+  </g>
+
+  <!-- Head Cap -->
+  <path d="M210 170 C210 134 302 134 302 170 L292 188 L220 188 Z"
+        fill="url(#c_wing)" stroke="url(#c_cyan)" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Left Wing Shell -->
+  <path d="M248 196 L186 206 C158 228 158 312 186 356 C206 384 232 396 248 400 Z"
+        fill="url(#c_wing)" stroke="url(#c_cyan)" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Right Wing Shell -->
+  <path d="M264 196 L326 206 C354 228 354 312 326 356 C306 384 280 396 264 400 Z"
+        fill="url(#c_wing)" stroke="url(#c_cyan)" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Subtle inner wing tech ribs -->
+  <path d="M188 258 L234 276" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+  <path d="M194 314 L234 328" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+  <path d="M324 258 L278 276" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+  <path d="M318 314 L278 328" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+  <!-- Central Amber Diagnostic Core Diamond -->
+  <polygon points="256,222 288,266 256,310 224,266" fill="url(#c_amber)" filter="url(#c_glow)"/>
+  <polygon points="256,240 274,266 256,292 238,266" fill="#FEF3C7"/>
+</svg>

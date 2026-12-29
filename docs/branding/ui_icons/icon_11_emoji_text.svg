@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="etxt_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14233C"/>
+      <stop offset="52%" stop-color="#0B1323"/>
+      <stop offset="100%" stop-color="#070C16"/>
+    </linearGradient>
+    <linearGradient id="etxt_border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.72"/>
+    </linearGradient>
+    <radialGradient id="etxt_rad" cx="28%" cy="20%" r="72%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="58%" stop-color="#0EA5E9" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="etxt_cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5F3FC"/>
+      <stop offset="52%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="etxt_teal" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="etxt_soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="etxt_amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="etxt_glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="etxt_smglow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Z-Prism Obsidian Squircle Base -->
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#etxt_bg)" stroke="url(#etxt_border)" stroke-width="6"/>
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#etxt_rad)"/>
+  <rect x="52" y="52" width="408" height="408" rx="94" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2"/>
+  
+  <!-- Left Bold Prism "T" Typography -->
+  <rect x="102" y="136" width="186" height="38" rx="14" fill="url(#etxt_cyan)"/>
+  <rect x="174" y="162" width="42" height="196" rx="14" fill="url(#etxt_teal)"/>
+  <rect x="174" y="162" width="42" height="196" rx="14" fill="url(#etxt_cyan)" opacity="0.8"/>
+  <rect x="142" y="328" width="106" height="30" rx="12" fill="url(#etxt_teal)"/>
+  <!-- Inline Rich Text Lines Bottom Right -->
+  <rect x="262" y="294" width="136" height="20" rx="10" fill="#67E8F9" opacity="0.72"/>
+  <rect x="262" y="330" width="98" height="20" rx="10" fill="#67E8F9" opacity="0.45"/>
+  <!-- Glowing Amber Inline Emoji Badge Top Right -->
+  <circle cx="340" cy="204" r="64" fill="url(#etxt_amber)" filter="url(#etxt_glow)"/>
+  <!-- Expressive eyes & grin -->
+  <circle cx="318" cy="192" r="8" fill="#0B1323"/>
+  <circle cx="362" cy="192" r="8" fill="#0B1323"/>
+  <path d="M312 216 Q340 246 368 216" fill="none" stroke="#0B1323" stroke-width="9" stroke-linecap="round"/>
+  <!-- Tiny cyan sparkle star -->
+  <path d="M276 122 L282 138 L298 144 L282 150 L276 166 L270 150 L254 144 L270 138 Z" fill="#A5F3FC" filter="url(#etxt_smglow)"/>
+
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="inp_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14233C"/>
+      <stop offset="52%" stop-color="#0B1323"/>
+      <stop offset="100%" stop-color="#070C16"/>
+    </linearGradient>
+    <linearGradient id="inp_border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.72"/>
+    </linearGradient>
+    <radialGradient id="inp_rad" cx="28%" cy="20%" r="72%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="58%" stop-color="#0EA5E9" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="inp_cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5F3FC"/>
+      <stop offset="52%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="inp_teal" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="inp_soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="inp_amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="inp_glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="inp_smglow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Z-Prism Obsidian Squircle Base -->
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#inp_bg)" stroke="url(#inp_border)" stroke-width="6"/>
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#inp_rad)"/>
+  <rect x="52" y="52" width="408" height="408" rx="94" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2"/>
+  
+  <!-- Focused Input Box -->
+  <rect x="92" y="172" width="328" height="168" rx="34" fill="#081121" stroke="url(#inp_cyan)" stroke-width="10"/>
+  <!-- Subtle top focus highlight -->
+  <path d="M134 190 L378 190" stroke="#67E8F9" stroke-opacity="0.34" stroke-width="4" stroke-linecap="round"/>
+  <!-- Typed text bars (representing user input) -->
+  <rect x="128" y="232" width="118" height="24" rx="12" fill="url(#inp_cyan)"/>
+  <rect x="128" y="272" width="76" height="16" rx="8" fill="#67E8F9" opacity="0.46"/>
+  <!-- Glowing Amber Vertical I-Beam Text Caret (solid rects avoid 0-width gradient bbox bug) -->
+  <g filter="url(#inp_glow)">
+    <rect x="256" y="204" width="46" height="12" rx="6" fill="#FDE68A"/>
+    <rect x="272" y="208" width="14" height="96" rx="7" fill="url(#inp_amber)"/>
+    <rect x="256" y="296" width="46" height="12" rx="6" fill="#FDE68A"/>
+    <rect x="276" y="216" width="6" height="80" rx="3" fill="#FEF3C7" opacity="0.72"/>
+  </g>
+  <!-- Placeholder dots to right of caret -->
+  <circle cx="334" cy="256" r="9" fill="#22D3EE" opacity="0.38"/>
+  <circle cx="366" cy="256" r="9" fill="#22D3EE" opacity="0.24"/>
+
+</svg>

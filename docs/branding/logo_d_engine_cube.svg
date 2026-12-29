@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="d_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14243D"/>
+      <stop offset="100%" stop-color="#070C17"/>
+    </linearGradient>
+    <linearGradient id="d_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.8"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="d_top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="d_left" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E223C"/>
+      <stop offset="100%" stop-color="#081122"/>
+    </linearGradient>
+    <linearGradient id="d_right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#152B49"/>
+      <stop offset="100%" stop-color="#0B162A"/>
+    </linearGradient>
+    <linearGradient id="d_edge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5F3FC"/>
+      <stop offset="55%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <filter id="d_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Rounded Glass Base -->
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#d_bg)" stroke="url(#d_rim)" stroke-width="6"/>
+  <rect x="52" y="52" width="408" height="408" rx="94" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="2"/>
+  <!-- Isometric Unity-inspired Engine Cube -->
+  <!-- Top face -->
+  <polygon points="256,102 392,178 256,254 120,178" fill="url(#d_top)" stroke="url(#d_edge)" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Left face -->
+  <polygon points="120,178 256,254 256,406 120,330" fill="url(#d_left)" stroke="url(#d_edge)" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Right face -->
+  <polygon points="392,178 256,254 256,406 392,330" fill="url(#d_right)" stroke="url(#d_edge)" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Terminal ">_" on left face -->
+  <polyline points="150,256 178,278 150,296" fill="none" stroke="#67E8F9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="190" y1="306" x2="226" y2="326" stroke="#22D3EE" stroke-width="11" stroke-linecap="round"/>
+  <!-- Performance Bar Equalizer on right face -->
+  <g stroke-linecap="round" stroke-width="12">
+    <line x1="292" y1="336" x2="292" y2="294" stroke="#22D3EE"/>
+    <line x1="318" y1="322" x2="318" y2="256" stroke="#34D399"/>
+    <line x1="344" y1="308" x2="344" y2="232" stroke="#FBBF24" filter="url(#d_glow)"/>
+    <line x1="368" y1="294" x2="368" y2="262" stroke="#22D3EE"/>
+  </g>
+  <!-- Top face luminous Z glyph -->
+  <path d="M214 166 L296 166 L220 202 L300 202" fill="none" stroke="#ECFEFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#d_glow)"/>
+  <!-- Glowing vertex dot -->
+  <circle cx="256" cy="254" r="10" fill="#FBBF24" filter="url(#d_glow)"/>
+</svg>

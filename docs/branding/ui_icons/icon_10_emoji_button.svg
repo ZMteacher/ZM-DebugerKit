@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="ebtn_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14233C"/>
+      <stop offset="52%" stop-color="#0B1323"/>
+      <stop offset="100%" stop-color="#070C16"/>
+    </linearGradient>
+    <linearGradient id="ebtn_border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.72"/>
+    </linearGradient>
+    <radialGradient id="ebtn_rad" cx="28%" cy="20%" r="72%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="58%" stop-color="#0EA5E9" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ebtn_cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5F3FC"/>
+      <stop offset="52%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="ebtn_teal" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="ebtn_soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="ebtn_amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="ebtn_glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="ebtn_smglow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Z-Prism Obsidian Squircle Base -->
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#ebtn_bg)" stroke="url(#ebtn_border)" stroke-width="6"/>
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#ebtn_rad)"/>
+  <rect x="52" y="52" width="408" height="408" rx="94" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2"/>
+  
+  <!-- Sleek Pill Button Base -->
+  <rect x="94" y="156" width="324" height="184" rx="44" fill="url(#ebtn_soft)" stroke="url(#ebtn_cyan)" stroke-width="10"/>
+  <!-- Specular pill sheen -->
+  <path d="M142 176 L370 176" stroke="#ECFEFF" stroke-opacity="0.42" stroke-width="5" stroke-linecap="round"/>
+  <!-- Glowing Emoji Face on Left-Center -->
+  <circle cx="212" cy="248" r="58" fill="url(#ebtn_amber)" filter="url(#ebtn_smglow)"/>
+  <circle cx="212" cy="248" r="50" fill="#1A1510" fill-opacity="0.12"/>
+  <!-- Happy arched eyes -->
+  <path d="M184 236 Q194 222 204 236" fill="none" stroke="#0B1323" stroke-width="8" stroke-linecap="round"/>
+  <path d="M220 236 Q230 222 240 236" fill="none" stroke="#0B1323" stroke-width="8" stroke-linecap="round"/>
+  <!-- Big crisp smile -->
+  <path d="M184 260 Q212 290 240 260" fill="none" stroke="#0B1323" stroke-width="9" stroke-linecap="round"/>
+  <!-- Right Button Action Bars -->
+  <rect x="292" y="222" width="90" height="22" rx="11" fill="url(#ebtn_cyan)"/>
+  <rect x="292" y="256" width="64" height="18" rx="9" fill="#67E8F9" opacity="0.58"/>
+  <!-- Click Pointer Spark Bottom-Right -->
+  <path d="M352 292 L362 374 L384 352 L408 378 L422 364 L398 338 L422 328 Z"
+        fill="#ECFEFF" stroke="#0B1323" stroke-width="7" stroke-linejoin="round"/>
+
+</svg>

@@ -1,0 +1,157 @@
+{
+  "fps": 60,
+  "width": 1920,
+  "height": 1080,
+  "ttsEngine": "f5-tts",
+  "voice": "zh-CN-YunyangNeural",
+  "voiceRate": "+6%",
+  "voicePitch": "+0Hz",
+  "fishAudio": {
+    "referenceId": "",
+    "model": "",
+    "format": "wav"
+  },
+  "voiceClone": {
+    "model": "F5TTS_v1_Base",
+    "refAudio": "",
+    "refTextFile": "voice-samples/ref_text.txt",
+    "refTrimStartSec": 0.0,
+    "refTrimEndSec": 10.8,
+    "speed": 1.04,
+    "nfeStep": 32,
+    "cfgStrength": 2.0,
+    "seed": 42
+  },
+  "cueGapSec": 0.14,
+  "sceneTailSec": 0.45,
+  "scenes": [
+    {
+      "id": "S01_Hook",
+      "chapter": "01 · 痛点开场",
+      "title": "别再用原生 Debug.Log 了",
+      "defaultDurationSec": 17,
+      "cues": [
+        "做 Unity 开发，这几个坑你肯定没少踩：",
+        "正式包忘删 Debug.Log，满屏字符串拼接疯狂产 GC、疯狂掉帧；",
+        "测试机一闪退，没带数据线，日志压根抓不出来；",
+        "好不容易上个微信小游戏，开源日志插件直接多线程报错，满屏都是方块字。",
+        "今天把我自己在商业项目里用顺手的 ZMDebugKit 直接开源给大家，",
+        "零外部依赖，全平台直接用！"
+      ]
+    },
+    {
+      "id": "S02_Compare",
+      "chapter": "02 · 真·零开销架构",
+      "title": "编译期彻底剔除 + 零依赖",
+      "defaultDurationSec": 18,
+      "cues": [
+        "那它到底比原生 Debug.Log 强在哪？",
+        "全系列打印方法都带了 Conditional 编译期宏剔除，",
+        "正式包关掉 OPEN_LOG 后，连参数拼接都会被编译器整行抹掉，",
+        "做到真正的零 CPU、零 GC！",
+        "写日志全走后台线程，就算遇到日志风暴，双优先级队列也会死保 Error 不丢、不 OOM，",
+        "而且核心程序集完全零外部包依赖，装进项目绝不冲突。"
+      ]
+    },
+    {
+      "id": "S03_ControlCenter",
+      "chapter": "03 · 控制中心与精准跳转",
+      "title": "商业级配置中心 + Console 精准跳转",
+      "clipId": "01_control_center",
+      "clipFile": "01_control_center.mp4",
+      "defaultDurationSec": 19,
+      "cues": [
+        "编辑器里我直接做了一套可视化调试工具中心：",
+        "开发、测试、正式三套预设一键切换，点保存才落盘，绝不偷偷改你的场景；",
+        "历史日志可以在面板里直接预览末尾内容，清理旧文件也会先核对归属，绝不误删业务数据；",
+        "最爽的还是双击 Console 日志，自动跳过框架内部调用栈，",
+        "一秒直达你自己的业务代码行！"
+      ]
+    },
+    {
+      "id": "S04_ModernViewer",
+      "chapter": "04 · 磨砂 HUD 与实时监视",
+      "title": "极低 DrawCall 面板 + Watch 仪表盘",
+      "clipId": "02_modern_viewer_hud",
+      "clipFile": "02_modern_viewer_hud.mp4",
+      "defaultDurationSec": 19,
+      "cues": [
+        "游戏跑起来后，内置了一套零外部 UI 依赖的磨砂调试面板 ModernViewer，",
+        "做了单纹理合批和矢量图标，DrawCall 压得极低，手机上还能随时放大缩小字号。",
+        "以前想盯个血量或者延迟，还得在 Update 里疯狂刷屏？现在一行 Debuger.Watch 直接挂上实时面板，",
+        "关掉面板就零采样开销；录视频或压测时还能一键纯净隐藏，",
+        "真机摇一摇、三指长按，或者电脑按 F12 随时唤出来。"
+      ]
+    },
+    {
+      "id": "S05_HeadlessBench",
+      "chapter": "05 · 无头静默压测",
+      "title": "消除观察者效应的真实性能体检",
+      "clipId": "03_headless_benchmark",
+      "clipFile": "03_headless_benchmark.mp4",
+      "defaultDurationSec": 19,
+      "cues": [
+        "测低端机帧率最头疼的，就是调试面板一开，面板本身就把帧率拖垮了，根本测不准。",
+        "所以我专门做了无头静默压测：点一下手动录帧，所有调试 UI 瞬间消失，纯后台零干扰采样，",
+        "按 F12 结束直接弹出体检报告，均帧、1% Low、P95 和纯游戏 Batches 全给你算得明明白白，",
+        "顺带还把代码耗时统计也揉进来了，哪个函数拖慢了帧率，Top 慢调用排行一眼揪出来！"
+      ]
+    },
+    {
+      "id": "S06_SnapshotAndShare",
+      "chapter": "06 · 真机闭环与小游戏",
+      "title": "异常前 100 条快照 + 钉钉微信 + 微信小游戏",
+      "clipId": "04_mobile_and_dingtalk",
+      "clipFile": "04_mobile_and_dingtalk.mp4",
+      "defaultDurationSec": 22,
+      "cues": [
+        "测试机偶发崩溃，QA 只截了最后一行报错，根本看不出前面发生了啥？",
+        "异常快照会自动把崩溃前 100 条日志和当时的帧率内存直接冻住，30 秒内同类报错自动合并。",
+        "真机上点一下就能直接分享到微信和钉钉，安卓还不依赖 AndroidX，零冲突，",
+        "也能配个加签 Webhook，一键把脱敏后的诊断卡片推到研发钉钉群！",
+        "WebGL 和微信小游戏也直接内置了 jslib 桥接，",
+        "浏览器里一键下载日志，小游戏自动适配剪贴板，没配中文字体也绝不显示方块字。"
+      ]
+    },
+    {
+      "id": "S07_AiSkills",
+      "chapter": "07 · AI 时代专属王牌",
+      "title": "内置 AGENTS.md 与双 AI Skill",
+      "clipId": "05_ai_skill_diagnose",
+      "clipFile": "05_ai_skill_diagnose.mp4",
+      "defaultDurationSec": 20,
+      "cues": [
+        "最后还有个我很喜欢的彩蛋，专门给 AI 编程时代准备的：",
+        "仓库里直接内置了 AGENTS 规范文件和两套开箱即用的 AI Skill。",
+        "写代码时，Cursor、Claude、Antigravity 会按规范自动帮你写好模块日志和限频，不再乱塞 Debug.Log；",
+        "排查 Bug 时，直接把导出的异常快照 JSON 或压测报告扔给 AI，",
+        "几秒钟就能帮你顺藤摸瓜定位根因！"
+      ]
+    },
+    {
+      "id": "S08_QuickStart",
+      "chapter": "08 · 30 秒极速上手",
+      "title": "UPM 一键安装 + 零代码挂载 + 发布红线检查",
+      "clipId": "06_upm_quickstart",
+      "clipFile": "06_upm_quickstart.mp4",
+      "defaultDurationSec": 20,
+      "cues": [
+        "上手也就 30 秒：第一步在 Package Manager 贴上 Git 地址直接装，也支持离线 tgz 包；",
+        "第二步顶部菜单点一下打开日志系统；",
+        "第三步拖个零代码 LogSystem 组件，或者直接跑官方 Demo，",
+        "就能体验全套功能；上线前还能一键跑只读发布检查，忘关宏直接给你拦下来，守住上线底线！"
+      ]
+    },
+    {
+      "id": "S09_Outro",
+      "chapter": "09 · 开源免费获取",
+      "title": "全平台零依赖开源 · 欢迎一键三连",
+      "defaultDurationSec": 14,
+      "cues": [
+        "ZMDebugKit 兼容 Unity 2021.3、2022.3 和 Unity 6，全平台零依赖，完全开源免费。",
+        "GitHub 地址和 UPM 安装链接我都放置顶评论了，",
+        "如果这套工具能帮你省下加班排错的时间，麻烦一键三连支持一下，评论区告诉我你还想要什么功能！"
+      ]
+    }
+  ]
+}

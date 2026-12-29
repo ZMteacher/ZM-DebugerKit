@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="raw_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14233C"/>
+      <stop offset="52%" stop-color="#0B1323"/>
+      <stop offset="100%" stop-color="#070C16"/>
+    </linearGradient>
+    <linearGradient id="raw_border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.72"/>
+    </linearGradient>
+    <radialGradient id="raw_rad" cx="28%" cy="20%" r="72%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="58%" stop-color="#0EA5E9" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="raw_cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5F3FC"/>
+      <stop offset="52%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="raw_teal" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="raw_soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="raw_amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="raw_glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="raw_smglow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Z-Prism Obsidian Squircle Base -->
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#raw_bg)" stroke="url(#raw_border)" stroke-width="6"/>
+  <rect x="36" y="36" width="440" height="440" rx="108" fill="url(#raw_rad)"/>
+  <rect x="52" y="52" width="408" height="408" rx="94" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2"/>
+  
+  <!-- Outer UV Texture Frame (dashed inner + crisp corner brackets) -->
+  <rect x="106" y="114" width="300" height="284" rx="28" fill="#0A1526" stroke="url(#raw_cyan)" stroke-width="9"/>
+  <!-- Checkerboard Pixel Matrix (4x3 inside upper/mid area) -->
+  <g opacity="0.92">
+    <!-- Row 1 -->
+    <rect x="132" y="140" width="54" height="54" rx="10" fill="url(#raw_cyan)"/>
+    <rect x="196" y="140" width="54" height="54" rx="10" fill="#162944"/>
+    <rect x="260" y="140" width="54" height="54" rx="10" fill="url(#raw_teal)" opacity="0.78"/>
+    <rect x="324" y="140" width="54" height="54" rx="10" fill="#162944"/>
+    <!-- Row 2 -->
+    <rect x="132" y="204" width="54" height="54" rx="10" fill="#162944"/>
+    <rect x="196" y="204" width="54" height="54" rx="10" fill="url(#raw_teal)"/>
+    <rect x="260" y="204" width="54" height="54" rx="10" fill="#162944"/>
+    <rect x="324" y="204" width="54" height="54" rx="10" fill="url(#raw_amber)" filter="url(#raw_glow)"/>
+    <!-- Row 3 -->
+    <rect x="132" y="268" width="54" height="54" rx="10" fill="url(#raw_cyan)" opacity="0.58"/>
+    <rect x="196" y="268" width="54" height="54" rx="10" fill="#162944"/>
+    <rect x="260" y="268" width="54" height="54" rx="10" fill="url(#raw_cyan)" opacity="0.88"/>
+    <rect x="324" y="268" width="54" height="54" rx="10" fill="#162944"/>
+  </g>
+  <!-- Bottom RAW Tag Strip -->
+  <rect x="132" y="338" width="246" height="36" rx="12" fill="#0F1F38" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="3"/>
+  <text x="255" y="364" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="5" fill="#A5F3FC">RAW</text>
+
+</svg>

@@ -1,0 +1,32 @@
+{
+  "01_control_center": {
+    "path": "clips/01_control_center.mp4",
+    "durationSec": 20.1,
+    "width": 3840,
+    "height": 2160
+  },
+  "02_modern_viewer_hud": {
+    "path": "clips/02_modern_viewer_hud.mp4",
+    "durationSec": 29.07,
+    "width": 1916,
+    "height": 1078
+  },
+  "03_headless_benchmark": {
+    "path": "clips/03_headless_benchmark.mp4",
+    "durationSec": 27.5,
+    "width": 1920,
+    "height": 1080
+  },
+  "04_mobile_and_dingtalk": {
+    "path": "clips/04_mobile_and_dingtalk.mp4",
+    "durationSec": 31.8,
+    "width": 1920,
+    "height": 1080
+  },
+  "06_upm_quickstart": {
+    "path": "clips/06_upm_quickstart.mp4",
+    "durationSec": 26.77,
+    "width": 1920,
+    "height": 1080
+  }
+}
