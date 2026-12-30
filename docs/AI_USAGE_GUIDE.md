@@ -16,17 +16,23 @@
 
 ---
 
-## 二、把 AI 能力带到你的业务 Unity 工程
+## 二、把 AI 能力带到你的业务 Unity 工程（UPM 导入即自动无损注入！）
 
-如果你通过 UPM（`com.zm.debugkit`）安装了 ZMDebugKit 到自己的业务仓库，只需做以下 1 步，你的 AI 助手就会立刻掌握整套 ZMDebugKit 规范：
+通过 UPM（`https://github.com/ZMteacher/ZMDebugKit-Unity.git#upm` 或离线 `.tgz` 包）将 `com.zm.debugkit` 导入业务 Unity 工程后，**无需任何手动拷贝**：
 
-| 你使用的 AI 工具 | 接入方式（10 秒完成） |
+1. **首次导入 / 版本升级自动无损同步**（`ZMDebugAiRuleInstaller`）：
+   - 自动将包内 `AI~/` 隐藏资产下的双 Skills 同步到业务工程根目录 `.agents/skills/zmdebugkit/` 与 `.agents/skills/zmdebugkit-log-diagnose/`；
+   - 自动检查业务工程根目录的 `AGENTS.md`：若不存在则自动生成；若业务工程**已有自己的 `AGENTS.md`**，仅在末尾无损追加/更新 `<!-- ZMDEBUGKIT-AI-RULES:BEGIN ... END -->` 受管区块，**绝不覆盖或删改宿主原有的半行规则**；
+   - 同一版本仅在首次导入时同步一次（日常编译与进出 Play 零磁盘开销），且在 Jenkins / CLI `-batchmode` 打包机上自动跳过，绝不污染 CI 工作区。
+   - 可随时在 **`ZM/DebugKit/调试工具中心 -> 基础与预设 -> AI 编程规范与 Skills 自动注入`** 中开关自动同步、一键手动重同步修复，或一键无损移除已注入的规范。
+2. **各主流 AI 编程工具的兼容说明**：
+
+| 你使用的 AI 工具 | 生效方式 |
 | :--- | :--- |
-| **Antigravity** | 将本仓库根目录的 `AGENTS.md`（或合并其内容）与 `.agents/skills/` 文件夹一起复制到你的业务仓库根目录即可自动发现。 |
-| **Codex / OpenCode** | 原生识别仓库根目录 `AGENTS.md` 与 `.agents/skills/*/SKILL.md`，直接复制即可。 |
-| **Claude Code** | 复制 `.agents/skills/`，并在你的 `CLAUDE.md` 中引用 `@AGENTS.md`（或把 `AGENTS.md` 规则章节合并进 `CLAUDE.md`）。 |
-| **Cursor** | 复制 `AGENTS.md`（Cursor 已原生支持 `AGENTS.md`），也可将关键规则同步至 `.cursor/rules/zmdebugkit.mdc`。 |
-| **GitHub Copilot** | 将 `AGENTS.md` 的业务约束章节引用或合并到 `.github/copilot-instructions.md`。 |
+| **Antigravity / Codex / OpenCode** | **零配置自动生效**（原生自动扫描工程根目录 `AGENTS.md` 与 `.agents/skills/*/SKILL.md`）。 |
+| **Cursor** | **零配置自动识别根目录 `AGENTS.md`**；也可按需在 `.cursor/rules/` 引用。 |
+| **Claude Code** | 自动识别 `.agents/skills/`，建议在项目的 `CLAUDE.md` 中加一行 `@AGENTS.md` 引用即可。 |
+| **GitHub Copilot** | 可将根目录 `AGENTS.md` 中的受管区块引用或复制到 `.github/copilot-instructions.md`。 |
 
 ---
 

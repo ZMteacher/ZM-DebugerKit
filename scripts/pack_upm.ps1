@@ -26,6 +26,13 @@ $pkgName = $manifest.name
 $pkgVer = $manifest.version
 Write-Host "=== Packaging UPM: $pkgName@$pkgVer ==="
 
+# Keep AI~/AI_USAGE_GUIDE.md synced with docs/AI_USAGE_GUIDE.md
+$docAiGuide = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\docs\AI_USAGE_GUIDE.md'))
+$pkgAiGuide = Join-Path $pkgRoot 'AI~\AI_USAGE_GUIDE.md'
+if ((Test-Path $docAiGuide) -and (Test-Path (Split-Path $pkgAiGuide -Parent))) {
+    Copy-Item -Path $docAiGuide -Destination $pkgAiGuide -Force
+}
+
 # 1. Integrity check (zero DLLs, zero missing .meta outside ~ folders, zero duplicate GUIDs)
 $dlls = @(Get-ChildItem -Path $pkgRoot -Recurse -File -Filter '*.dll')
 if ($dlls.Count -gt 0) {

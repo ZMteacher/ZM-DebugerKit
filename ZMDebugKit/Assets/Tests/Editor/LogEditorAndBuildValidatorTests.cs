@@ -378,5 +378,67 @@ namespace ZM.DebugerKit.Tests.Editor
                 File.Delete(cleanBuildInfo);
             }
         }
+
+        [Test]
+        public void AiRuleInstaller_NonDestructiveMerge_InPlaceUpdate_AndCleanUninstall_WorkSafely()
+        {
+            string tempRoot = Path.Combine(Path.GetTempPath(), "zmdebugkit_ai_test_" + Guid.NewGuid().ToString("N").Substring(0, 8));
+            string fakeHostWorkspace = Path.Combine(tempRoot, "HostProject");
+            string realPkgRoot = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Packages", "com.zm.debugkit"));
+            try
+            {
+                Directory.CreateDirectory(fakeHostWorkspace);
+
+                // 1. 全新空白工程首次导入：自动创建 AGENTS.md + 双 Skills，且卸载后完全不留残余空目录
+                Assert.IsTrue(ZMDebugAiRuleInstaller.SyncAiAssetsToWorkspace(fakeHostWorkspace, realPkgRoot, out string msg1), msg1);
+                string agentsPath = Path.Combine(fakeHostWorkspace, "AGENTS.md");
+                Assert.IsTrue(File.Exists(agentsPath));
+                Assert.IsTrue(File.Exists(Path.Combine(fakeHostWorkspace, ".agents", "skills", "zmdebugkit", "SKILL.md")));
+                Assert.IsTrue(File.Exists(Path.Combine(fakeHostWorkspace, ".agents", "skills", "zmdebugkit", "references", "quick_patterns.md")));
+                Assert.IsTrue(File.Exists(Path.Combine(fakeHostWorkspace, ".agents", "skills", "zmdebugkit", "AI_USAGE_GUIDE.md")));
+                Assert.IsTrue(File.Exists(Path.Combine(fakeHostWorkspace, ".agents", "skills", "zmdebugkit-log-diagnose", "SKILL.md")));
+
+                Assert.IsTrue(ZMDebugAiRuleInstaller.RemoveAiAssetsFromWorkspace(fakeHostWorkspace, out string rm1), rm1);
+                Assert.IsFalse(File.Exists(agentsPath), "由框架单独创建的 AGENTS.md 卸载后应一并清理");
+                Assert.IsFalse(Directory.Exists(Path.Combine(fakeHostWorkspace, ".agents")), "无其他宿主 Skill 时空目录应清理干净");
+
+                // 2. 宿主已有自有 AGENTS.md 与自有其他 Skill：仅无损追加/更新受管区块，绝不破坏宿主原有内容
+                const string hostHeader = "# My Commercial Game Rules\n\n- Always use ECS for combat.\n- Never block main thread.";
+                File.WriteAllText(agentsPath, hostHeader, Encoding.UTF8);
+                string customSkillFile = Path.Combine(fakeHostWorkspace, ".agents", "skills", "my-combat-skill", "SKILL.md");
+                Directory.CreateDirectory(Path.GetDirectoryName(customSkillFile));
+                File.WriteAllText(customSkillFile, "# Custom Combat Skill", Encoding.UTF8);
+
+                Assert.IsTrue(ZMDebugAiRuleInstaller.SyncAiAssetsToWorkspace(fakeHostWorkspace, realPkgRoot, out _));
+                string mergedOnce = File.ReadAllText(agentsPath, Encoding.UTF8);
+                Assert.IsTrue(mergedOnce.Contains("Always use ECS for combat."), "宿主原有规则必须 100% 保留");
+                Assert.IsTrue(mergedOnce.Contains(ZMDebugAiRuleInstaller.ManagedBeginMarker));
+                Assert.IsTrue(mergedOnce.Contains(ZMDebugAiRuleInstaller.ManagedEndMarker));
+
+                // 3. 升级或重复同步幂等：原地替换受管区块，不重复叠加
+                string updatedMerged = ZMDebugAiRuleInstaller.MergeAgentsMarkdown(mergedOnce, "### Updated v1.7 Rules");
+                int firstBegin = updatedMerged.IndexOf(ZMDebugAiRuleInstaller.ManagedBeginMarker, StringComparison.Ordinal);
+                int lastBegin = updatedMerged.LastIndexOf(ZMDebugAiRuleInstaller.ManagedBeginMarker, StringComparison.Ordinal);
+                Assert.AreEqual(firstBegin, lastBegin, "重复同步不得产生多个受管区块");
+                Assert.IsTrue(updatedMerged.Contains("### Updated v1.7 Rules"));
+                Assert.IsTrue(updatedMerged.Contains("Always use ECS for combat."));
+
+                // 4. 无损移除：仅剥离 ZMDebugKit 区块与专属 Skills，宿主原有 AGENTS.md 与 my-combat-skill 完整保留
+                Assert.IsTrue(ZMDebugAiRuleInstaller.RemoveAiAssetsFromWorkspace(fakeHostWorkspace, out _));
+                Assert.IsTrue(File.Exists(agentsPath), "含宿主自有规则的 AGENTS.md 卸载时绝不可被删除");
+                string restoredHost = File.ReadAllText(agentsPath, Encoding.UTF8);
+                Assert.IsTrue(restoredHost.Contains("Always use ECS for combat."));
+                Assert.IsFalse(restoredHost.Contains(ZMDebugAiRuleInstaller.ManagedBeginMarker));
+                Assert.IsTrue(File.Exists(customSkillFile), "宿主自有其他 Skill 绝不可被误删");
+                Assert.IsFalse(Directory.Exists(Path.Combine(fakeHostWorkspace, ".agents", "skills", "zmdebugkit")));
+            }
+            finally
+            {
+                if (Directory.Exists(tempRoot))
+                {
+                    try { Directory.Delete(tempRoot, recursive: true); } catch { }
+                }
+            }
+        }
     }
 }

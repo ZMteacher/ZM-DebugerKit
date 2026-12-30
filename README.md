@@ -61,6 +61,7 @@
    克隆仓库后点击 **`+`** → **`Add package from disk...`** → 选择 `ZMDebugKit/Packages/com.zm.debugkit/package.json`。
 
 > 零第三方托管 DLL 依赖、零外部 UPM 包依赖，直接安装即可编译运行，绝不与宿主项目的 `Newtonsoft.Json` 或其他插件发生冲突。
+> **AI 规范开箱自动生效**：首次导入或升级 UPM 包时，框架会自动将 `AGENTS.md` 受管区块与双 AI Skills（`.agents/skills/zmdebugkit*`）**无损合并/注入**到你的工程根目录（不覆盖你原有的 `AGENTS.md`，Jenkins `-batchmode` 自动跳过；也可在 `ZM/DebugKit/调试工具中心` 一键重同步或无损卸载）。
 > 若旧项目希望直接放入 `Assets` 目录，也可以直接将 `ZMDebugKit/Packages/com.zm.debugkit` 复制到项目 `Packages/` 或 `Assets/` 下。
 
 ### 第 2 步：开启日志系统
@@ -230,6 +231,7 @@ ZMDebugerToolkit/
    ├─ Assets/Tests/                          # 本仓库开发回归用的 EditMode 与 PlayMode 自动化测试（不随 UPM 包分发）
    └─ Packages/com.zm.debugkit/              # 标准原生嵌入式 UPM 包根目录 (com.zm.debugkit)
       ├─ package.json / CHANGELOG.md / LICENSE.md / README.md
+      ├─ AI~/                                # UPM 隐藏 AI 规则与双 Skills 模板（导入宿主工程时无损自动注入）
       ├─ Documentation~/                     # UPM 隐藏文档入口
       ├─ Samples~/ExperienceDemo/            # UPM 标准隐藏示例（Package Manager 一键 Import）
       ├─ Editor/                             # 菜单、配置中心(F01)、Console 跳转、Android 分享配置、发布校验

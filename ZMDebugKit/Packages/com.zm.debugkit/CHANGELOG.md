@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.6.0] - 2026-12-25
 
 ### Added
-- Official Unity Package Manager (UPM) package manifest (`com.zm.debugkit`), `Samples~/ExperienceDemo`, `Documentation~`, `LICENSE.md`, and `.tgz` tarball packager (`scripts/pack_upm.ps1` / `ZMDebugUpmExporter.ExportUpmTarballBatch`).
+- Official Unity Package Manager (UPM) package manifest (`com.zm.debugkit`), `Samples~/ExperienceDemo`, `Documentation~`, `AI~` (built-in `AGENTS.md` rules & dual AI Skills non-destructively auto-synced to host projects on UPM import/upgrade via `ZMDebugAiRuleInstaller`), `LICENSE.md`, and `.tgz` tarball packager (`scripts/pack_upm.ps1` / `ZMDebugUpmExporter.ExportUpmTarballBatch`).
 - Unified `ZMDebugKitRuntimeSettings` as the Single Source of Truth in `ZM/DebugKit/调试工具中心`, adding multi-environment auto routing (`AutoByBuildEnvironment`: Editor -> Development, Development Build -> Testing, Release -> Release), optional zero-component auto initialization (`autoInitializeOnStartup`), consolidated UI/gesture/font/sanitizer/DingTalk fields, deferred `OPEN_LOG` macro sync on Save (zero recompile lag when switching presets), Jenkins/CI dynamic switch API & CLI entrypoints (`ZMDebugKitBuildController`), and slimmed `LogSystem` into a clean zero-overlap bootstrapper (`FollowControlCenter` by default).
 - Full WebGL & WeChat Mini Game support via zero-dependency `ZMDebugWebGLBridge.jslib` (auto `wx.setClipboardData`, browser `.log`/`.json` download, automatic ASCII fallback when `viewerFont` is unset, single-threaded memory workbench).
 - Headless silent stress benchmark recorder (`60s` / `360s` / `Manual`) with 60,000-frame buffer, 0 HUD DrawCall interference, and DingTalk Robot HMAC-SHA256 Markdown push.

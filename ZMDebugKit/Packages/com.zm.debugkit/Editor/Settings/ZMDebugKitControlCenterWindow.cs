@@ -1010,6 +1010,53 @@ namespace ZM.DebugerKit
                 "basic.builtinSanitizer",
                 false,
                 v => { mDraftRuntime.enableBuiltInSensitiveFilter = v; MarkChanged(); });
+
+            GUILayout.Space(14f);
+            ControlCenterUIKit.DrawSectionHeader(
+                "AI 编程规范与 Skills 自动注入",
+                "首次通过 UPM 导入或版本升级时，自动无损同步 AGENTS.md 受管区块与双 Skills 到宿主工程根目录（绝不覆盖宿主原有规则）");
+
+            Rect aiCard = GUILayoutUtility.GetRect(10f, 108f, GUILayout.ExpandWidth(true), GUILayout.Height(108f));
+            GUI.Box(aiCard, GUIContent.none, ControlCenterUIKit.CardBox);
+            float aix = aiCard.x + cardPadH;
+            float aiw = aiCard.width - cardPadH * 2f;
+            DrawRectToggleRow(
+                new Rect(aix, aiCard.y + 4f, aiw, 54f),
+                "导入 / 升级包时自动无损注入 AI 规范 (autoSyncAiRulesOnImport)",
+                "同一版本仅首次导入执行一次；Jenkins / CLI -batchmode 打包时自动跳过，不产生未跟踪文件",
+                mDraftEditor.autoSyncAiRulesOnImport,
+                "basic.autoSyncAiRules",
+                false,
+                v => { mDraftEditor.autoSyncAiRulesOnImport = v; MarkChanged(); });
+
+            EditorGUI.DrawRect(new Rect(aix, aiCard.y + 60f, aiw, 1f), ControlCenterUIKit.Divider);
+            float actionY = aiCard.y + 69f;
+            float btnRemoveW = 128f;
+            float btnSyncW = 148f;
+            GUI.Label(
+                new Rect(aix, actionY + 4f, Mathf.Max(80f, aiw - btnRemoveW - btnSyncW - 24f), 20f),
+                "可随时一键手动重同步修复，或无损卸载已注入的 ZMDebugKit AI 区块与专属 Skills",
+                ControlCenterUIKit.RowSubtitle);
+
+            if (ControlCenterUIKit.DrawButton(
+                new Rect(aix + aiw - btnRemoveW - 8f - btnSyncW, actionY, btnSyncW, 28f),
+                "立即同步 AI 规范",
+                primary: true,
+                compact: true))
+            {
+                bool ok = ZMDebugAiRuleInstaller.SyncToCurrentProject(out string syncMsg);
+                SetBanner(syncMsg, ok ? MessageType.Info : MessageType.Warning);
+            }
+
+            if (ControlCenterUIKit.DrawButton(
+                new Rect(aix + aiw - btnRemoveW, actionY, btnRemoveW, 28f),
+                "移除已注入规范",
+                primary: false,
+                compact: true))
+            {
+                bool ok = ZMDebugAiRuleInstaller.RemoveFromCurrentProject(out string rmMsg);
+                SetBanner(rmMsg, ok ? MessageType.Info : MessageType.Warning);
+            }
         }
 
         private void DrawRectToggleRow(Rect rect, string title, string subtitle, bool value, string animKey, bool divider, Action<bool> onChanged)

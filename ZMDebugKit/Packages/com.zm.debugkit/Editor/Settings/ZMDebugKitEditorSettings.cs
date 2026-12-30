@@ -26,6 +26,8 @@ namespace ZM.DebugerKit
 
         public int schemaVersion = CurrentSchemaVersion;
         public DebugPresetKind lastSelectedPreset = DebugPresetKind.Development;
+        public bool autoSyncAiRulesOnImport = true;
+        public string lastSyncedAiRulesVersion = string.Empty;
         public List<DeveloperMappingEntry> developers = new List<DeveloperMappingEntry>();
 
         internal static string GetDefaultFullPath()
