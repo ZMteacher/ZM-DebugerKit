@@ -2526,7 +2526,11 @@ namespace ZM.DebugerKit
         {
             try
             {
+#if UNITY_2021_2_OR_NEWER
+                ScriptingImplementation impl = PlayerSettings.GetScriptingBackend(UnityEditor.Build.NamedBuildTarget.FromBuildTargetGroup(group));
+#else
                 ScriptingImplementation impl = PlayerSettings.GetScriptingBackend(group);
+#endif
                 return impl == ScriptingImplementation.Mono2x ? "Mono" : impl.ToString();
             }
             catch

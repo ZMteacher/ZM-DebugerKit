@@ -34,8 +34,8 @@ namespace ZM.DebugerKit.Tests.Runtime
             Debuger.InitLog(new LogConfig { logSave = true, showFPS = true });
             yield return null;
 
-            UnityLogHelper[] helpers = Object.FindObjectsOfType<UnityLogHelper>(true);
-            FrameRateDisplay[] fpsDisplays = Object.FindObjectsOfType<FrameRateDisplay>(true);
+            UnityLogHelper[] helpers = FindAllComponents<UnityLogHelper>();
+            FrameRateDisplay[] fpsDisplays = FindAllComponents<FrameRateDisplay>();
 
             Assert.AreEqual(1, helpers.Length, "重复调用 InitLog 不应创建多个 UnityLogHelper");
             Assert.AreEqual(1, fpsDisplays.Length, "重复调用 InitLog 不应创建多个 FrameRateDisplay");
@@ -52,7 +52,7 @@ namespace ZM.DebugerKit.Tests.Runtime
             Debuger.InitLog(new LogConfig { logSave = false, showFPS = false });
             yield return null;
 
-            FrameRateDisplay[] fpsDisplays = Object.FindObjectsOfType<FrameRateDisplay>(true);
+            FrameRateDisplay[] fpsDisplays = FindAllComponents<FrameRateDisplay>();
             Assert.AreEqual(0, fpsDisplays.Length, "showFPS=false 时不应创建 FrameRateDisplay");
 #else
             yield return null;
@@ -476,15 +476,24 @@ namespace ZM.DebugerKit.Tests.Runtime
             public void CollectViewData(DebugModuleViewBuilder builder) => builder.Row("ok", 1);
         }
 
+        private static T[] FindAllComponents<T>() where T : Object
+        {
+#if UNITY_2022_2_OR_NEWER
+            return Object.FindObjectsByType<T>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+#else
+            return Object.FindObjectsOfType<T>(true);
+#endif
+        }
+
         private static void CleanupDebugerObjects()
         {
-            foreach (UnityLogHelper helper in Object.FindObjectsOfType<UnityLogHelper>(true))
+            foreach (UnityLogHelper helper in FindAllComponents<UnityLogHelper>())
             {
                 helper.Shutdown();
                 Object.DestroyImmediate(helper.gameObject);
             }
 
-            foreach (FrameRateDisplay display in Object.FindObjectsOfType<FrameRateDisplay>(true))
+            foreach (FrameRateDisplay display in FindAllComponents<FrameRateDisplay>())
             {
                 Object.DestroyImmediate(display.gameObject);
             }

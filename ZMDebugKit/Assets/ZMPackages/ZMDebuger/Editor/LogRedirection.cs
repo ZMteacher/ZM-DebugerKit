@@ -60,7 +60,9 @@ namespace ZM.DebugerKit
                 // 1) 用户在 Project 窗口双击任意普通脚本/预制体/场景时 0 反射、立即放行；
                 // 2) 用户在 Console 详情区点击具体业务行链接时立即放行；
                 // 3) 用户双击编辑器底部状态栏（此时 focusedWindow 可能不是 ConsoleWindow）仍可从 ms_ConsoleWindow 读取 m_ActiveText 精准跳转业务行！
+#pragma warning disable CS0618
                 string openedAssetPath = NormalizePath(AssetDatabase.GetAssetPath(instance));
+#pragma warning restore CS0618
                 string packageRoot = ResolvePackageRoot();
                 string normalizedRoot = NormalizePackageRoot(packageRoot);
                 if (string.IsNullOrEmpty(openedAssetPath) || !IsFrameworkWrapperScript(openedAssetPath, normalizedRoot))

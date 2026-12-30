@@ -319,7 +319,5 @@ ZMDebugKitBuildController.ConfigureForJenkinsBuild(
   - 通用预设与开关：`-executeMethod ZM.DebugerKit.ZMDebugKitBuildController.CliApplyPreset -zmDebugPreset=Testing -zmDebugTarget=Android -zmDebugRouting=Auto`（亦支持 `-zmDebugOpenLog=true|false`、`-zmDebugAutoInit=true|false` 或同名环境变量 `ZM_DEBUGKIT_PRESET` / `ZM_DEBUGKIT_OPEN_LOG` / `ZM_DEBUGKIT_TARGET`）
   - 快捷预设入口：`CliSwitchToDevelopment` / `CliSwitchToTesting` / `CliSwitchToRelease`
   - 快捷宏开关：`CliEnableOpenLog` / `CliDisableOpenLog`
-- **命令行批处理构建与打包入口**：
-  - Android Demo APK：`-executeMethod ZM.DebugerKit.ZMDebugAndroidShareSetup.BuildDemoAndroidApkBatch`
-  - WebGL 验证构建：`-executeMethod ZM.DebugerKit.ZMDebugAndroidShareSetup.BuildDemoWebGlBatch`
+- **命令行批处理打包入口**：
   - 导出 UPM `.tgz` 包：`-executeMethod ZM.DebugerKit.ZMDebugUpmExporter.ExportUpmTarballBatch`（或直接运行 `scripts/pack_upm.ps1`）

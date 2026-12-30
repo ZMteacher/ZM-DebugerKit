@@ -159,7 +159,6 @@ namespace ZM.DebugerKit
                 if (!string.IsNullOrEmpty(finalPath))
                 {
                     mReadyPathLogged = true;
-                    Debug.Log("logFilePath:" + finalPath);
                 }
             }
             else if (state == LogWriterState.Failed && !mFailureCleanedUpOnMainThread)

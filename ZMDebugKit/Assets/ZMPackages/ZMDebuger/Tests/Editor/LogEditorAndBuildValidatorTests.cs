@@ -13,16 +13,16 @@ namespace ZM.DebugerKit.Tests.Editor
 {
     public class LogEditorAndBuildValidatorTests
     {
-        private Dictionary<BuildTargetGroup, string> mOriginalDefines;
+        private Dictionary<BuildTargetGroup, string[]> mOriginalDefines;
         private string mTempAssetFolder;
 
         [SetUp]
         public void SetUp()
         {
-            mOriginalDefines = new Dictionary<BuildTargetGroup, string>();
+            mOriginalDefines = new Dictionary<BuildTargetGroup, string[]>();
             foreach (BuildTargetGroup group in ScriptingDefineSymbols.ManagedBuildTargetGroups)
             {
-                mOriginalDefines[group] = PlayerSettings.GetScriptingDefineSymbolsForGroup(group);
+                mOriginalDefines[group] = ScriptingDefineSymbols.GetScriptingDefineSymbols(group);
             }
 
             mTempAssetFolder = "Assets/__ZMDebugKit_TempTests_" + Guid.NewGuid().ToString("N").Substring(0, 8);
@@ -33,9 +33,9 @@ namespace ZM.DebugerKit.Tests.Editor
         [TearDown]
         public void TearDown()
         {
-            foreach (KeyValuePair<BuildTargetGroup, string> kv in mOriginalDefines)
+            foreach (KeyValuePair<BuildTargetGroup, string[]> kv in mOriginalDefines)
             {
-                PlayerSettings.SetScriptingDefineSymbolsForGroup(kv.Key, kv.Value);
+                ScriptingDefineSymbols.SetScriptingDefineSymbols(kv.Key, kv.Value);
             }
 
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);

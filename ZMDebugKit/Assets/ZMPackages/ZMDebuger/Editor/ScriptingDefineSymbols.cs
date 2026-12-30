@@ -151,7 +151,15 @@ namespace ZM.DebugerKit
         /// <returns>平台的脚本宏定义。</returns>
         public static string[] GetScriptingDefineSymbols(BuildTargetGroup buildTargetGroup)
         {
+            if (buildTargetGroup == BuildTargetGroup.Unknown)
+            {
+                return Array.Empty<string>();
+            }
+#if UNITY_2021_2_OR_NEWER
+            string raw = PlayerSettings.GetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget.FromBuildTargetGroup(buildTargetGroup));
+#else
             string raw = PlayerSettings.GetScriptingDefineSymbolsForGroup(buildTargetGroup);
+#endif
             return ParseDefineSymbols(raw);
         }
 
@@ -162,8 +170,16 @@ namespace ZM.DebugerKit
         /// <param name="scriptingDefineSymbols">要设置的脚本宏定义。</param>
         public static void SetScriptingDefineSymbols(BuildTargetGroup buildTargetGroup, string[] scriptingDefineSymbols)
         {
+            if (buildTargetGroup == BuildTargetGroup.Unknown)
+            {
+                return;
+            }
             string joined = FormatDefineSymbols(scriptingDefineSymbols);
+#if UNITY_2021_2_OR_NEWER
+            PlayerSettings.SetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget.FromBuildTargetGroup(buildTargetGroup), joined);
+#else
             PlayerSettings.SetScriptingDefineSymbolsForGroup(buildTargetGroup, joined);
+#endif
         }
 
         internal static string[] ParseDefineSymbols(string raw)
