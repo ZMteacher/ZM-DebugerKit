@@ -1,0 +1,43 @@
+{
+  "name": "com.zm.debugkit",
+  "version": "1.6.0",
+  "displayName": "ZMDebugKit",
+  "description": "Zero-external-dependency Unity runtime logging, diagnostics, frosted dark-glass HUD viewer, headless stress benchmark, exception context snapshots, native Android/iOS sharing, DingTalk Webhook push, and WebGL/WeChat Mini Game bridge.",
+  "unity": "2020.3",
+  "unityRelease": "0f1",
+  "keywords": [
+    "unity",
+    "logging",
+    "debug",
+    "debugger",
+    "console",
+    "profiler",
+    "performance",
+    "fps",
+    "mobile",
+    "webgl",
+    "wechat-minigame",
+    "diagnostics"
+  ],
+  "author": {
+    "name": "铸梦 (ZMteacher)",
+    "url": "https://github.com/ZMteacher/ZMDebugKit-Unity"
+  },
+  "license": "MIT",
+  "licensesUrl": "https://github.com/ZMteacher/ZMDebugKit-Unity/blob/main/ZMDebugKit/Packages/com.zm.debugkit/LICENSE.md",
+  "documentationUrl": "https://github.com/ZMteacher/ZMDebugKit-Unity/blob/main/README.md",
+  "changelogUrl": "https://github.com/ZMteacher/ZMDebugKit-Unity/blob/main/ZMDebugKit/Packages/com.zm.debugkit/CHANGELOG.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZMteacher/ZMDebugKit-Unity.git",
+    "directory": "ZMDebugKit/Packages/com.zm.debugkit"
+  },
+  "dependencies": {},
+  "samples": [
+    {
+      "displayName": "Experience Demo (F01-F08)",
+      "description": "Interactive demo scene showcasing the frosted dark-glass runtime HUD, headless benchmark, exception snapshots, Debuger.Watch, and custom IDebugModule.",
+      "path": "Samples~/ExperienceDemo"
+    }
+  ]
+}
