@@ -21,7 +21,7 @@ namespace ZM.DebugerKit
     [Serializable]
     internal sealed class ZMDebugKitEditorSettings
     {
-        internal const int CurrentSchemaVersion = 1;
+        internal const int CurrentSchemaVersion = 2;
         internal const string RelativeSettingsPath = "ProjectSettings/ZMDebugKitEditorSettings.json";
 
         public int schemaVersion = CurrentSchemaVersion;
@@ -58,6 +58,11 @@ namespace ZM.DebugerKit
                     return new ZMDebugKitEditorSettings();
                 }
 
+                if (loaded.schemaVersion < 2)
+                {
+                    loaded.autoSyncAiRulesOnImport = true;
+                    loaded.schemaVersion = CurrentSchemaVersion;
+                }
                 loaded.developers = loaded.developers ?? new List<DeveloperMappingEntry>();
                 return loaded;
             }
