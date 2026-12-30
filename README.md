@@ -54,7 +54,7 @@
    ```text
    https://github.com/ZMteacher/ZMDebugKit-Unity.git#upm
    ```
-   *(或在项目 `Packages/manifest.json` 的 `"dependencies"` 中添加：`"com.zm.debugkit": "https://github.com/ZMteacher/ZMDebugKit-Unity.git#upm"`)*
+   *(如需锁定固定版本可使用 `#v1.6.0`：`https://github.com/ZMteacher/ZMDebugKit-Unity.git#v1.6.0`；也可直接在项目 `Packages/manifest.json` 的 `"dependencies"` 中添加 `"com.zm.debugkit": "https://github.com/ZMteacher/ZMDebugKit-Unity.git#upm"`)*
 2. **方式 2：离线 Tarball 安装（内网/无 Git 推荐）**
    点击 **`+`** → **`Add package from tarball...`** → 选择已打包好的 `ZMDebugKit/Builds/com.zm.debugkit-1.6.0.tgz`（仓库维护者随时可通过 `scripts/pack_upm.ps1` 重新生成）。
 3. **方式 3：本地磁盘安装（二次开发推荐）**

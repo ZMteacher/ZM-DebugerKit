@@ -135,6 +135,7 @@ GameObject:
   - component: {fileID: 585034049}
   - component: {fileID: 585034048}
   - component: {fileID: 585034052}
+  - component: {fileID: 585034053}
   m_Layer: 5
   m_Name: LogSystem
   m_TagString: Untagged
@@ -241,6 +242,21 @@ MonoBehaviour:
   dontDestroyOnLoad: 1
   preventDuplicateInstance: 1
   emitStartupLog: 1
+--- !u!114 &585034053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585034047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a31ee251bfc3f694a94c30f5b5dc4f73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enableModernViewerOnStart: 1
+  enableExceptionSnapshotsOnStart: 1
+  showDemoControlPanel: 1
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0
