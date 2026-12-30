@@ -150,7 +150,7 @@ namespace ZM.DebugerKit
 
             if (emitStartupLog && Debuger.cfg != null)
             {
-                Debuger.LogGreen($"【ZMDebugKit】 initialized Success!, source={Debuger.ActiveConfigSource}, preset={Debuger.ActivePresetKind}, panel={Debuger.cfg.panelMode}");
+                Debuger.LogGreen($"【ZMDebugKit】 initialized Success!, preset={Debuger.ActivePresetKind}");
             }
 #else
 #if UNITY_EDITOR
