@@ -12,7 +12,10 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$pkgRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\ZMDebugKit\Assets\ZMPackages\ZMDebuger'))
+$pkgRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\ZMDebugKit\Packages\com.zm.debugkit'))
+if (-not (Test-Path (Join-Path $pkgRoot 'package.json'))) {
+    $pkgRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\ZMDebugKit\Assets\ZMPackages\ZMDebuger'))
+}
 $manifestPath = Join-Path $pkgRoot 'package.json'
 if (-not (Test-Path $manifestPath)) {
     throw "package.json not found at $manifestPath"

@@ -249,16 +249,16 @@ namespace ZM.DebugerKit
 
         private static string ResolvePackageDirectory()
         {
-            string direct = Path.GetFullPath(Path.Combine(Application.dataPath, "ZMPackages", "ZMDebuger"));
-            if (File.Exists(Path.Combine(direct, "package.json")))
-            {
-                return direct;
-            }
-
             string embedded = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Packages", PackageName));
             if (File.Exists(Path.Combine(embedded, "package.json")))
             {
                 return embedded;
+            }
+
+            string direct = Path.GetFullPath(Path.Combine(Application.dataPath, "ZMPackages", "ZMDebuger"));
+            if (File.Exists(Path.Combine(direct, "package.json")))
+            {
+                return direct;
             }
 
             try

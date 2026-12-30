@@ -143,5 +143,31 @@ namespace ZM.DebugerKit.Tests.Editor
             Assert.AreEqual("Assets/Scripts/RealLoader.cs", path);
             Assert.AreEqual(73, line);
         }
+
+        [Test]
+        public void TryResolveBusinessFrame_SupportsUpmEmbeddedAndPackageCachePaths()
+        {
+            const string upmRoot = "Packages/com.zm.debugkit";
+            string embeddedStack =
+                "### UPM Embedded\n" +
+                "UnityEngine.Debug:Log (object)\n" +
+                "Debuger:EmitToUnityConsoleInternal (UnityEngine.LogType,string) (at Packages/com.zm.debugkit/Runtime/LogSystem/Debuger.LogApi.cs:212)\n" +
+                "ZM.DebugerKit.LogEventHub:DispatchFrameworkConsoleLog (ZM.DebugerKit.LogLevel,UnityEngine.LogType,string,string,ZM.DebugerKit.LogColor,string,string,ZM.DebugerKit.LogEventSource) (at Packages/com.zm.debugkit/Runtime/LogSystem/LogEventHub.cs:176)\n" +
+                "Game.UpmCaller:Start () (at Assets/Scripts/UpmCaller.cs:31)\n";
+
+            Assert.IsTrue(LogRedirection.TryResolveBusinessFrame(embeddedStack, upmRoot, out string p1, out int l1));
+            Assert.AreEqual("Assets/Scripts/UpmCaller.cs", p1);
+            Assert.AreEqual(31, l1);
+
+            string cacheStack =
+                "### UPM PackageCache\n" +
+                "UnityEngine.Debug:Log (object)\n" +
+                "Debuger:EmitToUnityConsoleInternal (UnityEngine.LogType,string) (at ./Library/PackageCache/com.zm.debugkit@f86dc98/Runtime/LogSystem/Debuger.LogApi.cs:212)\n" +
+                "Game.UpmCacheCaller:Awake () (at Assets/Scripts/UpmCacheCaller.cs:18)\n";
+
+            Assert.IsTrue(LogRedirection.TryResolveBusinessFrame(cacheStack, upmRoot, out string p2, out int l2));
+            Assert.AreEqual("Assets/Scripts/UpmCacheCaller.cs", p2);
+            Assert.AreEqual(18, l2);
+        }
     }
 }

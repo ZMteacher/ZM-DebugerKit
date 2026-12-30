@@ -146,7 +146,7 @@ const QuickStartMockup: React.FC<{ frame: number }> = ({ frame }) => {
             color: "#4ADE80",
           }}
         >
-          https://github.com/ZMteacher/ZM-DebugerKit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger
+          https://github.com/ZMteacher/ZMDebugKit-Unity.git#upm
         </div>
       </div>
 

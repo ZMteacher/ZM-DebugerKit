@@ -9,7 +9,7 @@
 
 **ZMDebugKit** 将分级分模块日志、主线程零 I/O 有界落盘、极低 DrawCall 磨砂 HUD 调试面板、无头静默性能压测、异常现场前后 100 条上下文自动快照、Android/iOS 原生分享（钉钉/微信）、钉钉群机器人 Webhook 推送、WebGL/微信小游戏零依赖桥接、以及 CI 发布红线检查整合进同一套轻量工程工具链。
 
-[GitHub 仓库](https://github.com/ZMteacher/ZM-DebugerKit) · [教学课程](https://www.yxtown.com/goods/show/46?targetId=70&preview=0) · [作者主页](https://www.yxtown.com/user/38633b977fadc0db8e56483c8ee365a2cafbe96b)
+[GitHub 仓库](https://github.com/ZMteacher/ZMDebugKit-Unity) · [教学课程](https://www.yxtown.com/goods/show/46?targetId=70&preview=0) · [作者主页](https://www.yxtown.com/user/38633b977fadc0db8e56483c8ee365a2cafbe96b)
 
 ---
 
@@ -49,19 +49,19 @@
 
 推荐直接通过 **Unity Package Manager** 安装 `com.zm.debugkit`（支持以下任意一种方式）：
 
-1. **方式 1：Git URL 一键安装（推荐）**
+1. **方式 1：Git URL 一键安装（推荐 · 纯净 `upm` 分支，体积最小极速拉取）**
    打开 Unity `Window -> Package Manager` → 点击左上角 **`+`** → **`Add package from git URL...`**，填入：
    ```text
-   https://github.com/ZMteacher/ZM-DebugerKit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger
+   https://github.com/ZMteacher/ZMDebugKit-Unity.git#upm
    ```
-   *(或在项目 `Packages/manifest.json` 的 `"dependencies"` 中添加：`"com.zm.debugkit": "https://github.com/ZMteacher/ZM-DebugerKit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger"`)*
+   *(或在项目 `Packages/manifest.json` 的 `"dependencies"` 中添加：`"com.zm.debugkit": "https://github.com/ZMteacher/ZMDebugKit-Unity.git#upm"`)*
 2. **方式 2：离线 Tarball 安装（内网/无 Git 推荐）**
    点击 **`+`** → **`Add package from tarball...`** → 选择已打包好的 `ZMDebugKit/Builds/com.zm.debugkit-1.6.0.tgz`（仓库维护者随时可通过 `scripts/pack_upm.ps1` 重新生成）。
 3. **方式 3：本地磁盘安装（二次开发推荐）**
-   克隆仓库后点击 **`+`** → **`Add package from disk...`** → 选择 `ZMDebugKit/Assets/ZMPackages/ZMDebuger/package.json`。
+   克隆仓库后点击 **`+`** → **`Add package from disk...`** → 选择 `ZMDebugKit/Packages/com.zm.debugkit/package.json`。
 
 > 零第三方托管 DLL 依赖、零外部 UPM 包依赖，直接安装即可编译运行，绝不与宿主项目的 `Newtonsoft.Json` 或其他插件发生冲突。
-> 若旧项目希望直接源码拷贝，依然可以直接复制 `ZMDebugKit/Assets/ZMPackages/ZMDebuger` 目录。
+> 若旧项目希望直接放入 `Assets` 目录，也可以直接将 `ZMDebugKit/Packages/com.zm.debugkit` 复制到项目 `Packages/` 或 `Assets/` 下。
 
 ### 第 2 步：开启日志系统
 
@@ -223,10 +223,11 @@ ZMDebugerToolkit/
 │  ├─ LOGGING_STANDARDS.md                   # 团队日志分级、命名、性能与脱敏工程规范
 │  └─ AI_USAGE_GUIDE.md                      # AI 辅助编程使用规范与 Prompt 模板库
 ├─ scripts/
-│  └─ pack_upm.ps1                           # CLI 一键校验并导出标准 UPM .tgz 安装包
+│  ├─ pack_upm.ps1                           # CLI 一键校验并导出标准 UPM .tgz 安装包
+│  └─ sync_upm_branch.ps1                    # 一键从 Packages/com.zm.debugkit 同步发布纯净 upm 分支
 └─ ZMDebugKit/
    ├─ Assets/Samples/ZMDebugKit/             # 本仓库本地演示工程的 Demo.unity 副本
-   └─ Assets/ZMPackages/ZMDebuger/           # 标准 UPM 包根目录 (com.zm.debugkit)
+   └─ Packages/com.zm.debugkit/              # 标准原生嵌入式 UPM 包根目录 (com.zm.debugkit)
       ├─ package.json / CHANGELOG.md / LICENSE.md / README.md
       ├─ Documentation~/                     # UPM 隐藏文档入口
       ├─ Samples~/ExperienceDemo/            # UPM 标准隐藏示例（Package Manager 一键 Import）

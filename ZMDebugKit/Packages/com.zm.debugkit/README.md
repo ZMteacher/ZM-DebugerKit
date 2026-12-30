@@ -25,7 +25,8 @@
 
 ## Full Documentation
 
-- Repository & Portal: https://github.com/ZMteacher/ZM-DebugerKit
+- Repository & Portal: https://github.com/ZMteacher/ZMDebugKit-Unity
+- UPM Git URL (Pure `upm` branch): `https://github.com/ZMteacher/ZMDebugKit-Unity.git#upm`
 - Beginner Guide: `docs/BEGINNER_GUIDE.md`
 - API Reference: `docs/API_REFERENCE.md`
 - Team Logging Standards: `docs/LOGGING_STANDARDS.md`

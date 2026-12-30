@@ -9,12 +9,12 @@
 ### 1.1 通过 Unity Package Manager 安装（推荐）
 打开 Unity 顶部菜单 **`Window -> Package Manager`**，点击左上角 **`+`** 号，任选以下 3 种方式之一即可：
 
-- **Git URL 安装（最省心）**：选 **`Add package from git URL...`**，输入：
+- **Git URL 安装（最省心 · 纯净 `upm` 分支）**：选 **`Add package from git URL...`**，输入：
   ```text
-  https://github.com/ZMteacher/ZM-DebugerKit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger
+  https://github.com/ZMteacher/ZMDebugKit-Unity.git#upm
   ```
 - **离线 `.tgz` 包安装（内网/无网络推荐）**：选 **`Add package from tarball...`**，选择 `com.zm.debugkit-1.6.0.tgz`。
-- **本地磁盘安装**：克隆仓库后选 **`Add package from disk...`**，选择 `ZMDebugKit/Assets/ZMPackages/ZMDebuger/package.json`。
+- **本地磁盘安装**：克隆仓库后选 **`Add package from disk...`**，选择 `ZMDebugKit/Packages/com.zm.debugkit/package.json`。
 
 > **提示**：框架完全零第三方 DLL 与外部包依赖，直接安装即可使用，不会与宿主项目的 `Newtonsoft.Json` 等插件冲突。
 
@@ -198,7 +198,7 @@ private void OnDisable()
 > 只有当你打开面板切到「监视」页时才会按 4 Hz 采样；平时完全不执行 getter，零额外性能开销！
 
 ### 招式 5：给业务系统做一个专属调试页（`IDebugModule`）
-实现 `IDebugModule` 接口即可在面板「模块」页拥有自己分组清晰的只读仪表盘（无需写任何 UI 代码，完整示例见 `Assets/ZMPackages/ZMDebuger/Samples/Scripts/BattleDebugModule.cs`）：
+实现 `IDebugModule` 接口即可在面板「模块」页拥有自己分组清晰的只读仪表盘（无需写任何 UI 代码，完整示例见 UPM `Samples -> Experience Demo` 中的 `BattleDebugModule.cs`）：
 
 ```csharp
 public sealed class ShopDebugModule : IDebugModule

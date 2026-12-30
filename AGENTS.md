@@ -4,7 +4,7 @@ description: ZMDebugKit Unity logging & runtime diagnostics rules for AI coding 
 
 # ZMDebugKit Workspace Rules (`AGENTS.md`)
 
-This repository contains **ZMDebugKit**, a zero-external-dependency Unity logging and runtime diagnostics SDK (`ZMDebugKit/Assets/ZMPackages/ZMDebuger`), plus documentation and sample scenes.
+This repository contains **ZMDebugKit**, a zero-external-dependency Unity logging and runtime diagnostics SDK (`ZMDebugKit/Packages/com.zm.debugkit`, published to the pure `upm` branch as `com.zm.debugkit`), plus documentation and sample scenes.
 
 When writing, refactoring, or diagnosing code in this repository (or any host Unity project using ZMDebugKit), follow these non-negotiable rules:
 
@@ -27,7 +27,7 @@ When writing, refactoring, or diagnosing code in this repository (or any host Un
 - **Single Source of Truth & Jenkins/CI dynamic control**: Keep project-wide runtime presets in `ZM/DebugKit/调试工具中心` (`Resources/ZMDebugKitRuntimeSettings.asset`, supporting `AutoByBuildEnvironment` and `autoInitializeOnStartup`) paired with parameterless `Debuger.InitLog()` or slim `LogSystem` (`FollowControlCenter`) — do not duplicate config flags on custom bootstrap scripts. In Jenkins/CI pipelines, dynamically switch presets or `OPEN_LOG` via `ZMDebugKitBuildController` (`SwitchToDevelopment/Testing/Release`, `SetOpenLogEnabled`, `ConfigureForJenkinsBuild`, or CLI `-executeMethod ZM.DebugerKit.ZMDebugKitBuildController.CliApplyPreset`) and inject DingTalk secrets only via CI env vars.
 - **Release guardrails**: Never weaken `LogBuildValidator` release checks (`ZM_DEBUGKIT_RELEASE_BUILD=1` / `ZM_RELEASE_BUILD`).
 
-## 3. Cross-Platform & SDK Architecture Invariants (When Editing `ZMDebuger/`)
+## 3. Cross-Platform & SDK Architecture Invariants (When Editing `Packages/com.zm.debugkit/`)
 
 - **Zero external runtime dependencies**: Keep `ZM.DebugerKit.asmdef` strictly `"references": []`. Never add UGUI, TMP, UniTask, Addressables, or AndroidX dependencies to core runtime.
 - **WebGL & WeChat Mini Game single-thread safety**:
@@ -35,7 +35,7 @@ When writing, refactoring, or diagnosing code in this repository (or any host Un
   - Isolate Windows P/Invoke (`kernel32.dll`) behind `#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN`.
   - Keep UI text localized via `RuntimeHudUIKit.L(zh, en)` so WebGL/Mini Game without `LogConfig.viewerFont` falls back cleanly to ASCII without tofu (`□□□`) glyphs.
   - Clipboard/download/WX detection on WebGL goes through `Runtime/Plugins/WebGL/ZMDebugWebGLBridge.jslib`.
-- **Unity asset hygiene**: Every new file or directory under `ZMDebugKit/Assets/` MUST have a valid `.meta` file with a unique 32-hex GUID (`MissingMeta = 0`, `DuplicateGuids = 0`).
+- **Unity asset hygiene**: Every new file or directory under `ZMDebugKit/Packages/com.zm.debugkit/` (outside `*~` hidden folders) and `ZMDebugKit/Assets/` MUST have a valid `.meta` file with a unique 32-hex GUID (`MissingMeta = 0`, `DuplicateGuids = 0`).
 - **Low DrawCall UI discipline**: Avoid per-item `GUI.Box`/`DrawTexture` bloat in `ZMDebugViewer` and `PerformanceOverlay`; preserve single-texture chrome batching and SDF vector icons.
 
 ## 4. Deep Reference & Skills

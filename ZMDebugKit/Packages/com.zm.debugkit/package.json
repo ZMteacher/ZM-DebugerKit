@@ -21,16 +21,16 @@
   ],
   "author": {
     "name": "铸梦 (ZMteacher)",
-    "url": "https://github.com/ZMteacher/ZM-DebugerKit"
+    "url": "https://github.com/ZMteacher/ZMDebugKit-Unity"
   },
   "license": "MIT",
-  "licensesUrl": "https://github.com/ZMteacher/ZM-DebugerKit/blob/main/ZMDebugKit/Assets/ZMPackages/ZMDebuger/LICENSE.md",
-  "documentationUrl": "https://github.com/ZMteacher/ZM-DebugerKit/blob/main/README.md",
-  "changelogUrl": "https://github.com/ZMteacher/ZM-DebugerKit/blob/main/ZMDebugKit/Assets/ZMPackages/ZMDebuger/CHANGELOG.md",
+  "licensesUrl": "https://github.com/ZMteacher/ZMDebugKit-Unity/blob/main/ZMDebugKit/Packages/com.zm.debugkit/LICENSE.md",
+  "documentationUrl": "https://github.com/ZMteacher/ZMDebugKit-Unity/blob/main/README.md",
+  "changelogUrl": "https://github.com/ZMteacher/ZMDebugKit-Unity/blob/main/ZMDebugKit/Packages/com.zm.debugkit/CHANGELOG.md",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ZMteacher/ZM-DebugerKit.git",
-    "directory": "ZMDebugKit/Assets/ZMPackages/ZMDebuger"
+    "url": "https://github.com/ZMteacher/ZMDebugKit-Unity.git",
+    "directory": "ZMDebugKit/Packages/com.zm.debugkit"
   },
   "dependencies": {},
   "samples": [

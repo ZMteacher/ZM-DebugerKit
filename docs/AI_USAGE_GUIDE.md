@@ -18,7 +18,7 @@
 
 ## 二、把 AI 能力带到你的业务 Unity 工程
 
-如果你把 `Assets/ZMPackages/ZMDebuger` 导入到了自己的业务仓库，只需做以下 1 步，你的 AI 助手就会立刻掌握整套 ZMDebugKit 规范：
+如果你通过 UPM（`com.zm.debugkit`）安装了 ZMDebugKit 到自己的业务仓库，只需做以下 1 步，你的 AI 助手就会立刻掌握整套 ZMDebugKit 规范：
 
 | 你使用的 AI 工具 | 接入方式（10 秒完成） |
 | :--- | :--- |

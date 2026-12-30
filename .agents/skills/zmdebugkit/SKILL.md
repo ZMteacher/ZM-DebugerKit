@@ -34,8 +34,8 @@ For ready-to-use C# snippets (initialization, `ModuleLogger`, `IDebugModule`, sa
 
 ### Step 1: Audit Target Context
 1. Identify how ZMDebugKit is installed:
-   - UPM package (`com.zm.debugkit` at `Packages/com.zm.debugkit/`, installed via Git URL `?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger`, `.tgz` tarball, or local disk `package.json`), OR
-   - In-project folder (`Assets/ZMPackages/ZMDebuger`).
+   - UPM package (`com.zm.debugkit` at `Packages/com.zm.debugkit/`, installed via Git URL `https://github.com/ZMteacher/ZMDebugKit-Unity.git#upm`, `.tgz` tarball, or local disk `package.json`), OR
+   - Legacy in-project folder (`Assets/ZMPackages/ZMDebuger`).
 2. Inspect existing startup scripts (e.g., `GameLauncher`, `AppMain`) or check if `ZM/DebugKit/调试工具中心` (`Resources/ZMDebugKitRuntimeSettings.asset` with `AutoByBuildEnvironment` routing & optional `autoInitializeOnStartup`) or the slim `ZM.DebugerKit.LogSystem` bootstrapper (`FollowControlCenter` by default) is configured.
 3. Identify target platforms (Desktop, Android, iOS, WebGL, WeChat Mini Game) and whether `OPEN_LOG` is configured for each active build target group.
    - Note: `ZM/DebugKit/打开日志系统` manages `Standalone`, `Android`, and `iOS`; for **WebGL / WeChat Mini Game**, ensure `OPEN_LOG` is explicitly managed on `BuildTargetGroup.WebGL`.
@@ -62,7 +62,7 @@ For ready-to-use C# snippets (initialization, `ModuleLogger`, `IDebugModule`, sa
 Run every applicable check from this list:
 1. Search modified business files to verify zero stray `UnityEngine.Debug.Log*` calls and zero `Log("...{0}...", x)` format-string bugs.
 2. Verify every `Debuger.Watch` / `Debuger.RegisterModule` passes `owner` and disposes cleanly in `OnDisable` / `OnDestroy`.
-3. If modifying files inside `ZMDebuger/`:
+3. If modifying files inside `Packages/com.zm.debugkit/`:
    - Confirm `ZM.DebugerKit.asmdef` still has `"references": []`.
    - Confirm every new asset/folder under `Assets/` has a unique `.meta` file (`MissingMeta = 0`, `DuplicateGuids = 0`).
    - Run unit tests and verify compilation with both `OPEN_LOG` enabled and `OPEN_LOG` disabled (plus `UNITY_WEBGL` if runtime code changed).

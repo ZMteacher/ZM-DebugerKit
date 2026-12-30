@@ -119,7 +119,7 @@ export const S09OutroScene: React.FC = () => {
             letterSpacing: 0.4,
           }}
         >
-          github.com/ZMteacher/ZM-DebugerKit
+          github.com/ZMteacher/ZMDebugKit-Unity
         </div>
       </div>
 

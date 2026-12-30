@@ -97,10 +97,10 @@ npm run render:all
 • 内置 AGENTS.md + 开发接入 Skill + 日志排错 Skill，AI 助手直接帮你写日志、查崩溃！
 
 📦 开源地址（欢迎点个 Star 支持！）：
-GitHub：https://github.com/ZMteacher/ZM-DebugerKit
+GitHub：https://github.com/ZMteacher/ZMDebugKit-Unity
 
 ⚡ Unity Package Manager 一键安装 URL：
-https://github.com/ZMteacher/ZM-DebugerKit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger
+https://github.com/ZMteacher/ZMDebugKit-Unity.git#upm
 
 ⏱️ 章节时间轴：
 00:00 痛点开场：为什么原生 Debug.Log 不够用
@@ -117,10 +117,10 @@ https://github.com/ZMteacher/ZM-DebugerKit.git?path=ZMDebugKit/Assets/ZMPackages
 ### 3. 置顶评论模板
 ```text
 📦 开源仓库地址（免费商用，欢迎 Star 收藏防走丢）：
-https://github.com/ZMteacher/ZM-DebugerKit
+https://github.com/ZMteacher/ZMDebugKit-Unity
 
 ⚡ Unity Package Manager 一键安装（Window -> Package Manager -> + -> Add package from git URL）：
-https://github.com/ZMteacher/ZM-DebugerKit.git?path=ZMDebugKit/Assets/ZMPackages/ZMDebuger
+https://github.com/ZMteacher/ZMDebugKit-Unity.git#upm
 
 💡 安装后在 Package Manager 选中 ZMDebugKit -> Samples -> Import「Experience Demo (F01-F08)」，打开 Demo 场景直接 Play 就能体验视频里的全部功能！
 有 Bug 或想加的功能欢迎直接在评论区或 GitHub Issue 留言，看到都会回～
