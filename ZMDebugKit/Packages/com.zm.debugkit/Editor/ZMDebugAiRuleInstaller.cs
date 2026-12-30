@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using UnityEditor;
@@ -20,18 +21,66 @@ namespace ZM.DebugerKit
         public const string ManagedEndMarker = "<!-- ZMDEBUGKIT-AI-RULES:END -->";
         private const string DefaultCreatedHeader = "# Project AI Coding Rules (`AGENTS.md`)";
         private const string FallbackPackageVersion = "1.6.0";
+        private const string InstallerScriptGuid = "9c4e72a1d85b46f0a31e8c72b904df61";
         private static readonly Regex VersionRegex = new Regex("\"version\"\\s*:\\s*\"([^\"]+)\"", RegexOptions.Compiled);
         private static readonly UTF8Encoding Utf8NoBom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
+        private static bool sStartupPollPending;
 
         static ZMDebugAiRuleInstaller()
         {
-            EditorApplication.delayCall -= TryAutoSyncOnStartup;
-            EditorApplication.delayCall += TryAutoSyncOnStartup;
+            ScheduleAutoSyncPoll();
+            UnityEditor.PackageManager.Events.registeredPackages -= OnPackagesRegistered;
+            UnityEditor.PackageManager.Events.registeredPackages += OnPackagesRegistered;
+        }
+
+        private static void OnPackagesRegistered(UnityEditor.PackageManager.PackageRegistrationEventArgs args)
+        {
+            ScheduleAutoSyncPoll();
+        }
+
+        private static void ScheduleAutoSyncPoll()
+        {
+            if (Application.isBatchMode || sStartupPollPending)
+            {
+                return;
+            }
+
+            sStartupPollPending = true;
+            EditorApplication.update -= PollStartupAutoSync;
+            EditorApplication.update += PollStartupAutoSync;
+        }
+
+        private static void PollStartupAutoSync()
+        {
+            if (Application.isBatchMode)
+            {
+                sStartupPollPending = false;
+                EditorApplication.update -= PollStartupAutoSync;
+                return;
+            }
+
+            // 等待脚本编译或 AssetDatabase 导入完成后再执行，避免首次启动早期包路径尚未就绪被直接跳过
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
+            {
+                return;
+            }
+
+            sStartupPollPending = false;
+            EditorApplication.update -= PollStartupAutoSync;
+
+            try
+            {
+                TryAutoSyncOnStartup();
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[ZMDebugKit] 自动同步 AI 规范时跳过异常：{ex.Message}");
+            }
         }
 
         private static void TryAutoSyncOnStartup()
         {
-            if (Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
+            if (Application.isBatchMode)
             {
                 return;
             }
@@ -60,8 +109,8 @@ namespace ZM.DebugerKit
                 return;
             }
 
-            string pkgVersion = ReadPackageVersion(pkgRoot);
-            if (string.Equals(settings.lastSyncedAiRulesVersion, pkgVersion, StringComparison.Ordinal))
+            string syncFingerprint = BuildPackageSyncFingerprint(pkgRoot);
+            if (string.Equals(settings.lastSyncedAiRulesVersion, syncFingerprint, StringComparison.Ordinal))
             {
                 return;
             }
@@ -69,7 +118,7 @@ namespace ZM.DebugerKit
             string targetWorkspace = ResolveTargetWorkspaceRoot(unityProjectRoot);
             if (SyncAiAssetsToWorkspace(targetWorkspace, pkgRoot, out _))
             {
-                settings.lastSyncedAiRulesVersion = pkgVersion;
+                settings.lastSyncedAiRulesVersion = syncFingerprint;
                 settings.Save();
                 Debug.Log($"[ZMDebugKit] 已自动将 AI 编程规范 (AGENTS.md) 与双 Skills 无损同步至工程根目录：{targetWorkspace}（可在 ZM/DebugKit/调试工具中心 管理或关闭自动同步）。");
             }
@@ -105,7 +154,7 @@ namespace ZM.DebugerKit
             if (ok)
             {
                 ZMDebugKitEditorSettings settings = ZMDebugKitEditorSettings.LoadOrDefault();
-                settings.lastSyncedAiRulesVersion = ReadPackageVersion(pkgRoot);
+                settings.lastSyncedAiRulesVersion = BuildPackageSyncFingerprint(pkgRoot);
                 settings.Save();
             }
             return ok;
@@ -335,32 +384,9 @@ namespace ZM.DebugerKit
 
         internal static string ResolveTargetWorkspaceRoot(string unityProjectRoot)
         {
-            if (string.IsNullOrWhiteSpace(unityProjectRoot))
-            {
-                return string.Empty;
-            }
-
-            string fullUnityRoot = Path.GetFullPath(unityProjectRoot);
-            if (HasGitEntry(fullUnityRoot)
-                || File.Exists(Path.Combine(fullUnityRoot, "AGENTS.md"))
-                || Directory.Exists(Path.Combine(fullUnityRoot, ".agents")))
-            {
-                return fullUnityRoot;
-            }
-
-            DirectoryInfo parentInfo = Directory.GetParent(fullUnityRoot);
-            if (parentInfo != null)
-            {
-                string parentRoot = parentInfo.FullName;
-                if (HasGitEntry(parentRoot)
-                    && (File.Exists(Path.Combine(parentRoot, "AGENTS.md"))
-                        || Directory.Exists(Path.Combine(parentRoot, ".agents"))))
-                {
-                    return parentRoot;
-                }
-            }
-
-            return fullUnityRoot;
+            // 始终直接写入当前宿主 Unity 工程根目录（与 Assets / Packages / ProjectSettings 同级），
+            // 避免因父级系统目录存在 .git 或全局 .agents 目录而误写入父目录导致工程根看不到文件。
+            return string.IsNullOrWhiteSpace(unityProjectRoot) ? string.Empty : Path.GetFullPath(unityProjectRoot);
         }
 
         internal static bool IsSelfSdkDevelopmentRepository(string unityProjectRoot)
@@ -399,14 +425,58 @@ namespace ZM.DebugerKit
             return string.IsNullOrEmpty(parent) ? string.Empty : Path.GetFullPath(parent);
         }
 
-        private static bool HasGitEntry(string dir)
+        private static string BuildPackageSyncFingerprint(string packageRoot)
         {
-            string gitPath = Path.Combine(dir, ".git");
-            return Directory.Exists(gitPath) || File.Exists(gitPath);
+            string ver = ReadPackageVersion(packageRoot);
+            string dirName = string.IsNullOrEmpty(packageRoot)
+                ? string.Empty
+                : Path.GetFileName(packageRoot.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
+            return string.IsNullOrEmpty(dirName) ? ver : (ver + ":" + dirName);
         }
 
-        private static string ResolvePackageRootDirectory()
+        private static string ResolvePackageRootDirectory([CallerFilePath] string callerFilePath = null)
         {
+            // 1. 优先通过编译期源文件物理路径定位（Library/PackageCache/com.zm.debugkit@<hash>/Editor/ZMDebugAiRuleInstaller.cs）
+            // 零异步依赖，即使在 Unity 启动首帧 PackageManager 尚未完成注册时也能 100% 精准命中
+            if (!string.IsNullOrWhiteSpace(callerFilePath))
+            {
+                try
+                {
+                    string fullScript = Path.GetFullPath(callerFilePath);
+                    DirectoryInfo editorDir = Directory.GetParent(fullScript);
+                    DirectoryInfo pkgDir = editorDir != null ? editorDir.Parent : null;
+                    if (pkgDir != null && Directory.Exists(Path.Combine(pkgDir.FullName, "AI~")))
+                    {
+                        return pkgDir.FullName;
+                    }
+                }
+                catch
+                {
+                    // 继续回退其他定位策略
+                }
+            }
+
+            // 2. 通过自身脚本 GUID 定位
+            try
+            {
+                string assetPath = AssetDatabase.GUIDToAssetPath(InstallerScriptGuid);
+                if (!string.IsNullOrEmpty(assetPath))
+                {
+                    string fullByAsset = Path.GetFullPath(assetPath);
+                    DirectoryInfo editorDir = Directory.GetParent(fullByAsset);
+                    DirectoryInfo pkgDir = editorDir != null ? editorDir.Parent : null;
+                    if (pkgDir != null && Directory.Exists(Path.Combine(pkgDir.FullName, "AI~")))
+                    {
+                        return pkgDir.FullName;
+                    }
+                }
+            }
+            catch
+            {
+                // 继续回退
+            }
+
+            // 3. 通过 PackageInfo 定位
             try
             {
                 UnityEditor.PackageManager.PackageInfo info =
@@ -423,6 +493,7 @@ namespace ZM.DebugerKit
                 // 离线单测或旧版环境回退路径扫描
             }
 
+            // 4. 扫描工程内 Packages/ 与 Library/PackageCache/
             string unityRoot = GetUnityProjectRoot();
             if (!string.IsNullOrEmpty(unityRoot))
             {
@@ -435,7 +506,7 @@ namespace ZM.DebugerKit
                 string packageCacheDir = Path.Combine(unityRoot, "Library", "PackageCache");
                 if (Directory.Exists(packageCacheDir))
                 {
-                    string[] dirs = Directory.GetDirectories(packageCacheDir, "com.zm.debugkit@*");
+                    string[] dirs = Directory.GetDirectories(packageCacheDir, "com.zm.debugkit*");
                     for (int i = 0; i < dirs.Length; i++)
                     {
                         if (Directory.Exists(Path.Combine(dirs[i], "AI~")))

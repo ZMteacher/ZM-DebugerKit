@@ -58,19 +58,30 @@ namespace ZM.DebugerKit
 
         private void OnEnable()
         {
-            mLaunchModeProp = serializedObject.FindProperty("launchMode");
-            mDontDestroyProp = serializedObject.FindProperty("dontDestroyOnLoad");
-            mPreventDuplicateProp = serializedObject.FindProperty("preventDuplicateInstance");
-            mEmitStartupLogProp = serializedObject.FindProperty("emitStartupLog");
+            mLaunchModeProp = null;
+            mDontDestroyProp = null;
+            mPreventDuplicateProp = null;
+            mEmitStartupLogProp = null;
             mNextCacheRefreshAt = 0d;
+            TryBindSerializedProperties();
         }
 
         public override void OnInspectorGUI()
         {
+            if (!TryBindSerializedProperties())
+            {
+                return;
+            }
+
+            LogSystem sys = target as LogSystem;
+            if (sys == null)
+            {
+                return;
+            }
+
             ControlCenterUIKit.EnsureStyles();
             EnsureStyles();
 
-            LogSystem sys = (LogSystem)target;
             RefreshInspectorCacheIfNeeded(sys);
 
             DrawBrandBanner(mCachedOpenLogEnabled, mCachedTarget);
@@ -83,6 +94,64 @@ namespace ZM.DebugerKit
             serializedObject.Update();
             DrawChineseBootstrapFields();
             serializedObject.ApplyModifiedProperties();
+        }
+
+        private bool HasValidTargets()
+        {
+            if (target == null)
+            {
+                return false;
+            }
+
+            Object[] allTargets = targets;
+            if (allTargets == null || allTargets.Length == 0)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < allTargets.Length; i++)
+            {
+                if (allTargets[i] == null)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private bool TryBindSerializedProperties()
+        {
+            if (!HasValidTargets())
+            {
+                mLaunchModeProp = null;
+                return false;
+            }
+
+            if (mLaunchModeProp != null)
+            {
+                return true;
+            }
+
+            try
+            {
+                SerializedObject so = serializedObject;
+                if (so == null)
+                {
+                    return false;
+                }
+
+                mLaunchModeProp = so.FindProperty("launchMode");
+                mDontDestroyProp = so.FindProperty("dontDestroyOnLoad");
+                mPreventDuplicateProp = so.FindProperty("preventDuplicateInstance");
+                mEmitStartupLogProp = so.FindProperty("emitStartupLog");
+                return mLaunchModeProp != null;
+            }
+            catch
+            {
+                mLaunchModeProp = null;
+                return false;
+            }
         }
 
         private void RefreshInspectorCacheIfNeeded(LogSystem sys)
