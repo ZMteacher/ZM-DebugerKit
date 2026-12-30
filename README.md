@@ -227,23 +227,23 @@ ZMDebugerToolkit/
 │  └─ sync_upm_branch.ps1                    # 一键从 Packages/com.zm.debugkit 同步发布纯净 upm 分支
 └─ ZMDebugKit/
    ├─ Assets/Samples/ZMDebugKit/             # 本仓库本地演示工程的 Demo.unity 副本
+   ├─ Assets/Tests/                          # 本仓库开发回归用的 EditMode 与 PlayMode 自动化测试（不随 UPM 包分发）
    └─ Packages/com.zm.debugkit/              # 标准原生嵌入式 UPM 包根目录 (com.zm.debugkit)
       ├─ package.json / CHANGELOG.md / LICENSE.md / README.md
       ├─ Documentation~/                     # UPM 隐藏文档入口
       ├─ Samples~/ExperienceDemo/            # UPM 标准隐藏示例（Package Manager 一键 Import）
-      ├─ Editor/                             # 菜单、配置中心(F01)、Console 跳转、Android 分享配置、UPM 导出、发布校验
-      ├─ Runtime/
-      │  ├─ ZM.DebugerKit.asmdef             # 零外部依赖运行时程序集
-      │  ├─ LogSystem/                       # Debuger、LogSystem 零代码启动引导器、统一运行时配置资产、LogConfig、事件总线、F02/F03
-      │  ├─ Diagnostics/                     # 作用域计时(F04)、性能监控中心与无头压测(F05)
-      │  ├─ Snapshots/                       # 异常现场前后上下文快照(F06)
-      │  ├─ Export/                          # 异步可取消脱敏导出、原生分享、钉钉 Webhook
-      │  ├─ Presentation/                    # 磨砂深色视觉体系、SDF 矢量图标、2-DC 合批与跨平台桥接
-      │  ├─ Viewer/                          # 自研虚拟化低 DrawCall 调试面板(F07)
-      │  ├─ Extensions/                      # Debuger.Watch 与 IDebugModule 扩展系统(F08)
-      │  ├─ ToolKit/                         # 有界队列、V3 清单确权、字节轮转、FPS、零依赖 ProtoBuffConvert
-      │  └─ Plugins/                         # Android FileProvider / iOS ShareBridge / WebGL jslib（零第三方 DLL）
-      └─ Tests/                              # EditMode 与 PlayMode 自动化回归测试
+      ├─ Editor/                             # 菜单、配置中心(F01)、Console 跳转、Android 分享配置、发布校验
+      └─ Runtime/
+         ├─ ZM.DebugerKit.asmdef             # 零外部依赖运行时程序集
+         ├─ LogSystem/                       # Debuger、LogSystem 零代码启动引导器、统一运行时配置资产、LogConfig、事件总线、F02/F03
+         ├─ Diagnostics/                     # 作用域计时(F04)、性能监控中心与无头压测(F05)
+         ├─ Snapshots/                       # 异常现场前后上下文快照(F06)
+         ├─ Export/                          # 异步可取消脱敏导出、原生分享、钉钉 Webhook
+         ├─ Presentation/                    # 磨砂深色视觉体系、SDF 矢量图标、2-DC 合批与跨平台桥接
+         ├─ Viewer/                          # 自研虚拟化低 DrawCall 调试面板(F07)
+         ├─ Extensions/                      # Debuger.Watch 与 IDebugModule 扩展系统(F08)
+         ├─ ToolKit/                         # 有界队列、V3 清单确权、字节轮转、FPS、零依赖 ProtoBuffConvert
+         └─ Plugins/                         # Android FileProvider / iOS ShareBridge / WebGL jslib（零第三方 DLL）
 ```
 
 ---
